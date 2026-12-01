@@ -1,0 +1,57 @@
+[
+  {
+    "file": "LIONS칼리지제휴.txt",
+    "orgType": "단과대",
+    "orgName": "LIONS칼리지"
+  },
+  {
+    "file": "경상대학제휴.txt",
+    "orgType": "단과대",
+    "orgName": "경상대학"
+  },
+  {
+    "file": "공학대학제휴.txt",
+    "orgType": "단과대",
+    "orgName": "공학대학"
+  },
+  {
+    "file": "글로벌문화통상대학제휴.txt",
+    "orgType": "단과대",
+    "orgName": "글로벌문화통상대학"
+  },
+  {
+    "file": "디자인대학제휴.txt",
+    "orgType": "단과대",
+    "orgName": "디자인대학"
+  },
+  {
+    "file": "소프트융합대학제휴.txt",
+    "orgType": "단과대",
+    "orgName": "소프트융합대학"
+  },
+  {
+    "file": "약학대학제휴.txt",
+    "orgType": "단과대",
+    "orgName": "약학대학"
+  },
+  {
+    "file": "예체능대학제휴.txt",
+    "orgType": "단과대",
+    "orgName": "예체능대학"
+  },
+  {
+    "file": "첨단융합대학제휴.txt",
+    "orgType": "단과대",
+    "orgName": "첨단융합대학"
+  },
+  {
+    "file": "총학생회 제휴",
+    "orgType": "총학생회",
+    "orgName": "총학생회"
+  },
+  {
+    "file": "커뮤니케이션&컬쳐대학제휴.txt",
+    "orgType": "단과대",
+    "orgName": "커뮤니케이션&컬쳐대학"
+  }
+]

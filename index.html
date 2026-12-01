@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>한양대학교 ERICA 제휴 맵 (Google Maps)</title>
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Pretendard', 'Apple SD Gothic Neo', sans-serif;
+      color: #333;
+    }
+
+    /* 상단 필터바 - 기존 디자인 유지 */
+    #filter-bar {
+      height: 70px;
+      background: #003666;
+      color: white;
+      display: flex;
+      align-items: center;
+      padding: 0 20px;
+      gap: 15px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+      z-index: 10;
+      position: relative;
+    }
+
+    #filter-bar h2 {
+      font-size: 18px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .select-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .select-group label {
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    select {
+      padding: 8px 14px;
+      border-radius: 6px;
+      border: none;
+      font-size: 14px;
+      outline: none;
+      cursor: pointer;
+      background-color: #ffffff;
+      color: #333;
+    }
+
+    /* 지도 영역 - 기존 크기 유지 */
+    #map {
+      width: 100vw;
+      height: calc(100vh - 70px);
+    }
+
+    /* Google InfoWindow에 기존 카드 디자인 적용 */
+    .benefit-card {
+      width: 280px;
+      padding: 16px;
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .benefit-card .header-tag {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .benefit-card h3 {
+      font-size: 16px;
+      color: #003666;
+      margin-bottom: 2px;
+    }
+
+    .benefit-card .category {
+      font-size: 12px;
+      color: #666;
+      margin-bottom: 10px;
+    }
+
+    .benefit-card .info-section {
+      border-top: 1px solid #eee;
+      padding-top: 8px;
+      margin-top: 6px;
+    }
+
+    .benefit-card .info-title {
+      font-weight: 700;
+      color: #111;
+      margin-bottom: 2px;
+    }
+
+    .benefit-card .benefit-text {
+      color: #e63946;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .benefit-card .condition-text {
+      color: #555;
+    }
+
+    .benefit-card .period-text {
+      color: #888;
+      font-size: 11px;
+    }
+
+    /* 소속 주체별 태그 색상 - 기존 값 유지 */
+    .tag-총학생회 { background-color: #e63946; }
+    .tag-단과대 { background-color: #2a9d8f; }
+    .tag-학과 { background-color: #457b9d; }
+    .tag-동아리 { background-color: #f4a261; }
+    /* Integration: retain desktop layout; allow controls to wrap on small screens. */
+    html, body { height: 100%; }
+    body { display: flex; flex-direction: column; }
+    #filter-bar { flex-shrink: 0; }
+    #filter-bar a { color: white; font-size: 14px; white-space: nowrap; }
+    #map { flex: 1; min-height: 260px; width: 100%; }
+    #status:empty, #location-status:empty { display: none; }
+    #status, #location-status { padding: 8px 20px; background: #f2f5f8; font-size: 14px; }
+    .benefit-text { white-space: pre-line; }
+    @media (max-width: 820px) { #filter-bar { height: auto; min-height: 70px; flex-wrap: wrap; padding: 12px; gap: 10px; } }
+  </style>
+
+
+</head>
+
+<body>
+
+  <!-- 기존 필터바 유지 -->
+  <div id="filter-bar">
+    <h2>ERICA 제휴 맵</h2>
+
+    <div class="select-group">
+      <label for="main-category">소속 분류:</label>
+      <select id="main-category">
+        <option value="ALL">전체 보기</option>
+        <option value="총학생회">총학생회</option>
+        <option value="단과대">단과대</option>
+        <option value="학과">학과</option>
+        <option value="동아리">동아리</option>
+      </select>
+    </div>
+
+    <div class="select-group">
+      <label for="sub-category">하위 항목:</label>
+      <select id="sub-category" disabled>
+        <option value="ALL">전체 항목</option>
+      </select>
+    </div>
+    <a href="./partners.html">맵x제휴정보</a>
+  </div>
+
+  <div id="status" role="status" aria-live="polite"></div>
+  <div id="location-status" role="status" aria-live="polite"></div>
+  <!-- 지도 영역 -->
+  <div id="map"></div>
+
+  <script src="./js/plus-code.js"></script>
+  <script src="./js/data.js"></script>
+  <script src="./js/app.js"></script>
+
+  <script src="./js/config.js"></script>
+  <script src="./js/load-map.js"></script>
+
+</body>
+</html>

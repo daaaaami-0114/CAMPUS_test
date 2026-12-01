@@ -1,0 +1,194 @@
+{
+  "repository": "daaaaami-0114/CAMPUS",
+  "branches": {
+    "feature/design": "7898b2248025eaffd147511924d6e389332f7e25",
+    "feature/home": "8b6c363f61a103da4ea522cfe33f33a9831716ab",
+    "feature/map": "72bc8249fbf97efe214d0d22f26708503b759cbc",
+    "feature/stores": "12d0b444a921f9fdd5f45dc1c766a2c46cbf92b9",
+    "main": "68885948f77ca0c2569249efdc48b1467b0855bb",
+    "xxunxin-patch-1": "71f36212fcb4095209445657e6251c28b293b410"
+  },
+  "files": [
+    {
+      "ref": "feature/design",
+      "path": "README.md",
+      "sha": "15518ca963fb265c4eb4a5a0f91f34238730f7b9",
+      "size": 1618
+    },
+    {
+      "ref": "feature/design",
+      "path": "map D1",
+      "sha": "d43a57abbe24d738e99cfcbec323ec4e1579ba35",
+      "size": 2620
+    },
+    {
+      "ref": "feature/design",
+      "path": "프로토타입",
+      "sha": "8aec984bd2099161c061f4e1811ebcb37b0ff0a3",
+      "size": 10293
+    },
+    {
+      "ref": "feature/home",
+      "path": "README.md",
+      "sha": "15518ca963fb265c4eb4a5a0f91f34238730f7b9",
+      "size": 1618
+    },
+    {
+      "ref": "feature/home",
+      "path": "index.html",
+      "sha": "e80f2d9b630cdef0b0cf9a02a72860a1ac7c1fa8",
+      "size": 14176
+    },
+    {
+      "ref": "feature/home",
+      "path": "onlymap",
+      "sha": "978e4cd454a69ce33cf4b87598f369a1aec14a0d",
+      "size": 3041
+    },
+    {
+      "ref": "feature/home",
+      "path": "프로토타입",
+      "sha": "8aec984bd2099161c061f4e1811ebcb37b0ff0a3",
+      "size": 10293
+    },
+    {
+      "ref": "feature/map",
+      "path": "Plus code js 코드",
+      "sha": "9f4ffb8a375de1e1e5c6b81787481ca34d284394",
+      "size": 16615
+    },
+    {
+      "ref": "feature/map",
+      "path": "README.md",
+      "sha": "15518ca963fb265c4eb4a5a0f91f34238730f7b9",
+      "size": 1618
+    },
+    {
+      "ref": "feature/map",
+      "path": "map/index.html",
+      "sha": "9bff0180bc62e79a368329a2b6706f8d0fc84d65",
+      "size": 788
+    },
+    {
+      "ref": "feature/map",
+      "path": "map/map.js",
+      "sha": "ce63340f94d62c312dcb2a1d35d46de9e5890b06",
+      "size": 46881
+    },
+    {
+      "ref": "feature/map",
+      "path": "maptest.html",
+      "sha": "113b9c209d7b9839b3fd7d5e0964b7bf04368d22",
+      "size": 5173
+    },
+    {
+      "ref": "feature/map",
+      "path": "맵x제휴정보",
+      "sha": "de5eb44286ed2bcec5a258bea5c869a996748bea",
+      "size": 35491
+    },
+    {
+      "ref": "feature/map",
+      "path": "위치 마크 플러스 코드",
+      "sha": "9ea958b60da78e5cc9031a31d19282293eb88dc4",
+      "size": 10787
+    },
+    {
+      "ref": "feature/map",
+      "path": "지도",
+      "sha": "4c31611e83d530445a8be01eb4c482d39abf59d0",
+      "size": 10197
+    },
+    {
+      "ref": "feature/map",
+      "path": "지도 마크 현위치.js",
+      "sha": "0de6b22a484b4590b85bd31ef25a9516d8e54805",
+      "size": 10308
+    },
+    {
+      "ref": "feature/map",
+      "path": "프로토타입",
+      "sha": "8aec984bd2099161c061f4e1811ebcb37b0ff0a3",
+      "size": 10293
+    },
+    {
+      "ref": "feature/stores",
+      "path": "LIONS칼리지제휴.txt",
+      "sha": "de8e3d6bb53c17204e75d0963ee07c84b336fa04",
+      "size": 3449
+    },
+    {
+      "ref": "feature/stores",
+      "path": "README.md",
+      "sha": "15518ca963fb265c4eb4a5a0f91f34238730f7b9",
+      "size": 1618
+    },
+    {
+      "ref": "feature/stores",
+      "path": "경상대학제휴.txt",
+      "sha": "2dda5fb62e18f42b72a3400d7bad7b56714215b2",
+      "size": 4304
+    },
+    {
+      "ref": "feature/stores",
+      "path": "공학대학제휴.txt",
+      "sha": "06e62a0561a4783e493a1fe94c7bd74e5a68490c",
+      "size": 14561
+    },
+    {
+      "ref": "feature/stores",
+      "path": "글로벌문화통상대학제휴.txt",
+      "sha": "a0374dd302a1f8c3049b4c35dbb528760c0c8062",
+      "size": 4500
+    },
+    {
+      "ref": "feature/stores",
+      "path": "디자인대학제휴.txt",
+      "sha": "d6d3673aa21d92d2f0f2737cefc76ec1ba033b53",
+      "size": 2078
+    },
+    {
+      "ref": "feature/stores",
+      "path": "소프트융합대학제휴.txt",
+      "sha": "b204b2b7a914e18da81597b784654fbf69007eaf",
+      "size": 9048
+    },
+    {
+      "ref": "feature/stores",
+      "path": "약학대학제휴.txt",
+      "sha": "8fc98b75c36a99d1b41a3ce442a7c4412a746c3c",
+      "size": 3084
+    },
+    {
+      "ref": "feature/stores",
+      "path": "예체능대학제휴.txt",
+      "sha": "cb0ba1d379ae6174b45f0b1f10df7a6f7083657e",
+      "size": 938
+    },
+    {
+      "ref": "feature/stores",
+      "path": "첨단융합대학제휴.txt",
+      "sha": "9bd6382f705d74a0fff442676f3c35d350c55760",
+      "size": 5449
+    },
+    {
+      "ref": "feature/stores",
+      "path": "총학생회 제휴",
+      "sha": "655b45ace3a00d2771530e6e910c5aa945994ac5",
+      "size": 7934
+    },
+    {
+      "ref": "feature/stores",
+      "path": "커뮤니케이션&컬쳐대학제휴.txt",
+      "sha": "db9825934986e4913c4ced8bbe2d326dcde64fa2",
+      "size": 2564
+    },
+    {
+      "ref": "feature/stores",
+      "path": "프로토타입",
+      "sha": "8aec984bd2099161c061f4e1811ebcb37b0ff0a3",
+      "size": 10293
+    }
+  ],
+  "note": "main and xxunxin-patch-1 have identical trees (README, global college TXT, prototype); feature/stores TXT selected as requested."
+}

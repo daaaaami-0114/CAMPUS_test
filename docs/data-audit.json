@@ -1,0 +1,1614 @@
+{
+  "files": [
+    {
+      "file": "LIONS칼리지제휴.txt",
+      "gitBlobSha": "de8e3d6bb53c17204e75d0963ee07c84b336fa04",
+      "records": 30,
+      "mappable": 28
+    },
+    {
+      "file": "경상대학제휴.txt",
+      "gitBlobSha": "2dda5fb62e18f42b72a3400d7bad7b56714215b2",
+      "records": 32,
+      "mappable": 30
+    },
+    {
+      "file": "공학대학제휴.txt",
+      "gitBlobSha": "06e62a0561a4783e493a1fe94c7bd74e5a68490c",
+      "records": 101,
+      "mappable": 97
+    },
+    {
+      "file": "글로벌문화통상대학제휴.txt",
+      "gitBlobSha": "a0374dd302a1f8c3049b4c35dbb528760c0c8062",
+      "records": 40,
+      "mappable": 39
+    },
+    {
+      "file": "디자인대학제휴.txt",
+      "gitBlobSha": "d6d3673aa21d92d2f0f2737cefc76ec1ba033b53",
+      "records": 15,
+      "mappable": 15
+    },
+    {
+      "file": "소프트융합대학제휴.txt",
+      "gitBlobSha": "b204b2b7a914e18da81597b784654fbf69007eaf",
+      "records": 64,
+      "mappable": 56
+    },
+    {
+      "file": "약학대학제휴.txt",
+      "gitBlobSha": "8fc98b75c36a99d1b41a3ce442a7c4412a746c3c",
+      "records": 28,
+      "mappable": 28
+    },
+    {
+      "file": "예체능대학제휴.txt",
+      "gitBlobSha": "cb0ba1d379ae6174b45f0b1f10df7a6f7083657e",
+      "records": 6,
+      "mappable": 6
+    },
+    {
+      "file": "첨단융합대학제휴.txt",
+      "gitBlobSha": "9bd6382f705d74a0fff442676f3c35d350c55760",
+      "records": 47,
+      "mappable": 0
+    },
+    {
+      "file": "총학생회 제휴",
+      "gitBlobSha": "655b45ace3a00d2771530e6e910c5aa945994ac5",
+      "records": 42,
+      "mappable": 32
+    },
+    {
+      "file": "커뮤니케이션&컬쳐대학제휴.txt",
+      "gitBlobSha": "db9825934986e4913c4ced8bbe2d326dcde64fa2",
+      "records": 19,
+      "mappable": 19
+    }
+  ],
+  "total": 424,
+  "mappable": 350,
+  "uniquePins": 129,
+  "excluded": [
+    {
+      "id": "로드락비어@LIONS칼리지제휴.txt:26",
+      "name": "로드락비어",
+      "category": "",
+      "benefit": "치킨 메뉴 + 탕 메뉴 동시 주문 시 주류 1병 제공",
+      "condition": "",
+      "period": "",
+      "orgType": "단과대",
+      "orgName": "LIONS칼리지",
+      "sourceFile": "LIONS칼리지제휴.txt",
+      "sourceLine": 26,
+      "locationText": "",
+      "reason": "위치 정보 없음"
+    },
+    {
+      "id": "한양사인쇄복사제본@LIONS칼리지제휴.txt:31",
+      "name": "한양사 인쇄복사제본",
+      "category": "생활",
+      "benefit": "5000원 이상 현금/계좌이체 결제 시 10% 할인",
+      "condition": "",
+      "period": "",
+      "orgType": "단과대",
+      "orgName": "LIONS칼리지",
+      "sourceFile": "LIONS칼리지제휴.txt",
+      "sourceLine": 31,
+      "locationText": "",
+      "reason": "위치 정보 없음"
+    },
+    {
+      "id": "동그라미(써클)@경상대학제휴.txt:32",
+      "name": "동그라미(써클)",
+      "category": "술집",
+      "benefit": "4인 이상 방문 시 음료 1캔 제공, 테이블당 메인 메뉴 2개 이상 주문 시 감자튀김 서비스",
+      "condition": "",
+      "period": "",
+      "orgType": "단과대",
+      "orgName": "경상대학",
+      "sourceFile": "경상대학제휴.txt",
+      "sourceLine": 32,
+      "locationText": "",
+      "reason": "위치 정보 없음"
+    },
+    {
+      "id": "벗히얼크로스핏@경상대학제휴.txt:33",
+      "name": "벗히얼 크로스핏",
+      "category": "생활",
+      "benefit": "친구랑 동시 등록 시 1개월 1만원 할인, 3개월 2만원 할인(인당 할인)",
+      "condition": "",
+      "period": "",
+      "orgType": "단과대",
+      "orgName": "경상대학",
+      "sourceFile": "경상대학제휴.txt",
+      "sourceLine": 33,
+      "locationText": "",
+      "reason": "위치 정보 없음"
+    },
+    {
+      "id": "동양솥밥@공학대학제휴.txt:82",
+      "name": "동양솥밥",
+      "category": "식당",
+      "benefit": "4인 이상 방문 시 사이드(랜덤) 1개 제공 (방학 기간 4인 중 1명만 공대여도 제휴 가능 )",
+      "condition": "",
+      "period": "",
+      "orgType": "단과대",
+      "orgName": "공학대학",
+      "sourceFile": "공학대학제휴.txt",
+      "sourceLine": 82,
+      "locationText": "",
+      "reason": "위치 정보 없음"
+    },
+    {
+      "id": "마티아스김밥@공학대학제휴.txt:87",
+      "name": "마티아스김밥",
+      "category": "식당",
+      "benefit": "현금 or 계좌이체 시 500원 할인, 카드결제 시 붕어빵 1개 제공 (겨울한정 )",
+      "condition": "",
+      "period": "",
+      "orgType": "단과대",
+      "orgName": "공학대학",
+      "sourceFile": "공학대학제휴.txt",
+      "sourceLine": 87,
+      "locationText": "",
+      "reason": "위치 정보 없음"
+    },
+    {
+      "id": "순뼈감@공학대학제휴.txt:94",
+      "name": "순뼈감",
+      "category": "식당",
+      "benefit": "2인 이상 방문 시 음료 1개 제공 or 전골류 주문시 사리 1개 제공",
+      "condition": "",
+      "period": "",
+      "orgType": "단과대",
+      "orgName": "공학대학",
+      "sourceFile": "공학대학제휴.txt",
+      "sourceLine": 94,
+      "locationText": "",
+      "reason": "위치 정보 없음"
+    },
+    {
+      "id": "양식당@공학대학제휴.txt:98",
+      "name": "양식당",
+      "category": "",
+      "benefit": "3인 이상 방문 시 에이드 or 갈릭바게트 제공",
+      "condition": "",
+      "period": "",
+      "orgType": "단과대",
+      "orgName": "공학대학",
+      "sourceFile": "공학대학제휴.txt",
+      "sourceLine": 98,
+      "locationText": "",
+      "reason": "위치 정보 없음"
+    },
+    {
+      "id": "로드락비어@글로벌문화통상대학제휴.txt:38",
+      "name": "로드락비어",
+      "category": "술집",
+      "benefit": "4인 이상 방문 시 음료 1캔 서비스",
+      "condition": "",
+      "period": "",
+      "orgType": "단과대",
+      "orgName": "글로벌문화통상대학",
+      "sourceFile": "글로벌문화통상대학제휴.txt",
+      "sourceLine": 38,
+      "locationText": "",
+      "reason": "위치 정보 없음"
+    },
+    {
+      "id": "원조감자탕일미집@소프트융합대학제휴.txt:33",
+      "name": "원조 감자탕 일미집",
+      "category": "식당",
+      "benefit": "2인 이상 방문하여 1인 식사(백반) 주문 시 펩시 제로 355ml 1캔 제공, 감자탕 중짜 이상 주문 시 볶음밥 또는 사리 중 택 1 제공",
+      "condition": "",
+      "period": "",
+      "orgType": "단과대",
+      "orgName": "소프트융합대학",
+      "sourceFile": "소프트융합대학제휴.txt",
+      "sourceLine": 33,
+      "locationText": "플러스 코드 확인 필요",
+      "reason": "지원하지 않거나 잘못된 위치 형식"
+    },
+    {
+      "id": "오쏘커피@소프트융합대학제휴.txt:87",
+      "name": "오쏘커피",
+      "category": "카페",
+      "benefit": "테이크아웃 또는 매장 이용 시 음료 1잔당 500원 할인",
+      "condition": "",
+      "period": "",
+      "orgType": "단과대",
+      "orgName": "소프트융합대학",
+      "sourceFile": "소프트융합대학제휴.txt",
+      "sourceLine": 87,
+      "locationText": "플러스 코드 확인 필요",
+      "reason": "지원하지 않거나 잘못된 위치 형식"
+    },
+    {
+      "id": "썬더커피@소프트융합대학제휴.txt:95",
+      "name": "썬더커피",
+      "category": "카페",
+      "benefit": "음료 4잔 주문 시 아메리카노 1잔 제공",
+      "condition": "",
+      "period": "",
+      "orgType": "단과대",
+      "orgName": "소프트융합대학",
+      "sourceFile": "소프트융합대학제휴.txt",
+      "sourceLine": 95,
+      "locationText": "플러스 코드 확인 필요",
+      "reason": "지원하지 않거나 잘못된 위치 형식"
+    },
+    {
+      "id": "삐노누아@소프트융합대학제휴.txt:99",
+      "name": "삐노누아",
+      "category": "카페",
+      "benefit": "테이크아웃 시 모든 음료 10% 할인, 매장 이용 시 1인 1음료와 디저트 주문 시 디저트 300원 할인",
+      "condition": "",
+      "period": "",
+      "orgType": "단과대",
+      "orgName": "소프트융합대학",
+      "sourceFile": "소프트융합대학제휴.txt",
+      "sourceLine": 99,
+      "locationText": "플러스 코드 확인 필요",
+      "reason": "지원하지 않거나 잘못된 위치 형식"
+    },
+    {
+      "id": "트라이뽀티@소프트융합대학제휴.txt:107",
+      "name": "트라이뽀티",
+      "category": "카페",
+      "benefit": "현금/계좌이체 시 8,000원 이상 구매하면 500원 즉시 할인, 4잔 이상 구매하면 1,000원 즉시 할인",
+      "condition": "",
+      "period": "",
+      "orgType": "단과대",
+      "orgName": "소프트융합대학",
+      "sourceFile": "소프트융합대학제휴.txt",
+      "sourceLine": 107,
+      "locationText": "플러스 코드 확인 필요",
+      "reason": "지원하지 않거나 잘못된 위치 형식"
+    },
+    {
+      "id": "브리드복싱앤크로스핏@소프트융합대학제휴.txt:117",
+      "name": "브리드 복싱앤 크로스핏",
+      "category": "생활",
+      "benefit": "3개월 이상 가입 시 이벤트 가격에서 20,000원 추가 할인, 사물함 및 티셔츠 이용권 무료 제공(총 40,000원 상당의 혜택)",
+      "condition": "",
+      "period": "",
+      "orgType": "단과대",
+      "orgName": "소프트융합대학",
+      "sourceFile": "소프트융합대학제휴.txt",
+      "sourceLine": 117,
+      "locationText": "플러스 코드 확인 필요",
+      "reason": "지원하지 않거나 잘못된 위치 형식"
+    },
+    {
+      "id": "동그라미(써클)@소프트융합대학제휴.txt:119",
+      "name": "동그라미(써클)",
+      "category": "",
+      "benefit": "4인 이상 테이블당 음료 1캔 제공, 50,000원 이상 현금/계좌이체 시 5% 할인",
+      "condition": "",
+      "period": "",
+      "orgType": "단과대",
+      "orgName": "소프트융합대학",
+      "sourceFile": "소프트융합대학제휴.txt",
+      "sourceLine": 119,
+      "locationText": "플러스 코드 확인 필요",
+      "reason": "지원하지 않거나 잘못된 위치 형식"
+    },
+    {
+      "id": "더치킨@소프트융합대학제휴.txt:129",
+      "name": "더치킨",
+      "category": "술집",
+      "benefit": "위풍당닭, 사계천왕 또는 치뽀끼 주문 시 감자튀김 제공",
+      "condition": "",
+      "period": "",
+      "orgType": "단과대",
+      "orgName": "소프트융합대학",
+      "sourceFile": "소프트융합대학제휴.txt",
+      "sourceLine": 129,
+      "locationText": "플러스 코드 확인 필요",
+      "reason": "지원하지 않거나 잘못된 위치 형식"
+    },
+    {
+      "id": "기찬고기@첨단융합대학제휴.txt:2",
+      "name": "기찬고기",
+      "category": "식당",
+      "benefit": "4인 이상 방문 시 냉국수, 찌개, 버섯 중 택 1 제공",
+      "condition": "",
+      "period": "",
+      "orgType": "단과대",
+      "orgName": "첨단융합대학",
+      "sourceFile": "첨단융합대학제휴.txt",
+      "sourceLine": 2,
+      "locationText": "",
+      "reason": "위치 정보 없음"
+    },
+    {
+      "id": "이서식당@첨단융합대학제휴.txt:3",
+      "name": "이서식당",
+      "category": "식당",
+      "benefit": "2인 이상 방문 시 음료수 1캔 제공 / 4인 이상 방문 시 음료수 2캔 or 주류 1병 제공",
+      "condition": "",
+      "period": "",
+      "orgType": "단과대",
+      "orgName": "첨단융합대학",
+      "sourceFile": "첨단융합대학제휴.txt",
+      "sourceLine": 3,
+      "locationText": "",
+      "reason": "위치 정보 없음"
+    },
+    {
+      "id": "교반@첨단융합대학제휴.txt:4",
+      "name": "교반",
+      "category": "식당",
+      "benefit": "(주류, 안주 메뉴 한정) 30,000원 이상 주문 시 육회 한 접시 제공 / 4인 이상 테이블 음료수 2개 제공",
+      "condition": "",
+      "period": "",
+      "orgType": "단과대",
+      "orgName": "첨단융합대학",
+      "sourceFile": "첨단융합대학제휴.txt",
+      "sourceLine": 4,
+      "locationText": "",
+      "reason": "위치 정보 없음"
+    },
+    {
+      "id": "보배반점@첨단융합대학제휴.txt:5",
+      "name": "보배반점",
+      "category": "식당",
+      "benefit": "4인 이상 테이블에 마라 만두 4p 제공",
+      "condition": "",
+      "period": "",
+      "orgType": "단과대",
+      "orgName": "첨단융합대학",
+      "sourceFile": "첨단융합대학제휴.txt",
+      "sourceLine": 5,
+      "locationText": "",
+      "reason": "위치 정보 없음"
+    },
+    {
+      "id": "도야짬뽕@첨단융합대학제휴.txt:6",
+      "name": "도야짬뽕",
+      "category": "식당",
+      "benefit": "2인 이상 방문 시 음료수 1캔 제공",
+      "condition": "",
+      "period": "",
+      "orgType": "단과대",
+      "orgName": "첨단융합대학",
+      "sourceFile": "첨단융합대학제휴.txt",
+      "sourceLine": 6,
+      "locationText": "",
+      "reason": "위치 정보 없음"
+    },
+    {
+      "id": "페퍼로니버튼@첨단융합대학제휴.txt:7",
+      "name": "페퍼로니 버튼",
+      "category": "식당",
+      "benefit": "캔 음료 1캔 제공 (학생증 지참, 피자 사이즈 상관X)",
+      "condition": "",
+      "period": "",
+      "orgType": "단과대",
+      "orgName": "첨단융합대학",
+      "sourceFile": "첨단융합대학제휴.txt",
+      "sourceLine": 7,
+      "locationText": "",
+      "reason": "위치 정보 없음"
+    },
+    {
+      "id": "참새방앗간@첨단융합대학제휴.txt:8",
+      "name": "참새 방앗간",
+      "category": "식당",
+      "benefit": "3인 이상 방문 시 음료수 or 사리 1인분 제공",
+      "condition": "",
+      "period": "",
+      "orgType": "단과대",
+      "orgName": "첨단융합대학",
+      "sourceFile": "첨단융합대학제휴.txt",
+      "sourceLine": 8,
+      "locationText": "",
+      "reason": "위치 정보 없음"
+    },
+    {
+      "id": "육앤샤@첨단융합대학제휴.txt:9",
+      "name": "육앤샤",
+      "category": "식당",
+      "benefit": "4인분 이상 주문 시 육회비빔밥 제공 or 소주 3,000원 (두 가지 모두 오후 6시 이후 방문 시 적용)",
+      "condition": "",
+      "period": "",
+      "orgType": "단과대",
+      "orgName": "첨단융합대학",
+      "sourceFile": "첨단융합대학제휴.txt",
+      "sourceLine": 9,
+      "locationText": "",
+      "reason": "위치 정보 없음"
+    },
+    {
+      "id": "유가네닭갈비@첨단융합대학제휴.txt:10",
+      "name": "유가네 닭갈비",
+      "category": "식당",
+      "benefit": "2인 이상 방문 시 또는 단품(고기)메뉴 주문 시 음료수 1캔 제공",
+      "condition": "",
+      "period": "",
+      "orgType": "단과대",
+      "orgName": "첨단융합대학",
+      "sourceFile": "첨단융합대학제휴.txt",
+      "sourceLine": 10,
+      "locationText": "",
+      "reason": "위치 정보 없음"
+    },
+    {
+      "id": "이삭토스트@첨단융합대학제휴.txt:11",
+      "name": "이삭 토스트",
+      "category": "식당",
+      "benefit": "토스트&음료 구매 시 1,000원 할인",
+      "condition": "",
+      "period": "",
+      "orgType": "단과대",
+      "orgName": "첨단융합대학",
+      "sourceFile": "첨단융합대학제휴.txt",
+      "sourceLine": 11,
+      "locationText": "",
+      "reason": "위치 정보 없음"
+    },
+    {
+      "id": "양식당@첨단융합대학제휴.txt:12",
+      "name": "양식당",
+      "category": "식당",
+      "benefit": "2인 이상 방문 시 빅갈릭바게트 or 음료수 1캔 제공",
+      "condition": "",
+      "period": "",
+      "orgType": "단과대",
+      "orgName": "첨단융합대학",
+      "sourceFile": "첨단융합대학제휴.txt",
+      "sourceLine": 12,
+      "locationText": "",
+      "reason": "위치 정보 없음"
+    },
+    {
+      "id": "앤의식탁@첨단융합대학제휴.txt:13",
+      "name": "앤의식탁",
+      "category": "식당",
+      "benefit": "2인 이상 방문 시 음료수 1캔 제공",
+      "condition": "",
+      "period": "",
+      "orgType": "단과대",
+      "orgName": "첨단융합대학",
+      "sourceFile": "첨단융합대학제휴.txt",
+      "sourceLine": 13,
+      "locationText": "",
+      "reason": "위치 정보 없음"
+    },
+    {
+      "id": "언니네화덕핏짜@첨단융합대학제휴.txt:14",
+      "name": "언니네 화덕핏짜",
+      "category": "식당",
+      "benefit": "3인 이상 테이블 음료수 하나 제공 / 현금 및 계좌이체 시 메뉴 하나 당 1,000원 할인",
+      "condition": "",
+      "period": "",
+      "orgType": "단과대",
+      "orgName": "첨단융합대학",
+      "sourceFile": "첨단융합대학제휴.txt",
+      "sourceLine": 14,
+      "locationText": "",
+      "reason": "위치 정보 없음"
+    },
+    {
+      "id": "버텍스@첨단융합대학제휴.txt:15",
+      "name": "버텍스",
+      "category": "식당",
+      "benefit": "추가 메뉴 1회 무료 제공 (닭고기, 새우, 야채 볶음밥 제외) / 4인 이상 주문 시 음료수 1캔 제공 (포장 시 동일 적용)",
+      "condition": "",
+      "period": "",
+      "orgType": "단과대",
+      "orgName": "첨단융합대학",
+      "sourceFile": "첨단융합대학제휴.txt",
+      "sourceLine": 15,
+      "locationText": "",
+      "reason": "위치 정보 없음"
+    },
+    {
+      "id": "예산닭갈비감자탕@첨단융합대학제휴.txt:16",
+      "name": "예산닭갈비 감자탕",
+      "category": "식당",
+      "benefit": "테이블당 음료수 1캔 제공",
+      "condition": "",
+      "period": "",
+      "orgType": "단과대",
+      "orgName": "첨단융합대학",
+      "sourceFile": "첨단융합대학제휴.txt",
+      "sourceLine": 16,
+      "locationText": "",
+      "reason": "위치 정보 없음"
+    },
+    {
+      "id": "신선샤브&칼국수@첨단융합대학제휴.txt:17",
+      "name": "신선샤브 &칼국수",
+      "category": "식당",
+      "benefit": "서비스 (야채, 버섯, 칼국수, 물만두, 볶음밥, 탄산음료) 중 택 1 (네이버 영수증과 중복 가능, 학생증 지참)",
+      "condition": "",
+      "period": "",
+      "orgType": "단과대",
+      "orgName": "첨단융합대학",
+      "sourceFile": "첨단융합대학제휴.txt",
+      "sourceLine": 17,
+      "locationText": "",
+      "reason": "위치 정보 없음"
+    },
+    {
+      "id": "미쳐버린파닭@첨단융합대학제휴.txt:18",
+      "name": "미쳐버린 파닭",
+      "category": "식당",
+      "benefit": "테이블 당 1,000원 상당의 서비스 제공 / 7만원 이상 주문 시 떡볶이 1인분 제공",
+      "condition": "",
+      "period": "",
+      "orgType": "단과대",
+      "orgName": "첨단융합대학",
+      "sourceFile": "첨단융합대학제휴.txt",
+      "sourceLine": 18,
+      "locationText": "",
+      "reason": "위치 정보 없음"
+    },
+    {
+      "id": "정직유부@첨단융합대학제휴.txt:19",
+      "name": "정직유부",
+      "category": "식당",
+      "benefit": "1인분 구매 시 팩 음료 제공",
+      "condition": "",
+      "period": "",
+      "orgType": "단과대",
+      "orgName": "첨단융합대학",
+      "sourceFile": "첨단융합대학제휴.txt",
+      "sourceLine": 19,
+      "locationText": "",
+      "reason": "위치 정보 없음"
+    },
+    {
+      "id": "더치킨@첨단융합대학제휴.txt:20",
+      "name": "더치킨",
+      "category": "식당",
+      "benefit": "사계천왕 or 치뽀끼 주문 시 감자튀김 추가",
+      "condition": "",
+      "period": "",
+      "orgType": "단과대",
+      "orgName": "첨단융합대학",
+      "sourceFile": "첨단융합대학제휴.txt",
+      "sourceLine": 20,
+      "locationText": "",
+      "reason": "위치 정보 없음"
+    },
+    {
+      "id": "핵밥@첨단융합대학제휴.txt:21",
+      "name": "핵밥",
+      "category": "식당",
+      "benefit": "4인 이상 테이블에 카라아게 5p 제공 or 인당 음료 1캔 제공 (중복 불가, 네이버 리뷰 작성 필요)",
+      "condition": "",
+      "period": "",
+      "orgType": "단과대",
+      "orgName": "첨단융합대학",
+      "sourceFile": "첨단융합대학제휴.txt",
+      "sourceLine": 21,
+      "locationText": "",
+      "reason": "위치 정보 없음"
+    },
+    {
+      "id": "헤브론카페@첨단융합대학제휴.txt:23",
+      "name": "헤브론 카페",
+      "category": "카페",
+      "benefit": "음료 주문 시 500원 할인 / 만원의 행복 메뉴 1,000원 할인",
+      "condition": "",
+      "period": "",
+      "orgType": "단과대",
+      "orgName": "첨단융합대학",
+      "sourceFile": "첨단융합대학제휴.txt",
+      "sourceLine": 23,
+      "locationText": "",
+      "reason": "위치 정보 없음"
+    },
+    {
+      "id": "신디도넛@첨단융합대학제휴.txt:24",
+      "name": "신디도넛",
+      "category": "카페",
+      "benefit": "음료 + 도넛 10,000원 이상 주문 시 5% 할인 / 50,000원 이상 주문 시 7% 할인 (계좌이체 or 현금결제 시 적용)",
+      "condition": "",
+      "period": "",
+      "orgType": "단과대",
+      "orgName": "첨단융합대학",
+      "sourceFile": "첨단융합대학제휴.txt",
+      "sourceLine": 24,
+      "locationText": "",
+      "reason": "위치 정보 없음"
+    },
+    {
+      "id": "코이노커피@첨단융합대학제휴.txt:25",
+      "name": "코이노 커피",
+      "category": "카페",
+      "benefit": "방문 인원 수 만큼 500원 할인 (테이크 아웃, 매장 이용 둘 다 가능)",
+      "condition": "",
+      "period": "",
+      "orgType": "단과대",
+      "orgName": "첨단융합대학",
+      "sourceFile": "첨단융합대학제휴.txt",
+      "sourceLine": 25,
+      "locationText": "",
+      "reason": "위치 정보 없음"
+    },
+    {
+      "id": "시저커피@첨단융합대학제휴.txt:26",
+      "name": "시저커피",
+      "category": "카페",
+      "benefit": "음료 한 잔당 500원 할인",
+      "condition": "",
+      "period": "",
+      "orgType": "단과대",
+      "orgName": "첨단융합대학",
+      "sourceFile": "첨단융합대학제휴.txt",
+      "sourceLine": 26,
+      "locationText": "",
+      "reason": "위치 정보 없음"
+    },
+    {
+      "id": "묵커피바@첨단융합대학제휴.txt:27",
+      "name": "묵커피바",
+      "category": "카페",
+      "benefit": "15,000원 이상 결제 시 결제 금액의 10% 할인 / 주문제작 케이크 2,000원 할인 (주말 제외 적용)",
+      "condition": "",
+      "period": "",
+      "orgType": "단과대",
+      "orgName": "첨단융합대학",
+      "sourceFile": "첨단융합대학제휴.txt",
+      "sourceLine": 27,
+      "locationText": "",
+      "reason": "위치 정보 없음"
+    },
+    {
+      "id": "썬더커피@첨단융합대학제휴.txt:28",
+      "name": "썬더커피",
+      "category": "카페",
+      "benefit": "음료 4잔 주문 시 venti size 아메리카노 1잔 제공 (더치페이 가능, 테이크 아웃 시 가능)",
+      "condition": "",
+      "period": "",
+      "orgType": "단과대",
+      "orgName": "첨단융합대학",
+      "sourceFile": "첨단융합대학제휴.txt",
+      "sourceLine": 28,
+      "locationText": "",
+      "reason": "위치 정보 없음"
+    },
+    {
+      "id": "오멜트@첨단융합대학제휴.txt:29",
+      "name": "오멜트",
+      "category": "카페",
+      "benefit": "음료 구매 시 매장 취식 500원, 테이크 아웃 1000원 할인 / 음료와 디저트 구매 시 매장 취식 1000원, 테이크 아웃 1500원 할인",
+      "condition": "",
+      "period": "",
+      "orgType": "단과대",
+      "orgName": "첨단융합대학",
+      "sourceFile": "첨단융합대학제휴.txt",
+      "sourceLine": 29,
+      "locationText": "",
+      "reason": "위치 정보 없음"
+    },
+    {
+      "id": "UP플레이스@첨단융합대학제휴.txt:30",
+      "name": "UP플레이스",
+      "category": "카페",
+      "benefit": "테이크 아웃 음료 전체 500원 할인 or 홀 내에서 아메리카노 (사이즈 무관) 500원 할인 (중복 가능)",
+      "condition": "",
+      "period": "",
+      "orgType": "단과대",
+      "orgName": "첨단융합대학",
+      "sourceFile": "첨단융합대학제휴.txt",
+      "sourceLine": 30,
+      "locationText": "",
+      "reason": "위치 정보 없음"
+    },
+    {
+      "id": "이스턴문@첨단융합대학제휴.txt:31",
+      "name": "이스턴문",
+      "category": "카페",
+      "benefit": "12~17시 인당 500원 할인 / 17시 이후 주류메뉴 4개 이상 주문 시 감자칩 1개 제공 (스토리 태그 후 공유 or 영수증 리뷰 시)",
+      "condition": "",
+      "period": "",
+      "orgType": "단과대",
+      "orgName": "첨단융합대학",
+      "sourceFile": "첨단융합대학제휴.txt",
+      "sourceLine": 31,
+      "locationText": "",
+      "reason": "위치 정보 없음"
+    },
+    {
+      "id": "카페디캔바스@첨단융합대학제휴.txt:32",
+      "name": "카페 디캔바스",
+      "category": "카페",
+      "benefit": "아메리카노 주문 시 500원 할인",
+      "condition": "",
+      "period": "",
+      "orgType": "단과대",
+      "orgName": "첨단융합대학",
+      "sourceFile": "첨단융합대학제휴.txt",
+      "sourceLine": 32,
+      "locationText": "",
+      "reason": "위치 정보 없음"
+    },
+    {
+      "id": "로드락비어@첨단융합대학제휴.txt:34",
+      "name": "로드락비어",
+      "category": "주류",
+      "benefit": "18시 이전 방문 시 음료 2캔 or 생맥주 1잔 제공",
+      "condition": "",
+      "period": "",
+      "orgType": "단과대",
+      "orgName": "첨단융합대학",
+      "sourceFile": "첨단융합대학제휴.txt",
+      "sourceLine": 34,
+      "locationText": "",
+      "reason": "위치 정보 없음"
+    },
+    {
+      "id": "만취@첨단융합대학제휴.txt:35",
+      "name": "만취",
+      "category": "주류",
+      "benefit": "3인 이상 테이블 (1인 1병) 라면 또는 우동 제공 / 4인 이상 테이블 파인애플 샤베트 1개 제공",
+      "condition": "",
+      "period": "",
+      "orgType": "단과대",
+      "orgName": "첨단융합대학",
+      "sourceFile": "첨단융합대학제휴.txt",
+      "sourceLine": 35,
+      "locationText": "",
+      "reason": "위치 정보 없음"
+    },
+    {
+      "id": "역전할머니맥주@첨단융합대학제휴.txt:36",
+      "name": "역전 할머니맥주",
+      "category": "주류",
+      "benefit": "3인 이상 방문 시 테이블 당 음료 1캔 제공",
+      "condition": "",
+      "period": "",
+      "orgType": "단과대",
+      "orgName": "첨단융합대학",
+      "sourceFile": "첨단융합대학제휴.txt",
+      "sourceLine": 36,
+      "locationText": "",
+      "reason": "위치 정보 없음"
+    },
+    {
+      "id": "달달포차@첨단융합대학제휴.txt:37",
+      "name": "달달포차",
+      "category": "주류",
+      "benefit": "계좌이체 시 소주 / 맥주 병당 500원 할인 (다른 이벤트와 중복 불가)",
+      "condition": "",
+      "period": "",
+      "orgType": "단과대",
+      "orgName": "첨단융합대학",
+      "sourceFile": "첨단융합대학제휴.txt",
+      "sourceLine": 37,
+      "locationText": "",
+      "reason": "위치 정보 없음"
+    },
+    {
+      "id": "써클@첨단융합대학제휴.txt:38",
+      "name": "써클",
+      "category": "주류",
+      "benefit": "5만원 이상 현금 또는 계좌이체 시 5% 할인 / 4인 이상 테이블 음료수 하나 제공 / 메인 메뉴 3개 이상 주문 시 소주 한 병 제공",
+      "condition": "",
+      "period": "",
+      "orgType": "단과대",
+      "orgName": "첨단융합대학",
+      "sourceFile": "첨단융합대학제휴.txt",
+      "sourceLine": 38,
+      "locationText": "",
+      "reason": "위치 정보 없음"
+    },
+    {
+      "id": "더술@첨단융합대학제휴.txt:39",
+      "name": "더술",
+      "category": "주류",
+      "benefit": "2~3인 방문 시 음료 1캔 제공 / 4인 이상 방문 시 서비스 메뉴 제공 / 현금 및 계좌이체 시 10% 할인",
+      "condition": "",
+      "period": "",
+      "orgType": "단과대",
+      "orgName": "첨단융합대학",
+      "sourceFile": "첨단융합대학제휴.txt",
+      "sourceLine": 39,
+      "locationText": "",
+      "reason": "위치 정보 없음"
+    },
+    {
+      "id": "에이플러스@첨단융합대학제휴.txt:40",
+      "name": "에이플러스",
+      "category": "주류",
+      "benefit": "찌개류 주문 시 라면사리 무한 / 10인 이하 테이블 쭈쭈바 제공 / 스토리 업로드 시 기본안주로 라면 제공 (심야타임 1시~5시 해당)",
+      "condition": "",
+      "period": "",
+      "orgType": "단과대",
+      "orgName": "첨단융합대학",
+      "sourceFile": "첨단융합대학제휴.txt",
+      "sourceLine": 40,
+      "locationText": "",
+      "reason": "위치 정보 없음"
+    },
+    {
+      "id": "레드버튼@첨단융합대학제휴.txt:41",
+      "name": "레드버튼",
+      "category": "주류",
+      "benefit": "식음료 결제 금액 10% 할인 / 첨융대 재학생 4인 이상 방문 시 1시간 쿠폰(1인 1매) 증정",
+      "condition": "",
+      "period": "",
+      "orgType": "단과대",
+      "orgName": "첨단융합대학",
+      "sourceFile": "첨단융합대학제휴.txt",
+      "sourceLine": 41,
+      "locationText": "",
+      "reason": "위치 정보 없음"
+    },
+    {
+      "id": "한양사@첨단융합대학제휴.txt:43",
+      "name": "한양사",
+      "category": "기타",
+      "benefit": "5,000원 이상 현금 결제 시 10% 할인",
+      "condition": "",
+      "period": "",
+      "orgType": "단과대",
+      "orgName": "첨단융합대학",
+      "sourceFile": "첨단융합대학제휴.txt",
+      "sourceLine": 43,
+      "locationText": "",
+      "reason": "위치 정보 없음"
+    },
+    {
+      "id": "슈퍼스타코인노래연습장@첨단융합대학제휴.txt:44",
+      "name": "슈퍼스타 코인노래연습장",
+      "category": "기타",
+      "benefit": "3,000원 이상 결제 시 물 1병 서비스 / 9곡 결제 시 2곡 서비스 / 30분 이상 결제 시 10분 서비스",
+      "condition": "",
+      "period": "",
+      "orgType": "단과대",
+      "orgName": "첨단융합대학",
+      "sourceFile": "첨단융합대학제휴.txt",
+      "sourceLine": 44,
+      "locationText": "",
+      "reason": "위치 정보 없음"
+    },
+    {
+      "id": "샛별코인노래연습장@첨단융합대학제휴.txt:45",
+      "name": "샛별 코인노래연습장",
+      "category": "기타",
+      "benefit": "3,000원 이상 결제 시 물 1병 서비스",
+      "condition": "",
+      "period": "",
+      "orgType": "단과대",
+      "orgName": "첨단융합대학",
+      "sourceFile": "첨단융합대학제휴.txt",
+      "sourceLine": 45,
+      "locationText": "",
+      "reason": "위치 정보 없음"
+    },
+    {
+      "id": "원조감자탕일미집@첨단융합대학제휴.txt:47",
+      "name": "원조감자탕 일미집",
+      "category": "식당",
+      "benefit": "2인당 음료 1캔 or 감자탕 주문 시 사리 제공",
+      "condition": "",
+      "period": "",
+      "orgType": "단과대",
+      "orgName": "첨단융합대학",
+      "sourceFile": "첨단융합대학제휴.txt",
+      "sourceLine": 47,
+      "locationText": "",
+      "reason": "위치 정보 없음"
+    },
+    {
+      "id": "일미닭갈비파전@첨단융합대학제휴.txt:48",
+      "name": "일미닭갈비 파전",
+      "category": "식당",
+      "benefit": "닭갈비 3인분 주문 시 볶음밥 1인분 제공 (테이블에 첨단융합대학 학생들로만 구성 시)",
+      "condition": "",
+      "period": "",
+      "orgType": "단과대",
+      "orgName": "첨단융합대학",
+      "sourceFile": "첨단융합대학제휴.txt",
+      "sourceLine": 48,
+      "locationText": "",
+      "reason": "위치 정보 없음"
+    },
+    {
+      "id": "동아리식당@첨단융합대학제휴.txt:49",
+      "name": "동아리 식당",
+      "category": "식당",
+      "benefit": "3인 이상 방문 시 된장 or 순두부 찌개 제공 (1인분 메뉴)",
+      "condition": "",
+      "period": "",
+      "orgType": "단과대",
+      "orgName": "첨단융합대학",
+      "sourceFile": "첨단융합대학제휴.txt",
+      "sourceLine": 49,
+      "locationText": "",
+      "reason": "위치 정보 없음"
+    },
+    {
+      "id": "탕화쿵푸@첨단융합대학제휴.txt:50",
+      "name": "탕화쿵푸",
+      "category": "식당",
+      "benefit": "2인 이상 방문 시 음료 제공 (탄산, 중국음료) or 주류 한 병 2,000원 할인 / 마라탕 12,000원 이상 주문 시 꼬치 1개 서비스 (중복 적용 불가)",
+      "condition": "",
+      "period": "",
+      "orgType": "단과대",
+      "orgName": "첨단융합대학",
+      "sourceFile": "첨단융합대학제휴.txt",
+      "sourceLine": 50,
+      "locationText": "",
+      "reason": "위치 정보 없음"
+    },
+    {
+      "id": "동양솥밥@첨단융합대학제휴.txt:51",
+      "name": "동양솥밥",
+      "category": "식당",
+      "benefit": "4인 이상 방문 시 계절에 맞는 사이드 메뉴 제공 (학생증 지참, 카카오톡 채널 추가)",
+      "condition": "",
+      "period": "",
+      "orgType": "단과대",
+      "orgName": "첨단융합대학",
+      "sourceFile": "첨단융합대학제휴.txt",
+      "sourceLine": 51,
+      "locationText": "",
+      "reason": "위치 정보 없음"
+    },
+    {
+      "id": "홍성마라미방@첨단융합대학제휴.txt:52",
+      "name": "홍성 마라미방",
+      "category": "식당",
+      "benefit": "3인 이상 테이블에 음료수 하나 제공 or 10,000원 이상 현금 결제 시 5% 할인",
+      "condition": "",
+      "period": "",
+      "orgType": "단과대",
+      "orgName": "첨단융합대학",
+      "sourceFile": "첨단융합대학제휴.txt",
+      "sourceLine": 52,
+      "locationText": "",
+      "reason": "위치 정보 없음"
+    },
+    {
+      "id": "YBM@총학생회 제휴:2",
+      "name": "YBM",
+      "category": "교육",
+      "benefit": "토익 수강료 90% 장학지원\n- 토플 프로모션 : YBM 토플 프리미엄 플랜 (248,000원), 목표 달성 시 수강료 100% 전액 환급 (미션 1 : 토플 5.0 이상 달성, 미션 2: 출석률 80% 달성)",
+      "condition": "",
+      "period": "",
+      "orgType": "총학생회",
+      "orgName": "총학생회",
+      "sourceFile": "총학생회 제휴",
+      "sourceLine": 2,
+      "locationText": "없음",
+      "reason": "위치 정보 없음"
+    },
+    {
+      "id": "뮤지컬[콰이어오브맨]@총학생회 제휴:4",
+      "name": "뮤지컬 [콰이어 오브 맨]",
+      "category": "",
+      "benefit": "전석 50% 할인, 1인 1매(본인만), 티켓 수령 시 증빙 확인 필요(현장수령), 인증번호 : univ_26man@",
+      "condition": "",
+      "period": "",
+      "orgType": "총학생회",
+      "orgName": "총학생회",
+      "sourceFile": "총학생회 제휴",
+      "sourceLine": 4,
+      "locationText": "없음",
+      "reason": "위치 정보 없음"
+    },
+    {
+      "id": "롯데렌터카@총학생회 제휴:5",
+      "name": "롯데 렌터카",
+      "category": "",
+      "benefit": "대여료 65% 할인, 첫 주행 완료하면 G car 패스 50% 할인",
+      "condition": "",
+      "period": "",
+      "orgType": "총학생회",
+      "orgName": "총학생회",
+      "sourceFile": "총학생회 제휴",
+      "sourceLine": 5,
+      "locationText": "없음",
+      "reason": "위치 정보 없음"
+    },
+    {
+      "id": "서울베스트의료의원@총학생회 제휴:11",
+      "name": "서울베스트의료의원",
+      "category": "의료",
+      "benefit": "2학기재학생 무료 국가건강검진",
+      "condition": "",
+      "period": "",
+      "orgType": "총학생회",
+      "orgName": "총학생회",
+      "sourceFile": "총학생회 제휴",
+      "sourceLine": 11,
+      "locationText": "H288+PR 서울특별시",
+      "reason": "짧은 Plus Code의 지역 기준 확인 필요"
+    },
+    {
+      "id": "청베스트내과의원@총학생회 제휴:12",
+      "name": "청베스트내과의원",
+      "category": "의료",
+      "benefit": "2학기재학생 무료 국가건강검진",
+      "condition": "",
+      "period": "",
+      "orgType": "총학생회",
+      "orgName": "총학생회",
+      "sourceFile": "총학생회 제휴",
+      "sourceLine": 12,
+      "locationText": "G28Q+RX 서울특별시",
+      "reason": "짧은 Plus Code의 지역 기준 확인 필요"
+    },
+    {
+      "id": "렛유인@총학생회 제휴:13",
+      "name": "렛유인",
+      "category": "교육",
+      "benefit": "취업 강의&기업분석자료 무료이용(온라인 취업 강의, 자소서&면접 관련 강의, 취업기업분석자료, 직무&기업 분석 콘텐츠), 이용기간 → 강의 : 수령일로부터 30일, 기업분석자료 : 수령일로부터 14일",
+      "condition": "",
+      "period": "",
+      "orgType": "총학생회",
+      "orgName": "총학생회",
+      "sourceFile": "총학생회 제휴",
+      "sourceLine": 13,
+      "locationText": "없음",
+      "reason": "위치 정보 없음"
+    },
+    {
+      "id": "마인드로직@총학생회 제휴:15",
+      "name": "마인드로직",
+      "category": "교육",
+      "benefit": "생성형 AI 50% 할인",
+      "condition": "",
+      "period": "",
+      "orgType": "총학생회",
+      "orgName": "총학생회",
+      "sourceFile": "총학생회 제휴",
+      "sourceLine": 15,
+      "locationText": "없음",
+      "reason": "위치 정보 없음"
+    },
+    {
+      "id": "오복당@총학생회 제휴:30",
+      "name": "오복당",
+      "category": "식당",
+      "benefit": "결제 금액의 10% 할인",
+      "condition": "",
+      "period": "",
+      "orgType": "총학생회",
+      "orgName": "총학생회",
+      "sourceFile": "총학생회 제휴",
+      "sourceLine": 30,
+      "locationText": "07082508345",
+      "reason": "지원하지 않거나 잘못된 위치 형식"
+    },
+    {
+      "id": "오렌지골프존GDR아카데미@총학생회 제휴:37",
+      "name": "오렌지 골프존 GDR 아카데미",
+      "category": "스포츠",
+      "benefit": "결제 금액의 10% 할인",
+      "condition": "",
+      "period": "",
+      "orgType": "총학생회",
+      "orgName": "총학생회",
+      "sourceFile": "총학생회 제휴",
+      "sourceLine": 37,
+      "locationText": "8X2M+7J 수원시 경기도",
+      "reason": "짧은 Plus Code의 지역 기준 확인 필요"
+    },
+    {
+      "id": "삼성미라클안과@총학생회 제휴:44",
+      "name": "삼성미라클안과",
+      "category": "의료",
+      "benefit": "시력교정술 할인, 안정밀검사 비용 무료 지원",
+      "condition": "",
+      "period": "",
+      "orgType": "총학생회",
+      "orgName": "총학생회",
+      "sourceFile": "총학생회 제휴",
+      "sourceLine": 44,
+      "locationText": "F2XH+JX 서울특별시",
+      "reason": "짧은 Plus Code의 지역 기준 확인 필요"
+    }
+  ],
+  "ignored": [
+    {
+      "line": 1,
+      "text": "LIONS칼리지",
+      "file": "LIONS칼리지제휴.txt"
+    },
+    {
+      "line": 1,
+      "text": "경상대학",
+      "file": "경상대학제휴.txt"
+    },
+    {
+      "line": 1,
+      "text": "글로벌문화통상대학",
+      "file": "글로벌문화통상대학제휴.txt"
+    },
+    {
+      "line": 1,
+      "text": "디자인대학",
+      "file": "디자인대학제휴.txt"
+    },
+    {
+      "line": 1,
+      "text": "소프트융합대학",
+      "file": "소프트융합대학제휴.txt"
+    },
+    {
+      "line": 1,
+      "text": "약학대학",
+      "file": "약학대학제휴.txt"
+    },
+    {
+      "line": 1,
+      "text": "예체능대학",
+      "file": "예체능대학제휴.txt"
+    },
+    {
+      "line": 1,
+      "text": "식당",
+      "file": "첨단융합대학제휴.txt"
+    },
+    {
+      "line": 22,
+      "text": "카페",
+      "file": "첨단융합대학제휴.txt"
+    },
+    {
+      "line": 33,
+      "text": "주류",
+      "file": "첨단융합대학제휴.txt"
+    },
+    {
+      "line": 42,
+      "text": "기타",
+      "file": "첨단융합대학제휴.txt"
+    },
+    {
+      "line": 46,
+      "text": "식당",
+      "file": "첨단융합대학제휴.txt"
+    },
+    {
+      "line": 1,
+      "text": "1. 총학생회",
+      "file": "총학생회 제휴"
+    },
+    {
+      "line": 1,
+      "text": "커뮤니케이션&컬쳐대학",
+      "file": "커뮤니케이션&컬쳐대학제휴.txt"
+    }
+  ],
+  "conflicts": [
+    {
+      "name": "원조감자탕일미집",
+      "locations": [
+        {
+          "sourceFile": "LIONS칼리지제휴.txt",
+          "line": 10,
+          "locationText": "7RXQ+VJ",
+          "lat": 37.2996875,
+          "lng": 126.83906249999998
+        },
+        {
+          "sourceFile": "공학대학제휴.txt",
+          "line": 49,
+          "locationText": "8R2R+8H 안산시 경기도",
+          "lat": 37.30081249999999,
+          "lng": 126.8414375
+        }
+      ]
+    },
+    {
+      "name": "탕화쿵푸마라탕",
+      "locations": [
+        {
+          "sourceFile": "LIONS칼리지제휴.txt",
+          "line": 15,
+          "locationText": "8R2Q+95",
+          "lat": 37.300937499999996,
+          "lng": 126.8379375
+        },
+        {
+          "sourceFile": "공학대학제휴.txt",
+          "line": 64,
+          "locationText": "37.300981, 126.837881",
+          "lat": 37.300981,
+          "lng": 126.837881
+        },
+        {
+          "sourceFile": "소프트융합대학제휴.txt",
+          "line": 69,
+          "locationText": "8R2Q+95 안산시 경기도",
+          "lat": 37.300937499999996,
+          "lng": 126.8379375
+        }
+      ]
+    },
+    {
+      "name": "오얏리커피",
+      "locations": [
+        {
+          "sourceFile": "LIONS칼리지제휴.txt",
+          "line": 19,
+          "locationText": "8R2P+JV",
+          "lat": 37.301562499999996,
+          "lng": 126.8371875
+        },
+        {
+          "sourceFile": "경상대학제휴.txt",
+          "line": 27,
+          "locationText": "8R2P+WM 안산시 경기도",
+          "lat": 37.30231249999999,
+          "lng": 126.8366875
+        },
+        {
+          "sourceFile": "공학대학제휴.txt",
+          "line": 39,
+          "locationText": "8R2P+WM 안산시 경기도",
+          "lat": 37.30231249999999,
+          "lng": 126.8366875
+        },
+        {
+          "sourceFile": "디자인대학제휴.txt",
+          "line": 10,
+          "locationText": "8R2P+WM 안산시 경기도",
+          "lat": 37.30231249999999,
+          "lng": 126.8366875
+        },
+        {
+          "sourceFile": "소프트융합대학제휴.txt",
+          "line": 103,
+          "locationText": "8R2P+WM 안산시 경기도",
+          "lat": 37.30231249999999,
+          "lng": 126.8366875
+        },
+        {
+          "sourceFile": "약학대학제휴.txt",
+          "line": 26,
+          "locationText": "8R2P+JV",
+          "lat": 37.301562499999996,
+          "lng": 126.8371875
+        },
+        {
+          "sourceFile": "커뮤니케이션&컬쳐대학제휴.txt",
+          "line": 17,
+          "locationText": "8R2P+WM 안산시 경기도",
+          "lat": 37.30231249999999,
+          "lng": 126.8366875
+        }
+      ]
+    },
+    {
+      "name": "만취",
+      "locations": [
+        {
+          "sourceFile": "LIONS칼리지제휴.txt",
+          "line": 22,
+          "locationText": "8R2Q+FR",
+          "lat": 37.3011875,
+          "lng": 126.83956249999999
+        },
+        {
+          "sourceFile": "공학대학제휴.txt",
+          "line": 23,
+          "locationText": "37.301164, 126.839543",
+          "lat": 37.301164,
+          "lng": 126.839543
+        },
+        {
+          "sourceFile": "글로벌문화통상대학제휴.txt",
+          "line": 33,
+          "locationText": "8R2Q+FR",
+          "lat": 37.3011875,
+          "lng": 126.83956249999999
+        },
+        {
+          "sourceFile": "디자인대학제휴.txt",
+          "line": 14,
+          "locationText": "37.301163, 126.839538",
+          "lat": 37.301163,
+          "lng": 126.839538
+        },
+        {
+          "sourceFile": "소프트융합대학제휴.txt",
+          "line": 125,
+          "locationText": "8R2Q+FR 안산시 경기도",
+          "lat": 37.3011875,
+          "lng": 126.83956249999999
+        },
+        {
+          "sourceFile": "약학대학제휴.txt",
+          "line": 17,
+          "locationText": "8R2Q+FR",
+          "lat": 37.3011875,
+          "lng": 126.83956249999999
+        },
+        {
+          "sourceFile": "예체능대학제휴.txt",
+          "line": 5,
+          "locationText": "37.301163, 126.839538",
+          "lat": 37.301163,
+          "lng": 126.839538
+        }
+      ]
+    },
+    {
+      "name": "달달포차",
+      "locations": [
+        {
+          "sourceFile": "LIONS칼리지제휴.txt",
+          "line": 27,
+          "locationText": "7RXQ+RC",
+          "lat": 37.2995625,
+          "lng": 126.8385625
+        },
+        {
+          "sourceFile": "경상대학제휴.txt",
+          "line": 31,
+          "locationText": "37.289956, 126.843088",
+          "lat": 37.289956,
+          "lng": 126.843088
+        },
+        {
+          "sourceFile": "공학대학제휴.txt",
+          "line": 18,
+          "locationText": "37.299582, 126.838564",
+          "lat": 37.299582,
+          "lng": 126.838564
+        },
+        {
+          "sourceFile": "글로벌문화통상대학제휴.txt",
+          "line": 36,
+          "locationText": "7RXQ+RC",
+          "lat": 37.2995625,
+          "lng": 126.8385625
+        },
+        {
+          "sourceFile": "약학대학제휴.txt",
+          "line": 20,
+          "locationText": "7RXQ+RC",
+          "lat": 37.2995625,
+          "lng": 126.8385625
+        }
+      ]
+    },
+    {
+      "name": "슈퍼스타코인노래방",
+      "locations": [
+        {
+          "sourceFile": "LIONS칼리지제휴.txt",
+          "line": 28,
+          "locationText": "8R2Q+27",
+          "lat": 37.300062499999996,
+          "lng": 126.83818749999999
+        },
+        {
+          "sourceFile": "소프트융합대학제휴.txt",
+          "line": 109,
+          "locationText": "8R2Q+27 안산시 경기도",
+          "lat": 37.300062499999996,
+          "lng": 126.83818749999999
+        },
+        {
+          "sourceFile": "약학대학제휴.txt",
+          "line": 27,
+          "locationText": "8R2Q+27",
+          "lat": 37.300062499999996,
+          "lng": 126.83818749999999
+        },
+        {
+          "sourceFile": "예체능대학제휴.txt",
+          "line": 7,
+          "locationText": "37.300115, 126.838258",
+          "lat": 37.300115,
+          "lng": 126.838258
+        },
+        {
+          "sourceFile": "커뮤니케이션&컬쳐대학제휴.txt",
+          "line": 20,
+          "locationText": "37.300115, 126.838258",
+          "lat": 37.300115,
+          "lng": 126.838258
+        }
+      ]
+    },
+    {
+      "name": "돼지우리",
+      "locations": [
+        {
+          "sourceFile": "경상대학제휴.txt",
+          "line": 11,
+          "locationText": "8R2Q+95 안산시 경기도",
+          "lat": 37.300937499999996,
+          "lng": 126.8379375
+        },
+        {
+          "sourceFile": "공학대학제휴.txt",
+          "line": 83,
+          "locationText": "8R2Q+79 안산시 경기도",
+          "lat": 37.300687499999995,
+          "lng": 126.83843749999998
+        },
+        {
+          "sourceFile": "글로벌문화통상대학제휴.txt",
+          "line": 11,
+          "locationText": "8R2Q+95",
+          "lat": 37.300937499999996,
+          "lng": 126.8379375
+        },
+        {
+          "sourceFile": "소프트융합대학제휴.txt",
+          "line": 29,
+          "locationText": "8R2Q+95 안산시 경기도",
+          "lat": 37.300937499999996,
+          "lng": 126.8379375
+        },
+        {
+          "sourceFile": "약학대학제휴.txt",
+          "line": 10,
+          "locationText": "8R2Q+95",
+          "lat": 37.300937499999996,
+          "lng": 126.8379375
+        }
+      ]
+    },
+    {
+      "name": "썬더커피",
+      "locations": [
+        {
+          "sourceFile": "경상대학제휴.txt",
+          "line": 24,
+          "locationText": "37.289956, 126.843088",
+          "lat": 37.289956,
+          "lng": 126.843088
+        },
+        {
+          "sourceFile": "공학대학제휴.txt",
+          "line": 34,
+          "locationText": "37.301360, 126.839365",
+          "lat": 37.30136,
+          "lng": 126.839365
+        }
+      ]
+    },
+    {
+      "name": "시저커피",
+      "locations": [
+        {
+          "sourceFile": "경상대학제휴.txt",
+          "line": 26,
+          "locationText": "8R2Q+CQ 안산시 경기도",
+          "lat": 37.30106249999999,
+          "lng": 126.83943749999999
+        },
+        {
+          "sourceFile": "공학대학제휴.txt",
+          "line": 32,
+          "locationText": "8R2Q+CQ 안산시 경기도",
+          "lat": 37.30106249999999,
+          "lng": 126.83943749999999
+        },
+        {
+          "sourceFile": "소프트융합대학제휴.txt",
+          "line": 97,
+          "locationText": "7RXQ+WJ 안산시 경기도",
+          "lat": 37.299812499999994,
+          "lng": 126.83906249999998
+        },
+        {
+          "sourceFile": "커뮤니케이션&컬쳐대학제휴.txt",
+          "line": 16,
+          "locationText": "8R2Q+CQ 안산시 경기도",
+          "lat": 37.30106249999999,
+          "lng": 126.83943749999999
+        }
+      ]
+    },
+    {
+      "name": "락",
+      "locations": [
+        {
+          "sourceFile": "공학대학제휴.txt",
+          "line": 21,
+          "locationText": "37.301028, 126.838820",
+          "lat": 37.301028,
+          "lng": 126.83882
+        },
+        {
+          "sourceFile": "글로벌문화통상대학제휴.txt",
+          "line": 39,
+          "locationText": "8R2Q+9G",
+          "lat": 37.300937499999996,
+          "lng": 126.83881249999999
+        }
+      ]
+    },
+    {
+      "name": "아로하",
+      "locations": [
+        {
+          "sourceFile": "공학대학제휴.txt",
+          "line": 35,
+          "locationText": "37.302958, 126.836773",
+          "lat": 37.302958,
+          "lng": 126.836773
+        },
+        {
+          "sourceFile": "소프트융합대학제휴.txt",
+          "line": 105,
+          "locationText": "8R5H+JH 안산시 경기도",
+          "lat": 37.309062499999996,
+          "lng": 126.8289375
+        }
+      ]
+    },
+    {
+      "name": "홍당무",
+      "locations": [
+        {
+          "sourceFile": "공학대학제휴.txt",
+          "line": 72,
+          "locationText": "8R2Q+78 안산시 경기도",
+          "lat": 37.300687499999995,
+          "lng": 126.83831249999999
+        },
+        {
+          "sourceFile": "소프트융합대학제휴.txt",
+          "line": 71,
+          "locationText": "8R2Q+78 안산시 경기도",
+          "lat": 37.300687499999995,
+          "lng": 126.83831249999999
+        },
+        {
+          "sourceFile": "커뮤니케이션&컬쳐대학제휴.txt",
+          "line": 14,
+          "locationText": "37.300685, 126.838371",
+          "lat": 37.300685,
+          "lng": 126.838371
+        }
+      ]
+    },
+    {
+      "name": "교반육회비빔밥",
+      "locations": [
+        {
+          "sourceFile": "공학대학제휴.txt",
+          "line": 74,
+          "locationText": "8R2Q+39 안산시 경기도",
+          "lat": 37.30018749999999,
+          "lng": 126.83843749999998
+        },
+        {
+          "sourceFile": "글로벌문화통상대학제휴.txt",
+          "line": 34,
+          "locationText": "8R2Q+39",
+          "lat": 37.30018749999999,
+          "lng": 126.83843749999998
+        },
+        {
+          "sourceFile": "디자인대학제휴.txt",
+          "line": 15,
+          "locationText": "37.301217, 126.837584",
+          "lat": 37.301217,
+          "lng": 126.837584
+        },
+        {
+          "sourceFile": "소프트융합대학제휴.txt",
+          "line": 127,
+          "locationText": "8R2Q+F2 안산시 경기도",
+          "lat": 37.3011875,
+          "lng": 126.83756249999999
+        },
+        {
+          "sourceFile": "약학대학제휴.txt",
+          "line": 18,
+          "locationText": "8R2Q+39",
+          "lat": 37.30018749999999,
+          "lng": 126.83843749999998
+        }
+      ]
+    }
+  ]
+}

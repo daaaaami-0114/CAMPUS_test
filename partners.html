@@ -1,0 +1,5985 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>한양대학교 ERICA 제휴 정보 안내</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Pretendard', 'Apple SD Gothic Neo', sans-serif;
+      background-color: #f4f6f9;
+      color: #222;
+      line-height: 1.6;
+    }
+
+    /* 상단 헤더 */
+    header {
+      background-color: #003666;
+      color: #fff;
+      padding: 26px 20px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+    }
+    .header-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    header h1 { font-size: 22px; font-weight: 700; }
+    header p { font-size: 14px; color: #cbd5e1; margin-top: 4px; }
+
+    /* 메인 컨테이너 */
+    main {
+      max-width: 1000px;
+      margin: 26px auto;
+      padding: 0 20px 60px;
+    }
+
+    /* 상위 조직 탭 영역 (총학생회, 공학대학) */
+    .category-box {
+      background: #fff;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      margin-bottom: 20px;
+    }
+    .main-tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .main-tab-btn {
+      padding: 10px 20px;
+      border: 1px solid #d1d5db;
+      background-color: #f3f4f6;
+      color: #374151;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.15s;
+    }
+    .main-tab-btn:hover {
+      background-color: #e5e7eb;
+    }
+    .main-tab-btn.active {
+      border-color: #003666;
+      background-color: #003666;
+      color: #fff;
+    }
+    .main-tab-btn .count-pill {
+      font-size: 12px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background-color: rgba(0, 0, 0, 0.08);
+      color: inherit;
+    }
+    .main-tab-btn.active .count-pill {
+      background-color: rgba(255, 255, 255, 0.22);
+      color: #fff;
+    }
+    .main-tab-btn .arrow-icon {
+      font-size: 12px;
+      transition: transform 0.2s ease;
+    }
+    .main-tab-btn.open .arrow-icon {
+      transform: rotate(180deg);
+    }
+
+    /* 하위 항목 (식당, 카페, 술집, 기타) */
+    .sub-tabs {
+      display: none;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid #e5e7eb;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .sub-tabs.show {
+      display: flex;
+    }
+    .sub-tab-btn {
+      padding: 7px 14px;
+      border: 1px solid #d1d5db;
+      background-color: #f9fafb;
+      color: #374151;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .sub-tab-btn:hover {
+      background-color: #eef2f6;
+      border-color: #9ca3af;
+    }
+    .sub-tab-btn.active {
+      background-color: #003666;
+      color: #fff;
+      border-color: #003666;
+    }
+
+    /* 검색 바 및 결과 카운트 */
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .result-count {
+      font-size: 15px;
+      color: #374151;
+      font-weight: 600;
+    }
+    .result-count strong { color: #003666; }
+
+    .search-input {
+      padding: 9px 14px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 14px;
+      width: 280px;
+      max-width: 100%;
+      background: #fff;
+      outline: none;
+    }
+    .search-input:focus { border-color: #003666; }
+
+    /* 글 목록(아티클 카드) 스타일 */
+    .article-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .article-card {
+      background: #fff;
+      border-radius: 10px;
+      padding: 24px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      border-left: 5px solid #e63946;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .article-card.org-eng {
+      border-left-color: #00509d;
+    }
+    .article-card.org-sw {
+      border-left-color: #0f766e;
+    }
+    .article-card.org-pharm {
+      border-left-color: #6d28d9;
+    }
+    .article-card.org-conv {
+      border-left-color: #0284c7;
+    }
+    .article-card.org-global {
+      border-left-color: #d97706;
+    }
+    .article-card.org-comm {
+      border-left-color: #db2777;
+    }
+    .article-card.org-biz {
+      border-left-color: #16a34a;
+    }
+    .article-card.org-design {
+      border-left-color: #e11d48;
+    }
+    .article-card.org-arts {
+      border-left-color: #7c3aed;
+    }
+    .article-card.org-lions {
+      border-left-color: #0d9488;
+    }
+    .article-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+    }
+
+    .article-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff;
+      background-color: #e63946;
+    }
+    .article-card.org-eng .badge {
+      background-color: #00509d;
+    }
+    .article-card.org-sw .badge {
+      background-color: #0f766e;
+    }
+    .article-card.org-pharm .badge {
+      background-color: #6d28d9;
+    }
+    .article-card.org-conv .badge {
+      background-color: #0284c7;
+    }
+    .article-card.org-global .badge {
+      background-color: #d97706;
+    }
+    .article-card.org-comm .badge {
+      background-color: #db2777;
+    }
+    .article-card.org-biz .badge {
+      background-color: #16a34a;
+    }
+    .article-card.org-design .badge {
+      background-color: #e11d48;
+    }
+    .article-card.org-arts .badge {
+      background-color: #7c3aed;
+    }
+    .article-card.org-lions .badge {
+      background-color: #0d9488;
+    }
+
+    .article-period {
+      font-size: 13px;
+      color: #6b7280;
+    }
+
+    .article-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 4px;
+    }
+    .article-category {
+      font-size: 13px;
+      color: #6b7280;
+      margin-bottom: 16px;
+    }
+
+    .benefit-highlight {
+      background-color: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #b91c1c;
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 15px;
+      margin-bottom: 16px;
+    }
+    .article-card.org-eng .benefit-highlight {
+      background-color: #eff6ff;
+      border-color: #bfdbfe;
+      color: #1e40af;
+    }
+    .article-card.org-sw .benefit-highlight {
+      background-color: #f0fdfa;
+      border-color: #99f6e4;
+      color: #115e59;
+    }
+    .article-card.org-pharm .benefit-highlight {
+      background-color: #f5f3ff;
+      border-color: #ddd6fe;
+      color: #5b21b6;
+    }
+    .article-card.org-conv .benefit-highlight {
+      background-color: #f0f9ff;
+      border-color: #bae6fd;
+      color: #0369a1;
+    }
+    .article-card.org-global .benefit-highlight {
+      background-color: #fffbeb;
+      border-color: #fde68a;
+      color: #b45309;
+    }
+    .article-card.org-comm .benefit-highlight {
+      background-color: #fdf2f8;
+      border-color: #fbcfe8;
+      color: #be185d;
+    }
+    .article-card.org-biz .benefit-highlight {
+      background-color: #f0fdf4;
+      border-color: #bbf7d0;
+      color: #15803d;
+    }
+    .article-card.org-design .benefit-highlight {
+      background-color: #fff1f2;
+      border-color: #fecdd3;
+      color: #be123c;
+    }
+    .article-card.org-arts .benefit-highlight {
+      background-color: #f3e8ff;
+      border-color: #e9d5ff;
+      color: #6b21a8;
+    }
+    .article-card.org-lions .benefit-highlight {
+      background-color: #f0fdfa;
+      border-color: #99f6e4;
+      color: #0f766e;
+    }
+
+    .article-body {
+      font-size: 15px;
+      color: #374151;
+      margin-bottom: 16px;
+      white-space: pre-line;
+    }
+
+    .article-meta {
+      border-top: 1px solid #e5e7eb;
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 13px;
+      color: #4b5563;
+    }
+    .article-meta span strong {
+      color: #111827;
+      display: inline-block;
+      width: 75px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      background: #fff;
+      border-radius: 10px;
+      color: #6b7280;
+      font-size: 15px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div>
+        <h1>한양대학교 ERICA 제휴 정보 게시판</h1>
+        <p>총학생회, 공학대학, 소프트웨어융합대학, 약학대학, 첨단융합대학, 글로벌문화통상대학, 커뮤니케이션&컬쳐대학, 경상대학, 디자인대학, 예체능대학 및 LIONS칼리지 제휴 혜택과 이용 안내를 확인하세요.</p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <p style="margin-bottom:20px"><a href="./index.html">제휴 지도로 돌아가기</a></p>
+    <!-- 총학생회 / 공학대학 탭 영역 -->
+    <section class="category-box">
+      <div class="main-tabs">
+        <button type="button" class="main-tab-btn active open" data-org="총학생회" aria-expanded="true">
+          총학생회 <span class="count-pill" id="count-총학생회">0</span>
+          <span class="arrow-icon">▼</span>
+        </button>
+        <button type="button" class="main-tab-btn" data-org="공학대학" aria-expanded="false">
+          공학대학 <span class="count-pill" id="count-공학대학">0</span>
+          <span class="arrow-icon">▼</span>
+        </button>
+        <button type="button" class="main-tab-btn" data-org="소프트웨어융합대학" aria-expanded="false">
+          소프트웨어융합대학 <span class="count-pill" id="count-소프트웨어융합대학">0</span>
+          <span class="arrow-icon">▼</span>
+        </button>
+        <button type="button" class="main-tab-btn" data-org="약학대학" aria-expanded="false">
+          약학대학 <span class="count-pill" id="count-약학대학">0</span>
+          <span class="arrow-icon">▼</span>
+        </button>
+        <button type="button" class="main-tab-btn" data-org="첨단융합대학" aria-expanded="false">
+          첨단융합대학 <span class="count-pill" id="count-첨단융합대학">0</span>
+          <span class="arrow-icon">▼</span>
+        </button>
+        <button type="button" class="main-tab-btn" data-org="글로벌문화통상대학" aria-expanded="false">
+          글로벌문화통상대학 <span class="count-pill" id="count-글로벌문화통상대학">0</span>
+          <span class="arrow-icon">▼</span>
+        </button>
+        <button type="button" class="main-tab-btn" data-org="커뮤니케이션&컬쳐대학" aria-expanded="false">
+          커뮤니케이션&amp;컬쳐대학 <span class="count-pill" id="count-커뮤니케이션&컬쳐대학">0</span>
+          <span class="arrow-icon">▼</span>
+        </button>
+        <button type="button" class="main-tab-btn" data-org="경상대학" aria-expanded="false">
+          경상대학 <span class="count-pill" id="count-경상대학">0</span>
+          <span class="arrow-icon">▼</span>
+        </button>
+        <button type="button" class="main-tab-btn" data-org="디자인대학" aria-expanded="false">
+          디자인대학 <span class="count-pill" id="count-디자인대학">0</span>
+          <span class="arrow-icon">▼</span>
+        </button>
+        <button type="button" class="main-tab-btn" data-org="예체능대학" aria-expanded="false">
+          예체능대학 <span class="count-pill" id="count-예체능대학">0</span>
+          <span class="arrow-icon">▼</span>
+        </button>
+        <button type="button" class="main-tab-btn" data-org="LIONS칼리지" aria-expanded="false">
+          LIONS칼리지 <span class="count-pill" id="count-LIONS칼리지">0</span>
+          <span class="arrow-icon">▼</span>
+        </button>
+      </div>
+
+      <!-- 클릭 시 나타나는 하위 항목 (식당, 카페, 술집, 기타) -->
+      <div class="sub-tabs show" id="sub-tabs">
+        <button type="button" class="sub-tab-btn active" data-sub="전체">전체</button>
+        <button type="button" class="sub-tab-btn" data-sub="식당">식당</button>
+        <button type="button" class="sub-tab-btn" data-sub="카페">카페</button>
+        <button type="button" class="sub-tab-btn" data-sub="술집">술집</button>
+        <button type="button" class="sub-tab-btn" data-sub="기타">기타</button>
+      </div>
+    </section>
+
+    <!-- 결과 안내 및 키워드 검색 -->
+    <div class="toolbar">
+      <div class="result-count" id="result-count">총학생회 제휴 정보 총 <strong>0</strong>건</div>
+      <input type="text" id="search-input" class="search-input" placeholder="매장명, 업종, 혜택 키워드 검색...">
+    </div>
+
+    <!-- 제휴 정보 글 목록 -->
+    <div class="article-list" id="article-list"></div>
+    <details id="unmapped" style="margin-top:32px"><summary>지도에서 제외된 TXT 원문 74건 확인</summary><p>위치가 없거나 확정할 수 없는 원본 항목입니다. 위 안내 페이지의 내용과 별도로 원문을 보존합니다.</p><div id="unmapped-list" class="article-list"></div></details>
+  </main>
+
+  <script>
+    const partnersData = [
+  {
+    "id": 4,
+    "name": "두찜 한대앞역점",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "한대앞역 인근 (배달앱 주문 적용 불가)",
+    "orgType": "총학생회",
+    "orgName": "총학생회",
+    "benefit": "주문 마리 수에 맞춰 음료 또는 튀김류 제공 (+전화 3마리 이상 배달비 무료)",
+    "condition": "전화 주문(3마리 이상) 또는 홀 이용 및 포장 주문 시",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "1. 전화 주문 시(3마리 이상) : 주문한 마리 수에 맞춰 음료 또는 튀김류 제공, 배달비 무료\n2. 홀 이용 및 포장 주문 시 : 리뷰 작성 없이 주문한 마리 수에 맞춰 음료 또는 튀김류 제공\n※ 배달앱을 통한 주문은 제휴 혜택 적용 불가"
+  },
+  {
+    "id": 8,
+    "name": "용가회전훠궈 안산점",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "안산점 매장 방문",
+    "orgType": "총학생회",
+    "orgName": "총학생회",
+    "benefit": "기본 결제 금액(탕 주문 금액)의 10% 할인 + 리뷰 이벤트 시 새우완자 제공",
+    "condition": "한양대 ERICA 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "기본 결제 금액(탕 주문 금액)의 10% 할인, 리뷰 이벤트 참여 시 새우완자 제공"
+  },
+  {
+    "id": 15,
+    "name": "형제들감자탕 한대앞역점",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "한대앞역점 매장 방문",
+    "orgType": "총학생회",
+    "orgName": "총학생회",
+    "benefit": "감자탕 2·3인 주문 시 라면/수제비 택1 제공, 4인 이상 모두 제공",
+    "condition": "감자탕 주문 시 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "감자탕 2인, 3인 주문 시 라면, 수제비 선택제공, 4인 이상 주문 시 라면, 수제비 모두 제공"
+  },
+  {
+    "id": 24,
+    "name": "파스타리안",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 학생증 제시",
+    "orgType": "총학생회",
+    "orgName": "총학생회",
+    "benefit": "결제 금액의 10% 할인",
+    "condition": "한양대 ERICA 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "결제 금액의 10% 할인"
+  },
+  {
+    "id": 26,
+    "name": "카사 데 타코",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 학생증 제시",
+    "orgType": "총학생회",
+    "orgName": "총학생회",
+    "benefit": "결제 금액의 10% 할인",
+    "condition": "한양대 ERICA 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "결제 금액의 10% 할인"
+  },
+  {
+    "id": 27,
+    "name": "오복당",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 학생증 제시",
+    "orgType": "총학생회",
+    "orgName": "총학생회",
+    "benefit": "결제 금액의 10% 할인",
+    "condition": "한양대 ERICA 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "결제 금액의 10% 할인"
+  },
+  {
+    "id": 28,
+    "name": "뽁식당",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 학생증 제시",
+    "orgType": "총학생회",
+    "orgName": "총학생회",
+    "benefit": "결제 금액의 10% 할인",
+    "condition": "한양대 ERICA 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "결제 금액의 10% 할인"
+  },
+  {
+    "id": 29,
+    "name": "통영집",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 학생증 제시",
+    "orgType": "총학생회",
+    "orgName": "총학생회",
+    "benefit": "결제 금액의 10% 할인",
+    "condition": "한양대 ERICA 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "결제 금액의 10% 할인"
+  },
+  {
+    "id": 18,
+    "name": "백금당",
+    "subCategory": "카페",
+    "category": "카페",
+    "plusCode": "매장 방문 시 학생증 제시",
+    "orgType": "총학생회",
+    "orgName": "총학생회",
+    "benefit": "결제 금액의 10% 할인",
+    "condition": "한양대 ERICA 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "결제 금액의 10% 할인"
+  },
+  {
+    "id": 19,
+    "name": "봄날의 서재 안산중앙역점",
+    "subCategory": "카페",
+    "category": "스터디카페",
+    "plusCode": "안산중앙역점 키오스크 결제 후 인증",
+    "orgType": "총학생회",
+    "orgName": "총학생회",
+    "benefit": "4/8주 정기권 각 5/10일 연장, 30/50/100시간 정기권 시간 10% 연장",
+    "condition": "키오스크 구매 후 사장님께 학생증·영수증 사진 전송 및 CCTV 3초 응시",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "4,8주 정기권 구매 시, 각 5, 10일 기간 연장, 30/50/100시간 정기권 구매 시, 시간 10% 연장\n제휴 이용 방법 : 키오스크로 이용권 구매, 사장님께 메시지로 학생증과 영수증 사진 전송, 키오스크 위 cctv 3초간 쳐다보기(신원 확인용)"
+  },
+  {
+    "id": 20,
+    "name": "젠젠 안산중앙점",
+    "subCategory": "카페",
+    "category": "카페",
+    "plusCode": "안산중앙점 매장 방문",
+    "orgType": "총학생회",
+    "orgName": "총학생회",
+    "benefit": "결제 금액의 20% 할인 + 크림 팬케이크 주문 시 아메리카노 1잔",
+    "condition": "인스타그램 계정 태그 스토리 업로드 후 크림 팬케이크류 주문 시 음료 제공",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "결제 금액의 20% 할인, 젠젠 안산중앙점 인스타그램 계정을 태그한 스토리 업로드 후 크림 팬케이크류 주문 시, 아이스아메리카노 1잔 제공(차액 지불 시 다른 음료로 변경 가능)"
+  },
+  {
+    "id": 21,
+    "name": "한양베이커리",
+    "subCategory": "카페",
+    "category": "카페 / 베이커리",
+    "plusCode": "매장 방문 시 학생증 제시",
+    "orgType": "총학생회",
+    "orgName": "총학생회",
+    "benefit": "행사 상품 제외 빵 2개 이상 구매 시 결제 금액의 10% 할인",
+    "condition": "행사 상품 제외 빵 2개 이상 구매",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "행사 상품 제외 빵 2개 이상 구매 시, 결제 금액의 10% 할인"
+  },
+  {
+    "id": 22,
+    "name": "딥다이브",
+    "subCategory": "카페",
+    "category": "카페",
+    "plusCode": "매장 방문 시 학생증 제시",
+    "orgType": "총학생회",
+    "orgName": "총학생회",
+    "benefit": "결제 금액의 10% 할인",
+    "condition": "한양대 ERICA 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "결제 금액의 10% 할인"
+  },
+  {
+    "id": 23,
+    "name": "멜커피 안산중앙점",
+    "subCategory": "카페",
+    "category": "카페",
+    "plusCode": "안산중앙점 매장 방문",
+    "orgType": "총학생회",
+    "orgName": "총학생회",
+    "benefit": "드로잉 체험 및 음료 결제 금액 10% 할인",
+    "condition": "한양대 ERICA 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "드로잉 체험 및 음료 결제 금액 10% 할인"
+  },
+  {
+    "id": 7,
+    "name": "술찌",
+    "subCategory": "술집",
+    "category": "술집",
+    "plusCode": "매장 방문 시 학생증 제시",
+    "orgType": "총학생회",
+    "orgName": "총학생회",
+    "benefit": "1인당 술 1병 혹은 메인안주 1개 서비스 제공",
+    "condition": "한양대 ERICA 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "1인당 술 1병 혹은 메인안주 1개 서비스 제공"
+  },
+  {
+    "id": 16,
+    "name": "데드레빗 안산고잔점",
+    "subCategory": "술집",
+    "category": "술집 / 라운지",
+    "plusCode": "안산고잔점 매장 방문",
+    "orgType": "총학생회",
+    "orgName": "총학생회",
+    "benefit": "칵테일 2잔 이상 시그니처 디저트 무료, 위스키 패키지 25% 할인, 대관 우대가",
+    "condition": "캠퍼스 라운지 대관: 시간당 35,000원 → 학생 우대가 20,000원(4인 기준)",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "칵테일 2잔 이상 주문 시, 시그니처 디저트 무료 제공, 위스키 입문 패키지 25% 할인, 캠퍼스 라운지 대관 : 시간당 35,000원 > 학생 우대가 20,000원(4인 기준)"
+  },
+  {
+    "id": 25,
+    "name": "대동집 안산 고잔점",
+    "subCategory": "술집",
+    "category": "술집",
+    "plusCode": "안산 고잔점 매장 방문",
+    "orgType": "총학생회",
+    "orgName": "총학생회",
+    "benefit": "결제 금액의 10% 할인",
+    "condition": "한양대 ERICA 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "결제 금액의 10% 할인"
+  },
+  {
+    "id": 1,
+    "name": "YBM",
+    "subCategory": "기타",
+    "category": "교육",
+    "plusCode": "온라인 / 전국 센터",
+    "orgType": "총학생회",
+    "orgName": "총학생회",
+    "benefit": "토익 수강료 90% 장학지원 / 토플 프리미엄 플랜 목표 달성 시 100% 전액 환급",
+    "condition": "토플 5.0 이상 달성 및 출석률 80% 달성",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "• 토익 수강료 90% 장학지원\n• 토플 프로모션 : YBM 토플 프리미엄 플랜 (248,000원), 목표 달성 시 수강료 100% 전액 환급 (미션 1 : 토플 5.0 이상 달성, 미션 2: 출석률 80% 달성)"
+  },
+  {
+    "id": 2,
+    "name": "뮤지컬 [콰이어 오브 맨]",
+    "subCategory": "기타",
+    "category": "문화 / 공연",
+    "plusCode": "공연장 현장 수령",
+    "orgType": "총학생회",
+    "orgName": "총학생회",
+    "benefit": "전석 50% 할인 (인증번호 : univ_26man@)",
+    "condition": "1인 1매(본인만), 티켓 수령 시 증빙 확인 필요(현장수령)",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "전석 50% 할인, 1인 1매(본인만), 티켓 수령 시 증빙 확인 필요(현장수령), 인증번호 : univ_26man@"
+  },
+  {
+    "id": 3,
+    "name": "롯데 렌터카",
+    "subCategory": "기타",
+    "category": "교통 / 렌터카",
+    "plusCode": "전국 지점 및 G car",
+    "orgType": "총학생회",
+    "orgName": "총학생회",
+    "benefit": "대여료 65% 할인, 첫 주행 완료하면 G car 패스 50% 할인",
+    "condition": "한양대 ERICA 제휴 혜택 적용 이용 시",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "대여료 65% 할인, 첫 주행 완료하면 G car 패스 50% 할인"
+  },
+  {
+    "id": 5,
+    "name": "딥무드 파티룸",
+    "subCategory": "기타",
+    "category": "파티룸 / 여가",
+    "plusCode": "리뷰 작성 필수",
+    "orgType": "총학생회",
+    "orgName": "총학생회",
+    "benefit": "평일 주간/저녁/All Night 할인가 및 월~목 20% 할인",
+    "condition": "리뷰 작성 필수",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "평일 주간 : 90,000원 → 72,000원 , 평일 저녁 : 120,000원 → 96,000원 , 평일 All Night : 150,000원 → 120,000원 , 월요일~목요일 20% 할인 (리뷰 작성 필수)"
+  },
+  {
+    "id": 6,
+    "name": "캣툰",
+    "subCategory": "기타",
+    "category": "여가",
+    "plusCode": "공휴일 제외 평일 이용 시",
+    "orgType": "총학생회",
+    "orgName": "총학생회",
+    "benefit": "이용요금 전체의 10% 할인",
+    "condition": "공휴일 제외 평일 이용 시",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "공휴일 제외 평일 이용 시, 이용요금 전체의 10% 할인"
+  },
+  {
+    "id": 9,
+    "name": "베스트검진센터",
+    "subCategory": "기타",
+    "category": "의료",
+    "plusCode": "검진센터 문의 및 예약",
+    "orgType": "총학생회",
+    "orgName": "총학생회",
+    "benefit": "2학기 재학생 무료 국가건강검진",
+    "condition": "2학기 재학생",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "2학기재학생 무료 국가건강검진"
+  },
+  {
+    "id": 10,
+    "name": "렛유인",
+    "subCategory": "기타",
+    "category": "교육",
+    "plusCode": "온라인 플랫폼",
+    "orgType": "총학생회",
+    "orgName": "총학생회",
+    "benefit": "취업 강의 & 기업분석자료 무료이용",
+    "condition": "강의: 수령일로부터 30일, 기업분석자료: 수령일로부터 14일",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "취업 강의&기업분석자료 무료이용(온라인 취업 강의, 자소서&면접 관련 강의, 취업기업분석자료, 직무&기업 분석 콘텐츠), 이용기간 → 강의 : 수령일로부터 30일, 기업분석자료 : 수령일로부터 14일"
+  },
+  {
+    "id": 11,
+    "name": "에이톤헤어 상록수점",
+    "subCategory": "기타",
+    "category": "뷰티",
+    "plusCode": "상록수점 매장 방문",
+    "orgType": "총학생회",
+    "orgName": "총학생회",
+    "benefit": "10% 할인",
+    "condition": "현금, 계좌 결제 + 네이버리뷰 작성 시",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "현금, 계좌 결제+네이버리뷰 작성 시 10% 할인"
+  },
+  {
+    "id": 12,
+    "name": "마인드로직",
+    "subCategory": "기타",
+    "category": "교육 / AI",
+    "plusCode": "온라인 서비스",
+    "orgType": "총학생회",
+    "orgName": "총학생회",
+    "benefit": "생성형 AI 50% 할인",
+    "condition": "한양대 ERICA 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "생성형 AI 50% 할인"
+  },
+  {
+    "id": 13,
+    "name": "이마트 안산고잔점",
+    "subCategory": "기타",
+    "category": "복지 / 마트",
+    "plusCode": "한양대 ERICA 캠퍼스 내 공식 행사 목적 한정",
+    "orgType": "총학생회",
+    "orgName": "총학생회",
+    "benefit": "10만원 이상 무료배송 / 5만원당 이마티콘 5,000원 증정",
+    "condition": "공식 행사 목적 한함(개인 주소 불가), 이마티콘은 1층 고객만족센터에서 영수증·학생증 확인",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "1. 무료배송 서비스(영수증 기준 최종 결제 금액 10만원 이상 시 무료 배송 지원, 17시 이후 배송 및 접수 불가, 배송 대상은 한양대학교 ERICA 캠퍼스 내로 한정, 해당 서비스는 학과행사, MT 등 학교 공식 행사 목적에 한하여 제공, 개인 주소 배송 불가)\n2. 이마티콘 증정 이벤트(5만원당 5,000원 지급, 1층 고객만족센터 방문, 영수증 및 학생증 확인 후 즉시 지급)\n3. 배송 운영 기준(영업일 10:00~17:00 배송 및 접수 가능, 신선식품→ 당일배송, 일반상품 → 날짜지정(1주일 내))"
+  },
+  {
+    "id": 14,
+    "name": "고려스파랜드",
+    "subCategory": "기타",
+    "category": "여가",
+    "plusCode": "ERICA 전용 네이버 예약 중복 가능",
+    "orgType": "총학생회",
+    "orgName": "총학생회",
+    "benefit": "찜질복(3,000원 상당) 무료 + 네이버 예약 시 1,000원 추가 할인 (총 4,000원 혜택)",
+    "condition": "연중 상시 혜택 제공(단, 야간 할증 할인 적용 불가)",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "입욕료 결제 시 찜질복 3,000원 상당 무료 제공, ERICA 전용 네이버 예약 시 1,000원 추가 할인 적용, 연중 상시 혜택 제공(단, 야간 할증 할인 적용 X), 두 혜택 중복 적용 가능(총 4,000원 상당 혜택)"
+  },
+  {
+    "id": 17,
+    "name": "준오헤어 안상중앙 2호점",
+    "subCategory": "기타",
+    "category": "뷰티",
+    "plusCode": "네이버 예약 시 할인 가능",
+    "orgType": "총학생회",
+    "orgName": "총학생회",
+    "benefit": "전체 시술 20% 할인 + 트리트먼트 제공 / 커트·드라이·부분시술 5,000원 할인",
+    "condition": "커트/드라이/부분시술은 포토리뷰 작성 & 페이 결제 시 적용 (모두 네이버 예약 필수)",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "전체 시술 시 20% 할인, 트리트먼트 서비스제공(부분시술, 드라이, 커트 제외), 커트, 드라이, 부분시술 포토리뷰작성&페이 결제시 5000원 할인, 위 사항 모두 네이버 예약 시 할인 가능"
+  },
+  {
+    "id": 30,
+    "name": "속눈썹전문 리반타 안산점",
+    "subCategory": "기타",
+    "category": "뷰티",
+    "plusCode": "안산점 매장 방문",
+    "orgType": "총학생회",
+    "orgName": "총학생회",
+    "benefit": "첫 방문 1만원 할인, 이후 모든 시술 5천원 할인",
+    "condition": "한양대 ERICA 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "첫 방문 시 결제 금액의 1만원 할인 제공, 첫 방문 이후 모든 시술 5천원 금액 할인 제공"
+  },
+  {
+    "id": 31,
+    "name": "숲속네일",
+    "subCategory": "기타",
+    "category": "뷰티",
+    "plusCode": "매장 방문 시 학생증 제시",
+    "orgType": "총학생회",
+    "orgName": "총학생회",
+    "benefit": "원컬러 3천원 / 손발 동시·이달의 아트 10% / 속눈썹펌·연장 최대 1만 5천원 할인",
+    "condition": "한양대 ERICA 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "원컬러 디자인 시술 시 3천원 할인, 손발 동시 시술 시 10% 할인, 이달의 아트 시술 시 10% 할인, 속눈썹펌 시술 시 히팅펌 1만 5천원/블랙컬펌 5천원 할인, 속눈썹 연장 시술 시 5천원 할인"
+  },
+  {
+    "id": 32,
+    "name": "브로우텐 속눈썹펌연장 눈썹 안산고잔점",
+    "subCategory": "기타",
+    "category": "뷰티",
+    "plusCode": "안산고잔점 매장 방문",
+    "orgType": "총학생회",
+    "orgName": "총학생회",
+    "benefit": "첫 방문 1만원 할인, 이후 모든 시술 5천원 할인",
+    "condition": "한양대 ERICA 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "첫 방문 시 결제 금액의 1만원 할인 제공, 첫 방문 이후 모든 시술 5천원 금액 할인 제공"
+  },
+  {
+    "id": 33,
+    "name": "다비치안경 안산 중앙역 사거리점",
+    "subCategory": "기타",
+    "category": "뷰티 / 안경",
+    "plusCode": "안산 중앙역 사거리점",
+    "orgType": "총학생회",
+    "orgName": "총학생회",
+    "benefit": "안경·선글라스 10% 할인, 병렌즈 2만원 이상 구매 시 10% 할인",
+    "condition": "한양대 ERICA 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "안경 또는 선글라스 구매 시 10% 할인, 병렌즈 2만원 이상 구매 시 10% 할인"
+  },
+  {
+    "id": 34,
+    "name": "피트니스 톤",
+    "subCategory": "기타",
+    "category": "스포츠",
+    "plusCode": "매장 방문 시 학생증 제시",
+    "orgType": "총학생회",
+    "orgName": "총학생회",
+    "benefit": "헬스/필라테스 10% 할인 및 운동복 제공, PT+헬스 패키지 25만원",
+    "condition": "필라테스 이용 시 헬스장 이용 가능",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "헬스/필라테스 이용 시 결제 금액의 10% 할인 및 운동복 제공, 1:1 PT 2회+3개월 헬스 +운동복 패키지 250,000원 신설, 필라테스 이용 시 헬스장 이용 가능"
+  },
+  {
+    "id": 35,
+    "name": "오렌지 골프존 GDR 아카데미",
+    "subCategory": "기타",
+    "category": "스포츠",
+    "plusCode": "매장 방문 시 학생증 제시",
+    "orgType": "총학생회",
+    "orgName": "총학생회",
+    "benefit": "결제 금액의 10% 할인",
+    "condition": "한양대 ERICA 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "결제 금액의 10% 할인"
+  },
+  {
+    "id": 36,
+    "name": "안산 베이스캠프 클라이밍",
+    "subCategory": "기타",
+    "category": "스포츠",
+    "plusCode": "암장 방문 시 학생증 제시",
+    "orgType": "총학생회",
+    "orgName": "총학생회",
+    "benefit": "암장 이용 시 암벽화 무료대여",
+    "condition": "한양대 ERICA 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "암장이용시 암벽화 무료대여"
+  },
+  {
+    "id": 37,
+    "name": "건강해짐 안산점",
+    "subCategory": "기타",
+    "category": "스포츠",
+    "plusCode": "안산점 매장 방문",
+    "orgType": "총학생회",
+    "orgName": "총학생회",
+    "benefit": "헬스 회원권 할인가 + PT 1회·운동복 제공 / 동반 등록·PT 할인가",
+    "condition": "1개월 5만 / 2개월 9만 / 3개월 11만, 2인 이상 3개월 인당 10만",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "헬스 회원권 등록시 할인하여 PT 1회와 운동복 제공(1개월 50,000원/2개월 90,000원/3개월 110,000원 제공), 헬스 회원권 2인 이상 동반 등록시 3개월권 인당 100,000원 제공, PT 수강등록시 다음과 같이 할인하여 회원권 제공(1회 49,500원/10회 495,000원/20회 990,000원)"
+  },
+  {
+    "id": 38,
+    "name": "펌프아케이드 안산점",
+    "subCategory": "기타",
+    "category": "여가",
+    "plusCode": "안산점 매장 방문",
+    "orgType": "총학생회",
+    "orgName": "총학생회",
+    "benefit": "평일 방문 시 인당 7,000원 → 5,000원 가격 인하",
+    "condition": "평일 방문 시 적용",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "평일 방문 시, 인당 7,000원 → 5,000원 가격 인하"
+  },
+  {
+    "id": 39,
+    "name": "도어이스케이프 안산점",
+    "subCategory": "기타",
+    "category": "여가",
+    "plusCode": "안산점 매장 방문",
+    "orgType": "총학생회",
+    "orgName": "총학생회",
+    "benefit": "1인당 15,000원 이용",
+    "condition": "중복할인 불가, 리뉴얼 테마는 오픈 후 할인 가격 변동 가능",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "1인당 15,000원의 가격으로 이용(중복할인불가, 새롭게 리뉴얼 되는 테마는 오픈 후 할인 가격이 변동될 수 있음)"
+  },
+  {
+    "id": 40,
+    "name": "레드버튼 안산점",
+    "subCategory": "기타",
+    "category": "여가 / 보드게임카페",
+    "plusCode": "안산점 매장 방문",
+    "orgType": "총학생회",
+    "orgName": "총학생회",
+    "benefit": "식음료 결제 금액 20% 할인",
+    "condition": "한양대 ERICA 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "식음료 결제 금액 20% 할인"
+  },
+  {
+    "id": 41,
+    "name": "버스트헤드",
+    "subCategory": "기타",
+    "category": "여가 / 공방",
+    "plusCode": "평일 방문 시",
+    "orgType": "총학생회",
+    "orgName": "총학생회",
+    "benefit": "평일 방문 시 원데이 반지 클래스 결제 금액의 10% 할인",
+    "condition": "평일 방문 시 적용",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "평일방문시 원데이 반지 클래스 결제 금액의 10% 할인"
+  },
+  {
+    "id": 42,
+    "name": "삼성미라클안과",
+    "subCategory": "기타",
+    "category": "의료",
+    "plusCode": "병원 예약 및 방문",
+    "orgType": "총학생회",
+    "orgName": "총학생회",
+    "benefit": "시력교정술 할인, 안정밀검사 비용 무료 지원",
+    "condition": "한양대 ERICA 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "시력교정술 할인, 안정밀검사 비용 무료 지원"
+  },
+  {
+    "id": 101,
+    "name": "91콩삼",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "4인 이상 테이블 당 우동/당면사리 중 택1 제공",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "4인 이상 테이블 당 우동/당면사리 중 택1 제공"
+  },
+  {
+    "id": 102,
+    "name": "계림원 누룽지 통닭",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "3인 이상 방문 시 음료 1개 제공",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "3인 이상 방문 시 음료 1개 제공"
+  },
+  {
+    "id": 103,
+    "name": "교반육회비빔밥",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "(식사) 4인 이상 방문 시 음료 2개 제공 / (포차) 3만원 이상 이용 시 육회 1개 제공",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "(식사) 4인 이상 방문 시 음료 2개 제공 / (포차) 3만원 이상 이용 시 육회 1개 제공"
+  },
+  {
+    "id": 104,
+    "name": "기찬고기",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "4인 이상 방문 시 냉국수, 버섯, 된장찌개 중 택1 제공",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "4인 이상 방문 시 냉국수, 버섯, 된장찌개 중 택1 제공"
+  },
+  {
+    "id": 105,
+    "name": "김밥큐",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "3인 이상 방문 시 음료 1개 제공",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "3인 이상 방문 시 음료 1개 제공"
+  },
+  {
+    "id": 106,
+    "name": "담결",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "리뷰 작성 시 음료 2인당 1개 제공 (자체 리뷰 이벤트와 중복 가능)",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "리뷰 작성 시 음료 2인당 1개 제공 (자체 리뷰 이벤트와 중복 가능)"
+  },
+  {
+    "id": 107,
+    "name": "대학통닭",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "3인 이상 홀 방문 시 음료(소) 1개 제공, 4만원 이상 주문 시 감자튀김 1개 제공",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "3인 이상 홀 방문 시 음료(소) 1개 제공, 4만원 이상 주문 시 감자튀김 1개 제공"
+  },
+  {
+    "id": 108,
+    "name": "대홍훠궈 샤브샤브",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "2인 이상 무한리필 주문 시 음료 1개 제공",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "2인 이상 무한리필 주문 시 음료 1개 제공"
+  },
+  {
+    "id": 109,
+    "name": "더치킨",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "사계천왕 혹은 치뽀끼 주문 시 감자튀김 제공",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "사계천왕 혹은 치뽀끼 주문 시 감자튀김 제공"
+  },
+  {
+    "id": 110,
+    "name": "도야짬뽕",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "인원 수만큼 군만두 제공",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "인원 수만큼 군만두 제공"
+  },
+  {
+    "id": 111,
+    "name": "동아리식당",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "3인 이상 방문 시 된장 or 순두부찌개 제공 (1인 1메뉴 주문 필수)",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "3인 이상 방문 시 된장 or 순두부찌개 제공 (1인 1메뉴 주문 필수)"
+  },
+  {
+    "id": 112,
+    "name": "동양솥밥",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "4인 이상 방문 시 사이드(랜덤) 1개 제공 (방학 기간 4인 중 1명만 공대여도 제휴 가능)",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "4인 이상 방문 시 사이드(랜덤) 1개 제공 (방학 기간 4인 중 1명만 공대여도 제휴 가능)"
+  },
+  {
+    "id": 113,
+    "name": "돼지우리",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "1. 현금 or 계좌이체 시 5% 할인 / 2. 냉면 주문 시 500원 할인 / 3. 소주 500원 할인 (중복 가능)",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "1. 현금 or 계좌이체 시 5% 할인 / 2. 냉면 주문 시 500원 할인 / 3. 소주 500원 할인 (중복 가능)"
+  },
+  {
+    "id": 114,
+    "name": "마라미방",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "1만원 이상 현금 결제 시 500원 할인, 3인 이상 방문 시 테이블 당 음료 1개 제공 (중복 불가)",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "1만원 이상 현금 결제 시 500원 할인, 3인 이상 방문 시 테이블 당 음료 1개 제공 (중복 불가)"
+  },
+  {
+    "id": 115,
+    "name": "마티아스김밥",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "현금 or 계좌이체 시 500원 할인, 카드결제 시 붕어빵 1개 제공 (겨울한정)",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "현금 or 계좌이체 시 500원 할인, 카드결제 시 붕어빵 1개 제공 (겨울한정)"
+  },
+  {
+    "id": 116,
+    "name": "미쳐버린 파닭",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "테이블 당 1천원 상당의 서비스 제공, 테이블당 7만원 이상 주문 시 떡볶이 제공",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "테이블 당 1천원 상당의 서비스 제공, 테이블당 7만원 이상 주문 시 떡볶이 제공"
+  },
+  {
+    "id": 117,
+    "name": "밀숲",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "3인 이상 주문 시 만두 1천원 할인 or 음료 1개 제공 (중복 불가)",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "3인 이상 주문 시 만두 1천원 할인 or 음료 1개 제공 (중복 불가)"
+  },
+  {
+    "id": 118,
+    "name": "버텍스",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "추가 메뉴 1회 한정 무료 제공 (닭고기, 새우, 야채, 볶음밥 추가 제외) or 4인 이상 주문 시 음료 1캔 제공 (중복 불가, 포장 시 동일 적용)",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "추가 메뉴 1회 한정 무료 제공 (닭고기, 새우, 야채, 볶음밥 추가 제외) or 4인 이상 주문 시 음료 1캔 제공 (중복 불가, 포장 시 동일 적용)"
+  },
+  {
+    "id": 119,
+    "name": "보배반점",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "3인 이상 방문 시 테이블 당 음료 1캔 제공",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "3인 이상 방문 시 테이블 당 음료 1캔 제공"
+  },
+  {
+    "id": 120,
+    "name": "소담골 오리마을",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "2인 이상 방문 시 테이블 당 음료 1캔 제공",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "2인 이상 방문 시 테이블 당 음료 1캔 제공"
+  },
+  {
+    "id": 121,
+    "name": "소확행피자",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "피자 주문 시 한판 당 음료 500ml 1개 제공 (전화 포장 주문 시)",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "피자 주문 시 한판 당 음료 500ml 1개 제공 (전화 포장 주문 시)"
+  },
+  {
+    "id": 122,
+    "name": "순뼈감",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "2인 이상 방문 시 음료 1개 제공 or 전골류 주문 시 사리 1개 제공",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "2인 이상 방문 시 음료 1개 제공 or 전골류 주문 시 사리 1개 제공"
+  },
+  {
+    "id": 123,
+    "name": "신선샤브앤 칼국수",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "사리 (야채/버섯/칼국수/물만두 중 택1), 볶음밥, 탄산음료 중 1가지 제공 (테이블 당, 인원 수 무관 / 네이버 리뷰 이벤트와 중복 가능)",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "사리 (야채/버섯/칼국수/물만두 중 택1), 볶음밥, 탄산음료 중 1가지 제공 (테이블 당, 인원 수 무관 / 네이버 리뷰 이벤트와 중복 가능)"
+  },
+  {
+    "id": 124,
+    "name": "신전떡볶이",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "테이블 당 15,000원 이상 주문 시 기본 튀김류 1개 (오뎅, 김말이, 잡채, 만두) or 쿨피스 제공 (택1)",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "테이블 당 15,000원 이상 주문 시 기본 튀김류 1개 (오뎅, 김말이, 잡채, 만두) or 쿨피스 제공 (택1)"
+  },
+  {
+    "id": 125,
+    "name": "쌈&쌈",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "4인 이상 방문 시 음료 1개 무료 제공",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "4인 이상 방문 시 음료 1개 무료 제공"
+  },
+  {
+    "id": 126,
+    "name": "쓰리파스타",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "2인 이상 방문 시 음료 1개 무료, 현금 결제 시 인당 금액 일부 할인 (중복 가능)",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "2인 이상 방문 시 음료 1개 무료, 현금 결제 시 인당 금액 일부 할인 (중복 가능)"
+  },
+  {
+    "id": 127,
+    "name": "앤의 식탁",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "2인 당 음료 1캔 제공",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "2인 당 음료 1캔 제공"
+  },
+  {
+    "id": 128,
+    "name": "양식당",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "3인 이상 방문 시 에이드 or 갈릭바게트 제공",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "3인 이상 방문 시 에이드 or 갈릭바게트 제공"
+  },
+  {
+    "id": 129,
+    "name": "언니네화덕핏짜",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "3인 이상 방문 시 테이블 당 음료 1캔 제공 or 현금결제/계좌이체 시 메인 메뉴 당 1천원 할인 (중복 불가)",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "3인 이상 방문 시 테이블 당 음료 1캔 제공 or 현금결제/계좌이체 시 메인 메뉴 당 1천원 할인 (중복 불가)"
+  },
+  {
+    "id": 130,
+    "name": "에비수",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "3인 이상 방문 시 음료 1캔 제공",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "3인 이상 방문 시 음료 1캔 제공"
+  },
+  {
+    "id": 131,
+    "name": "예산 닭갈비감자탕",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "테이블 1개 당 음료 1개 제공",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "테이블 1개 당 음료 1개 제공"
+  },
+  {
+    "id": 132,
+    "name": "오늘도 부찌",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "3인 이상 방문 시 음료 or 당면 or 포두부 사리 중 1개 무료 제공",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "3인 이상 방문 시 음료 or 당면 or 포두부 사리 중 1개 무료 제공"
+  },
+  {
+    "id": 133,
+    "name": "오타코",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "2인 당 음료수 1개 제공",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "2인 당 음료수 1개 제공"
+  },
+  {
+    "id": 134,
+    "name": "올리바샌드위치",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "8천원 이상 구매 시 탄산 1캔 제공",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "8천원 이상 구매 시 탄산 1캔 제공"
+  },
+  {
+    "id": 135,
+    "name": "원조감자탕 일미집",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "2인 이상 방문 시 1인 1식사(백반) 주문 시 펩시제로 355ml 한 캔 제공, 감자탕(중) 이상 주문 시 볶음밥 or 사리 중 택1 제공 (중복 불가)",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "2인 이상 방문 시 1인 1식사(백반) 주문 시 펩시제로 355ml 한 캔 제공, 감자탕(중) 이상 주문 시 볶음밥 or 사리 중 택1 제공 (중복 불가)"
+  },
+  {
+    "id": 136,
+    "name": "유가네닭갈비",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "단품메뉴(고기메뉴) 주문 시 음료 1캔 제공 (인원 무관)",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "단품메뉴(고기메뉴) 주문 시 음료 1캔 제공 (인원 무관)"
+  },
+  {
+    "id": 137,
+    "name": "육앤샤",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "메뉴 4개 이상 주문 시 육회비빔밥 1개 제공, 오후 6시 이후 방문 시 소주 3천원",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "메뉴 4개 이상 주문 시 육회비빔밥 1개 제공, 오후 6시 이후 방문 시 소주 3천원"
+  },
+  {
+    "id": 138,
+    "name": "이삭토스트",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "토스트 & 음료 구매 시 음료 1천원 할인",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "토스트 & 음료 구매 시 음료 1천원 할인"
+  },
+  {
+    "id": 139,
+    "name": "이서식당",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "2인 당 음료 1캔 제공, 4인 당 음료 2캔/주류 1병 제공",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "2인 당 음료 1캔 제공, 4인 당 음료 2캔/주류 1병 제공"
+  },
+  {
+    "id": 140,
+    "name": "인더비엣",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "3인 이상 방문 시 음료 1캔 or 튀김(고구마롤, 새우롤, 꽃게롤, 샤오마이 중 택1) 제공 / 4인 이상 방문 시 음료 1캔 제공 (네이버 리뷰 중복 가능)",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "3인 이상 방문 시 음료 1캔 or 튀김(고구마롤, 새우롤, 꽃게롤, 샤오마이 중 택1) 제공 / 4인 이상 방문 시 음료 1캔 제공 (네이버 리뷰 중복 가능)"
+  },
+  {
+    "id": 141,
+    "name": "일미닭갈비파전",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "3인분 이상 주문 시 추가볶음밥 1인분 or 사리 추가 무료 (주문 시 미리 안내 필수)",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "3인분 이상 주문 시 추가볶음밥 1인분 or 사리 추가 무료 (주문 시 미리 안내 필수)"
+  },
+  {
+    "id": 142,
+    "name": "자이카 인도요리",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "테이블 당 음료 1개 제공, 5인 이상 방문 시 믹스샐러드 1개 제공 (중복 불가)",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "테이블 당 음료 1개 제공, 5인 이상 방문 시 믹스샐러드 1개 제공 (중복 불가)"
+  },
+  {
+    "id": 143,
+    "name": "정직유뷰초밥",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "1인분 이상 주문 시 음료 1개 무료 제공, 6만원 이상 주문 시 우볶이 or 유부초밥 제공 (반반 제외, 원하는 맛 1가지)",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "1인분 이상 주문 시 음료 1개 무료 제공, 6만원 이상 주문 시 우볶이 or 유부초밥 제공 (반반 제외, 원하는 맛 1가지)"
+  },
+  {
+    "id": 144,
+    "name": "젤리팩토리",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "2~5인 방문 시 음료 1개 무료 제공, 6인 이상 방문 시 음료 2개 제공",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "2~5인 방문 시 음료 1개 무료 제공, 6인 이상 방문 시 음료 2개 제공"
+  },
+  {
+    "id": 145,
+    "name": "조박사부대찌개",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "2인 이상 방문 시 음료 1캔 제공",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "2인 이상 방문 시 음료 1캔 제공"
+  },
+  {
+    "id": 146,
+    "name": "참새방앗간",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "3인 이상 주문 시 사리 1개 or 음료 1캔 제공",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "3인 이상 주문 시 사리 1개 or 음료 1캔 제공"
+  },
+  {
+    "id": 147,
+    "name": "청학칡냉면",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "1. 25,000원 이상 결제 시 음료 1캔 제공 / 2. 4인 이상 방문 & 만두 주문 시 만두 추가 제공 / 3. 5만원 이상 결제 시 만두&사리 or 음료 1캔 제공",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "1. 25,000원 이상 결제 시 음료 1캔 제공 / 2. 4인 이상 방문 & 만두 주문 시 만두 추가 제공 / 3. 5만원 이상 결제 시 만두&사리 or 음료 1캔 제공"
+  },
+  {
+    "id": 148,
+    "name": "코운즈",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "2인 당 탄산 음료 1개 제공",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "2인 당 탄산 음료 1개 제공"
+  },
+  {
+    "id": 149,
+    "name": "큰맘할매순대국",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "현금 or 계좌이체 시 500원 할인",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "현금 or 계좌이체 시 500원 할인"
+  },
+  {
+    "id": 150,
+    "name": "탐나는 바지락 손칼국수",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "현금/계좌이체 시 10% 할인 (목록 내 500원 할인으로 별도 기재된 항목도 있음)",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "현금/계좌이체 시 10% 할인 (목록 내 500원 할인으로 별도 기재된 항목도 있음)"
+  },
+  {
+    "id": 151,
+    "name": "탕화쿵푸마라탕",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "12,000원 이상 주문 시 꼬치 1개 무료",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "12,000원 이상 주문 시 꼬치 1개 무료"
+  },
+  {
+    "id": 152,
+    "name": "텐버거",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "15,000원 이상 주문 시 치즈스틱(2개)/어니언링(3개)/오징어링(2개) 중 택1 (11:00~13:00 제휴 불가 / 자체 이벤트 중복 불가)",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "15,000원 이상 주문 시 치즈스틱(2개)/어니언링(3개)/오징어링(2개) 중 택1 (11:00~13:00 제휴 불가 / 자체 이벤트 중복 불가)"
+  },
+  {
+    "id": 153,
+    "name": "토마토도시락",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "세트 메뉴 주문 시 500원 할인 (매장 내 식사 한정)",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "세트 메뉴 주문 시 500원 할인 (매장 내 식사 한정)"
+  },
+  {
+    "id": 154,
+    "name": "토핑스온패티스",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "2인 이상 방문 시 감자튀김 제공",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "2인 이상 방문 시 감자튀김 제공"
+  },
+  {
+    "id": 155,
+    "name": "파익스피크소다",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "4인 이상 방문 시 이달의 음료 1개 제공",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "4인 이상 방문 시 이달의 음료 1개 제공"
+  },
+  {
+    "id": 156,
+    "name": "페퍼로니버튼",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "피자 1판 당 음료 1개 제공",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "피자 1판 당 음료 1개 제공"
+  },
+  {
+    "id": 157,
+    "name": "한양솥밥",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "2인 이상 방문 시 음료 1캔 제공",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "2인 이상 방문 시 음료 1캔 제공"
+  },
+  {
+    "id": 158,
+    "name": "핵밥",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "1인 1메뉴 주문 시 음료 1개씩 제공",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "1인 1메뉴 주문 시 음료 1개씩 제공"
+  },
+  {
+    "id": 159,
+    "name": "행컵",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "현금 or 계좌이체 시 500원 할인",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "현금 or 계좌이체 시 500원 할인"
+  },
+  {
+    "id": 160,
+    "name": "홍당무",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "3인 이상 방문 시 음료 1캔 무료 제공",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "3인 이상 방문 시 음료 1캔 무료 제공"
+  },
+  {
+    "id": 161,
+    "name": "떼드뗴",
+    "subCategory": "카페",
+    "category": "카페",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "음료 주문 시 2인 500원 할인 / 3인 1,000원 할인 또는 아메리카노 사이즈업 / 4인 1,500원 할인 또는 아메리카노 2잔 사이즈업 또는 원쿠키 1개 (일행 중 1명만 있어도 가능, 인쇄복사 10장 이벤트와 별개, 쿠폰 중복 불가)",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "음료 주문 시 2인 500원 할인 / 3인 1,000원 할인 또는 아메리카노 사이즈업 / 4인 1,500원 할인 또는 아메리카노 2잔 사이즈업 또는 원쿠키 1개 (일행 중 1명만 있어도 가능, 인쇄복사 10장 이벤트와 별개, 쿠폰 중복 불가)"
+  },
+  {
+    "id": 162,
+    "name": "모모커피",
+    "subCategory": "카페",
+    "category": "카페",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "메뉴 5개 이상 동시 주문 시 아메리카노 S사이즈 1잔 제공 (12:00~14:00 제외 / 아메리카노 S사이즈 & 뚱카롱 제외)",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "메뉴 5개 이상 동시 주문 시 아메리카노 S사이즈 1잔 제공 (12:00~14:00 제외 / 아메리카노 S사이즈 & 뚱카롱 제외)"
+  },
+  {
+    "id": 163,
+    "name": "묵커피바",
+    "subCategory": "카페",
+    "category": "카페",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "15,000원 이상 주문 시 10% 할인 (테이크아웃 시 테이크아웃 할인 적용된 가격이 15,000원 이상일 경우)",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "15,000원 이상 주문 시 10% 할인 (테이크아웃 시 테이크아웃 할인 적용된 가격이 15,000원 이상일 경우)"
+  },
+  {
+    "id": 164,
+    "name": "빈틈",
+    "subCategory": "카페",
+    "category": "카페",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "음료 + 디저트 주문 시 500원 할인",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "음료 + 디저트 주문 시 500원 할인"
+  },
+  {
+    "id": 165,
+    "name": "삐노누아",
+    "subCategory": "카페",
+    "category": "카페",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "테이크아웃 시 음료 10% 할인, 디저트 5% 할인 (쿠폰 적립 불가)",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "테이크아웃 시 음료 10% 할인, 디저트 5% 할인 (쿠폰 적립 불가)"
+  },
+  {
+    "id": 166,
+    "name": "사리",
+    "subCategory": "카페",
+    "category": "카페",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "전 메뉴 10% 할인",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "전 메뉴 10% 할인"
+  },
+  {
+    "id": 167,
+    "name": "시저커피",
+    "subCategory": "카페",
+    "category": "카페",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "전 메뉴 500원 할인 (타 이벤트 중복 불가)",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "전 메뉴 500원 할인 (타 이벤트 중복 불가)"
+  },
+  {
+    "id": 168,
+    "name": "신디도넛",
+    "subCategory": "카페",
+    "category": "카페",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "음료 + 도넛 10,000원 이상 주문 시 5% 할인 / 50,000원 이상 주문 시 7% 할인",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "음료 + 도넛 10,000원 이상 주문 시 5% 할인 / 50,000원 이상 주문 시 7% 할인"
+  },
+  {
+    "id": 169,
+    "name": "썬더커피",
+    "subCategory": "카페",
+    "category": "카페",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "음료 4잔 이상 주문 시 아이스 아메리카노 벤티 사이즈 1개 증정 (더치페이 가능)",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "음료 4잔 이상 주문 시 아이스 아메리카노 벤티 사이즈 1개 증정 (더치페이 가능)"
+  },
+  {
+    "id": 170,
+    "name": "아로하",
+    "subCategory": "카페",
+    "category": "카페",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "커피 메뉴 10% 할인, 그 외 메뉴 5% 할인",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "커피 메뉴 10% 할인, 그 외 메뉴 5% 할인"
+  },
+  {
+    "id": 171,
+    "name": "어반플레이스",
+    "subCategory": "카페",
+    "category": "카페",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "테이크아웃 시 전 음료 500원 할인, 홀 이용 시 아메리카노 500원 할인",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "테이크아웃 시 전 음료 500원 할인, 홀 이용 시 아메리카노 500원 할인"
+  },
+  {
+    "id": 172,
+    "name": "오멜트",
+    "subCategory": "카페",
+    "category": "카페",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "1. 음료 매장 취식 시 500원 할인 / 2. 음료 테이크아웃 시 1,000원 할인 / 3. 디저트 + 음료 매장 취식 시 1,000원 할인 / 4. 음료 + 디저트 테이크아웃 시 1,500원 할인",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "1. 음료 매장 취식 시 500원 할인 / 2. 음료 테이크아웃 시 1,000원 할인 / 3. 디저트 + 음료 매장 취식 시 1,000원 할인 / 4. 음료 + 디저트 테이크아웃 시 1,500원 할인"
+  },
+  {
+    "id": 173,
+    "name": "오쏘커피",
+    "subCategory": "카페",
+    "category": "카페",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "테이크아웃 시 500원 할인",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "테이크아웃 시 500원 할인"
+  },
+  {
+    "id": 174,
+    "name": "오얏리커피",
+    "subCategory": "카페",
+    "category": "카페",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "음료 500원 할인 (인원 무관)",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "음료 500원 할인 (인원 무관)"
+  },
+  {
+    "id": 175,
+    "name": "오토르테",
+    "subCategory": "카페",
+    "category": "카페",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "4인 이상 방문 시(단체석 이용) 음료 1잔당 300원 할인 (최대 3시간 이용 가능 / 최소 2시간 전 카톡 오픈채팅 사전 공지)",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "4인 이상 방문 시(단체석 이용) 음료 1잔당 300원 할인 (최대 3시간 이용 가능 / 최소 2시간 전 카톡 오픈채팅 사전 공지)"
+  },
+  {
+    "id": 176,
+    "name": "워터킹 커피 로스터스",
+    "subCategory": "카페",
+    "category": "카페",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "음료(병음료 제외) 500원 할인 (점심시간 12:00~14:00 제외 / 중복할인 및 포인트 적립 불가)",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "음료(병음료 제외) 500원 할인 (점심시간 12:00~14:00 제외 / 중복할인 및 포인트 적립 불가)"
+  },
+  {
+    "id": 177,
+    "name": "이스턴문",
+    "subCategory": "카페",
+    "category": "카페",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "1. 12시~17시 인당 음료 500원 할인 / 2. 17시 이후 주류 메뉴 4잔 이상 주문 시 감자칩 1개 제공 (중복 불가) (술집 항목에도 중복 기재됨)",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "1. 12시~17시 인당 음료 500원 할인 / 2. 17시 이후 주류 메뉴 4잔 이상 주문 시 감자칩 1개 제공 (중복 불가) (술집 항목에도 중복 기재됨)"
+  },
+  {
+    "id": 178,
+    "name": "카페미올루",
+    "subCategory": "카페",
+    "category": "카페",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "음료 전 메뉴 500원 할인",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "음료 전 메뉴 500원 할인"
+  },
+  {
+    "id": 179,
+    "name": "코이노커피",
+    "subCategory": "카페",
+    "category": "카페",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "학생증 제시 시 인당 500원 할인",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "학생증 제시 시 인당 500원 할인"
+  },
+  {
+    "id": 180,
+    "name": "코지홀리데이",
+    "subCategory": "카페",
+    "category": "카페",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "4인 이상 테이크아웃 주문 시 1,000원 추가 할인, 음료/베이커리 구매 시 현금(계좌) 결제 시 음료 10% 할인",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "4인 이상 테이크아웃 주문 시 1,000원 추가 할인, 음료/베이커리 구매 시 현금(계좌) 결제 시 음료 10% 할인"
+  },
+  {
+    "id": 181,
+    "name": "투썸플레이스",
+    "subCategory": "카페",
+    "category": "카페",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "15,000원 이상 주문 시 10% 할인",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "15,000원 이상 주문 시 10% 할인"
+  },
+  {
+    "id": 182,
+    "name": "트라이뽀티",
+    "subCategory": "카페",
+    "category": "카페",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "8천원 이상 구매 시 500원 할인",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "8천원 이상 구매 시 500원 할인"
+  },
+  {
+    "id": 183,
+    "name": "헤브론",
+    "subCategory": "카페",
+    "category": "카페",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "만원의 행복 세트 1,000원 할인 or 음료 500원 할인",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "만원의 행복 세트 1,000원 할인 or 음료 500원 할인"
+  },
+  {
+    "id": 184,
+    "name": "후식집",
+    "subCategory": "카페",
+    "category": "카페",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "현금 or 계좌이체 시 5% 할인",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "현금 or 계좌이체 시 5% 할인"
+  },
+  {
+    "id": 185,
+    "name": "달달포차",
+    "subCategory": "술집",
+    "category": "술집",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "계좌이체 시 10% 할인 or 주류 1병 500원 할인 (중복 불가)",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "계좌이체 시 10% 할인 or 주류 1병 500원 할인 (중복 불가)"
+  },
+  {
+    "id": 186,
+    "name": "더술",
+    "subCategory": "술집",
+    "category": "술집",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "생일자 동반 4인 이상 방문 시 서비스 안주 뽑기 (생일 날짜 기준 하루 전·후 가능, 인스타그램 스토리에 더술 태그 후 게시, 서비스 안주 외 안주 주문 필수)",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "생일자 동반 4인 이상 방문 시 서비스 안주 뽑기 (생일 날짜 기준 하루 전·후 가능, 인스타그램 스토리에 더술 태그 후 게시, 서비스 안주 외 안주 주문 필수)"
+  },
+  {
+    "id": 187,
+    "name": "동그라미(써클)",
+    "subCategory": "술집",
+    "category": "술집",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "4인 이상 음료수 1개 제공, 현금 or 계좌이체 시 5% 할인",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "4인 이상 음료수 1개 제공, 현금 or 계좌이체 시 5% 할인"
+  },
+  {
+    "id": 188,
+    "name": "락",
+    "subCategory": "술집",
+    "category": "술집",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "9시 전까지 소주 무제한 4,000원",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "9시 전까지 소주 무제한 4,000원"
+  },
+  {
+    "id": 189,
+    "name": "로드락비어",
+    "subCategory": "술집",
+    "category": "술집",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "탕 세트 주문 시 음료 또는 주류 1병 제공, 20인 이상 방문 시 테이블당 주류 1병 제공 (중복 불가)",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "탕 세트 주문 시 음료 또는 주류 1병 제공, 20인 이상 방문 시 테이블당 주류 1병 제공 (중복 불가)"
+  },
+  {
+    "id": 190,
+    "name": "만취",
+    "subCategory": "술집",
+    "category": "술집",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "4인 이상 파인애플 샤베트 or 주류 병당 500원 할인 or 계좌/현금 결제 시 5% 할인 or 시험기간 3인 이상 주류 반값 (중복 불가)",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "4인 이상 파인애플 샤베트 or 주류 병당 500원 할인 or 계좌/현금 결제 시 5% 할인 or 시험기간 3인 이상 주류 반값 (중복 불가)"
+  },
+  {
+    "id": 191,
+    "name": "밤새",
+    "subCategory": "술집",
+    "category": "술집",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "2~4인(또는 4인 이하) 방문 시 라면사리/음료수/셀프주먹밥(사리추가) 중 택1 / 5~8인(또는 5인 이상) 방문 시 감자튀김/국물계란찜 중 택1 또는 생맥주 1700cc 주문 시 2700cc 사이즈업 (9인 이상 미적용/중복 불가/테이블당 1회 제공)",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "2~4인(또는 4인 이하) 방문 시 라면사리/음료수/셀프주먹밥(사리추가) 중 택1 / 5~8인(또는 5인 이상) 방문 시 감자튀김/국물계란찜 중 택1 또는 생맥주 1700cc 주문 시 2700cc 사이즈업 (9인 이상 미적용/중복 불가/테이블당 1회 제공)"
+  },
+  {
+    "id": 192,
+    "name": "에이플러스",
+    "subCategory": "술집",
+    "category": "술집",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "찌개류 라면사리 추가 무한리필, 10인 이하 방문 시 쭈쭈바 인당 1개, 8시 이전 방문 시 소주 1병 무료 (중복 가능 / 스토리 태그 필요)",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "찌개류 라면사리 추가 무한리필, 10인 이하 방문 시 쭈쭈바 인당 1개, 8시 이전 방문 시 소주 1병 무료 (중복 가능 / 스토리 태그 필요)"
+  },
+  {
+    "id": 193,
+    "name": "연적할머니맥주",
+    "subCategory": "술집",
+    "category": "술집",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "테이블당 음료 1개 제공",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "테이블당 음료 1개 제공"
+  },
+  {
+    "id": 194,
+    "name": "레드버튼 고잔점",
+    "subCategory": "기타",
+    "category": "기타",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "음식 & 음료 10% 할인",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "음식 & 음료 10% 할인"
+  },
+  {
+    "id": 195,
+    "name": "브리쓰 복싱 앤 크로스핏",
+    "subCategory": "기타",
+    "category": "기타",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "3개월 이상 가입 시 2만원 할인 (이벤트가에서 2만원 추가 할인) + 사물함·티셔츠 이용권 무료 제공 (최초 가입자 한정)",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "3개월 이상 가입 시 2만원 할인 (이벤트가에서 2만원 추가 할인) + 사물함·티셔츠 이용권 무료 제공 (최초 가입자 한정)"
+  },
+  {
+    "id": 196,
+    "name": "샛별 코인노래연습장",
+    "subCategory": "기타",
+    "category": "기타",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "3,000원 이상 결제 시 물 1병 제공",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "3,000원 이상 결제 시 물 1병 제공"
+  },
+  {
+    "id": 197,
+    "name": "슈퍼스타 코인노래연습장",
+    "subCategory": "기타",
+    "category": "기타",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "1. 3,000원 이상 결제 시 물 1병 제공 / 2. 9곡 이상 결제 시 2곡 추가 or 30분 이상 결제 시 10분 추가 (1, 2번 중복 가능)",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "1. 3,000원 이상 결제 시 물 1병 제공 / 2. 9곡 이상 결제 시 2곡 추가 or 30분 이상 결제 시 10분 추가 (1, 2번 중복 가능)"
+  },
+  {
+    "id": 198,
+    "name": "스튜디오 지금 필라테스",
+    "subCategory": "기타",
+    "category": "기타",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "등록 5% 할인 (재등록 2회까지, 총 3회 적용)",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "등록 5% 할인 (재등록 2회까지, 총 3회 적용)"
+  },
+  {
+    "id": 199,
+    "name": "큐 당구장",
+    "subCategory": "기타",
+    "category": "기타",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "만원 이상 이용 시 5% 할인",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "만원 이상 이용 시 5% 할인"
+  },
+  {
+    "id": 200,
+    "name": "트윈스 당구클럽",
+    "subCategory": "기타",
+    "category": "기타",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "기본 시간 초과 시 10분당 100원 할인",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "기본 시간 초과 시 10분당 100원 할인"
+  },
+  {
+    "id": 201,
+    "name": "포세이돈 PC 카페",
+    "subCategory": "기타",
+    "category": "기타",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "만원 이상 충전 시 음료 S사이즈 제공, 2만원 이상 충전 시 음료 L사이즈 제공",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "만원 이상 충전 시 음료 S사이즈 제공, 2만원 이상 충전 시 음료 L사이즈 제공"
+  },
+  {
+    "id": 202,
+    "name": "한양사 인쇄복사제본",
+    "subCategory": "기타",
+    "category": "기타",
+    "plusCode": "매장 방문 시 공학대학 학생 인증",
+    "orgType": "공학대학",
+    "orgName": "공학대학",
+    "benefit": "5,000원 이상 현금 또는 계좌이체 결제 시 10% 할인",
+    "condition": "한양대 ERICA 공학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "5,000원 이상 현금 또는 계좌이체 결제 시 10% 할인"
+  },
+  {
+    "id": 301,
+    "name": "코운즈",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 소프트웨어융합대학 학생 인증",
+    "orgType": "소프트웨어융합대학",
+    "orgName": "소프트웨어융합대학",
+    "benefit": "2인 당 탄산 음료 1개 제공",
+    "condition": "한양대 ERICA 소프트웨어융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "2인 당 탄산 음료 1개 제공"
+  },
+  {
+    "id": 302,
+    "name": "마라미방",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 소프트웨어융합대학 학생 인증",
+    "orgType": "소프트웨어융합대학",
+    "orgName": "소프트웨어융합대학",
+    "benefit": "3인 이상 방문 시 음료수 1개 제공 10,000원 이상 현금 결제 시 500원 할인, 3-4인 테이블 당 아이스티 1개",
+    "condition": "한양대 ERICA 소프트웨어융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "3인 이상 방문 시 음료수 1개 제공 10,000원 이상 현금 결제 시 500원 할인, 3-4인 테이블 당 아이스티 1개"
+  },
+  {
+    "id": 303,
+    "name": "언니네 화덕핏짜",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 소프트웨어융합대학 학생 인증",
+    "orgType": "소프트웨어융합대학",
+    "orgName": "소프트웨어융합대학",
+    "benefit": "3인 이상 테이블 당 음료 1개 제공, 현금결제 또는 계좌이체 시 메뉴 당 1,000원 할인",
+    "condition": "한양대 ERICA 소프트웨어융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "3인 이상 테이블 당 음료 1개 제공, 현금결제 또는 계좌이체 시 메뉴 당 1,000원 할인"
+  },
+  {
+    "id": 304,
+    "name": "앤의 식탁",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 소프트웨어융합대학 학생 인증",
+    "orgType": "소프트웨어융합대학",
+    "orgName": "소프트웨어융합대학",
+    "benefit": "2인 이상 방문 시, 음료 1캔 증정",
+    "condition": "한양대 ERICA 소프트웨어융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "2인 이상 방문 시, 음료 1캔 증정"
+  },
+  {
+    "id": 305,
+    "name": "이삭토스트",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 소프트웨어융합대학 학생 인증",
+    "orgType": "소프트웨어융합대학",
+    "orgName": "소프트웨어융합대학",
+    "benefit": "세트 주문 시 1,000원 할인",
+    "condition": "한양대 ERICA 소프트웨어융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "세트 주문 시 1,000원 할인"
+  },
+  {
+    "id": 306,
+    "name": "토핑스온패티스",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 소프트웨어융합대학 학생 인증",
+    "orgType": "소프트웨어융합대학",
+    "orgName": "소프트웨어융합대학",
+    "benefit": "2인 이상 방문 시 감자튀김 제공",
+    "condition": "한양대 ERICA 소프트웨어융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "2인 이상 방문 시 감자튀김 제공"
+  },
+  {
+    "id": 307,
+    "name": "도야짬뽕",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 소프트웨어융합대학 학생 인증",
+    "orgType": "소프트웨어융합대학",
+    "orgName": "소프트웨어융합대학",
+    "benefit": "2인 이상 방문 시 만두 제공",
+    "condition": "한양대 ERICA 소프트웨어융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "2인 이상 방문 시 만두 제공"
+  },
+  {
+    "id": 308,
+    "name": "페퍼로니버튼",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 소프트웨어융합대학 학생 인증",
+    "orgType": "소프트웨어융합대학",
+    "orgName": "소프트웨어융합대학",
+    "benefit": "피자 1판 당 음료 1개 제공",
+    "condition": "한양대 ERICA 소프트웨어융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "피자 1판 당 음료 1개 제공"
+  },
+  {
+    "id": 309,
+    "name": "쌈&쌈",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 소프트웨어융합대학 학생 인증",
+    "orgType": "소프트웨어융합대학",
+    "orgName": "소프트웨어융합대학",
+    "benefit": "현금/계좌이체 시 10% 할인, 4인 이상 방문 시 음료수 2개 제공",
+    "condition": "한양대 ERICA 소프트웨어융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "현금/계좌이체 시 10% 할인, 4인 이상 방문 시 음료수 2개 제공"
+  },
+  {
+    "id": 310,
+    "name": "탐나는 바지락 손칼국수",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 소프트웨어융합대학 학생 인증",
+    "orgType": "소프트웨어융합대학",
+    "orgName": "소프트웨어융합대학",
+    "benefit": "현금/계좌이체 시 10% 할인",
+    "condition": "한양대 ERICA 소프트웨어융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "현금/계좌이체 시 10% 할인"
+  },
+  {
+    "id": 311,
+    "name": "육앤샤",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 소프트웨어융합대학 학생 인증",
+    "orgType": "소프트웨어융합대학",
+    "orgName": "소프트웨어융합대학",
+    "benefit": "18시 이후 소주 3,000원/샤브 4인분 이상 주문 시 육회비빔밥 or 샤브 1 제공",
+    "condition": "한양대 ERICA 소프트웨어융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "18시 이후 소주 3,000원/샤브 4인분 이상 주문 시 육회비빔밥 or 샤브 1 제공"
+  },
+  {
+    "id": 312,
+    "name": "일미 닭갈비 파전",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 소프트웨어융합대학 학생 인증",
+    "orgType": "소프트웨어융합대학",
+    "orgName": "소프트웨어융합대학",
+    "benefit": "3인분 이상 주문 시 볶음밥 1인분 제공",
+    "condition": "한양대 ERICA 소프트웨어융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "3인분 이상 주문 시 볶음밥 1인분 제공"
+  },
+  {
+    "id": 313,
+    "name": "이서식당",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 소프트웨어융합대학 학생 인증",
+    "orgType": "소프트웨어융합대학",
+    "orgName": "소프트웨어융합대학",
+    "benefit": "2인 당 음료 1캔 제공 4인 당 음료 2캔 또는 주류 1병 제공",
+    "condition": "한양대 ERICA 소프트웨어융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "2인 당 음료 1캔 제공 4인 당 음료 2캔 또는 주류 1병 제공"
+  },
+  {
+    "id": 314,
+    "name": "돼지우리",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 소프트웨어융합대학 학생 인증",
+    "orgType": "소프트웨어융합대학",
+    "orgName": "소프트웨어융합대학",
+    "benefit": "현금/계좌이체 시 5% 할인 냉면 500원 할인",
+    "condition": "한양대 ERICA 소프트웨어융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "현금/계좌이체 시 5% 할인 냉면 500원 할인"
+  },
+  {
+    "id": 315,
+    "name": "토마토 도시락",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 소프트웨어융합대학 학생 인증",
+    "orgType": "소프트웨어융합대학",
+    "orgName": "소프트웨어융합대학",
+    "benefit": "세트 메뉴 주문 시 500원 할인",
+    "condition": "한양대 ERICA 소프트웨어융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "세트 메뉴 주문 시 500원 할인"
+  },
+  {
+    "id": 316,
+    "name": "원조 감자탕 일미집",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 소프트웨어융합대학 학생 인증",
+    "orgType": "소프트웨어융합대학",
+    "orgName": "소프트웨어융합대학",
+    "benefit": "2인 이상, 1인 식사 (백반) 주문 시 펩시 제로 355ml 한 캔 제공 or 감자탕 중짜 이상 주문 시 볶음밥 or 사리 중 택1",
+    "condition": "한양대 ERICA 소프트웨어융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "2인 이상, 1인 식사 (백반) 주문 시 펩시 제로 355ml 한 캔 제공 or 감자탕 중짜 이상 주문 시 볶음밥 or 사리 중 택1"
+  },
+  {
+    "id": 317,
+    "name": "정직유부초밥",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 소프트웨어융합대학 학생 인증",
+    "orgType": "소프트웨어융합대학",
+    "orgName": "소프트웨어융합대학",
+    "benefit": "1인 1메뉴 주문 시 음료 or 디핑소스 제공, 3만원 이상 주문 시 작은 컵라면 증정, 6만원 이상 주문 시 우볶이 or 유부초밥 제공",
+    "condition": "한양대 ERICA 소프트웨어융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "1인 1메뉴 주문 시 음료 or 디핑소스 제공, 3만원 이상 주문 시 작은 컵라면 증정, 6만원 이상 주문 시 우볶이 or 유부초밥 제공"
+  },
+  {
+    "id": 318,
+    "name": "젤리팩토리",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 소프트웨어융합대학 학생 인증",
+    "orgType": "소프트웨어융합대학",
+    "orgName": "소프트웨어융합대학",
+    "benefit": "4인 방문시 콜라 1캔 6인 이상 방문 시 콜라 2캔",
+    "condition": "한양대 ERICA 소프트웨어융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "4인 방문시 콜라 1캔 6인 이상 방문 시 콜라 2캔"
+  },
+  {
+    "id": 319,
+    "name": "밀숲",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 소프트웨어융합대학 학생 인증",
+    "orgType": "소프트웨어융합대학",
+    "orgName": "소프트웨어융합대학",
+    "benefit": "3인 이상 방문 시 테이블당 음료 1캔 제공",
+    "condition": "한양대 ERICA 소프트웨어융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "3인 이상 방문 시 테이블당 음료 1캔 제공"
+  },
+  {
+    "id": 320,
+    "name": "행컵",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 소프트웨어융합대학 학생 인증",
+    "orgType": "소프트웨어융합대학",
+    "orgName": "소프트웨어융합대학",
+    "benefit": "1만원 이상 계좌이체 시 원하는 토핑 혹은 음료 제공, 10만원 이상 단체 주문 시 개당 1,000원 할인 및 배달",
+    "condition": "한양대 ERICA 소프트웨어융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "1만원 이상 계좌이체 시 원하는 토핑 혹은 음료 제공, 10만원 이상 단체 주문 시 개당 1,000원 할인 및 배달"
+  },
+  {
+    "id": 321,
+    "name": "참새방앗간",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 소프트웨어융합대학 학생 인증",
+    "orgType": "소프트웨어융합대학",
+    "orgName": "소프트웨어융합대학",
+    "benefit": "3인 이상 주문 시 사리 1개 or 음료 1캔 제공",
+    "condition": "한양대 ERICA 소프트웨어융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "3인 이상 주문 시 사리 1개 or 음료 1캔 제공"
+  },
+  {
+    "id": 322,
+    "name": "계림원 누룽지 통닭",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 소프트웨어융합대학 학생 인증",
+    "orgType": "소프트웨어융합대학",
+    "orgName": "소프트웨어융합대학",
+    "benefit": "3인 이상 방문 시 음료 1캔 제공",
+    "condition": "한양대 ERICA 소프트웨어융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "3인 이상 방문 시 음료 1캔 제공"
+  },
+  {
+    "id": 323,
+    "name": "소담골",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 소프트웨어융합대학 학생 인증",
+    "orgType": "소프트웨어융합대학",
+    "orgName": "소프트웨어융합대학",
+    "benefit": "3인 이상 방문 시 음료 1개 제공",
+    "condition": "한양대 ERICA 소프트웨어융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "3인 이상 방문 시 음료 1개 제공"
+  },
+  {
+    "id": 324,
+    "name": "동아리식당",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 소프트웨어융합대학 학생 인증",
+    "orgType": "소프트웨어융합대학",
+    "orgName": "소프트웨어융합대학",
+    "benefit": "3인 이상 방문 시 된장 or 순두부찌개 제공",
+    "condition": "한양대 ERICA 소프트웨어융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "3인 이상 방문 시 된장 or 순두부찌개 제공"
+  },
+  {
+    "id": 325,
+    "name": "풍차이야기",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 소프트웨어융합대학 학생 인증",
+    "orgType": "소프트웨어융합대학",
+    "orgName": "소프트웨어융합대학",
+    "benefit": "현금/계좌이체 시 10% 할인, 4인 이상 방문 시 음료수 2개 제공",
+    "condition": "한양대 ERICA 소프트웨어융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "현금/계좌이체 시 10% 할인, 4인 이상 방문 시 음료수 2개 제공"
+  },
+  {
+    "id": 326,
+    "name": "91콩삼",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 소프트웨어융합대학 학생 인증",
+    "orgType": "소프트웨어융합대학",
+    "orgName": "소프트웨어융합대학",
+    "benefit": "4인 테이블 당 우동 or 당면사리 제공",
+    "condition": "한양대 ERICA 소프트웨어융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "4인 테이블 당 우동 or 당면사리 제공"
+  },
+  {
+    "id": 327,
+    "name": "에비수",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 소프트웨어융합대학 학생 인증",
+    "orgType": "소프트웨어융합대학",
+    "orgName": "소프트웨어융합대학",
+    "benefit": "2인 테이블 당 음료 1개 제공",
+    "condition": "한양대 ERICA 소프트웨어융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "2인 테이블 당 음료 1개 제공"
+  },
+  {
+    "id": 328,
+    "name": "파익스피크소다",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 소프트웨어융합대학 학생 인증",
+    "orgType": "소프트웨어융합대학",
+    "orgName": "소프트웨어융합대학",
+    "benefit": "4인 테이블당 오늘의 음료 1잔 제공(타코/햄버거로 1인 1메뉴 주문 시)",
+    "condition": "한양대 ERICA 소프트웨어융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "4인 테이블당 오늘의 음료 1잔 제공(타코/햄버거로 1인 1메뉴 주문 시)"
+  },
+  {
+    "id": 329,
+    "name": "텐버거",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 소프트웨어융합대학 학생 인증",
+    "orgType": "소프트웨어융합대학",
+    "orgName": "소프트웨어융합대학",
+    "benefit": "15,000원 이상 주문 시 치즈스틱(2개) or 어니언링(3개) or 오징어링(2개) 중 택 1",
+    "condition": "한양대 ERICA 소프트웨어융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "15,000원 이상 주문 시 치즈스틱(2개) or 어니언링(3개) or 오징어링(2개) 중 택 1"
+  },
+  {
+    "id": 330,
+    "name": "조박사부대찌개",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 소프트웨어융합대학 학생 인증",
+    "orgType": "소프트웨어융합대학",
+    "orgName": "소프트웨어융합대학",
+    "benefit": "테이블 당 음료 1캔 제공",
+    "condition": "한양대 ERICA 소프트웨어융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "테이블 당 음료 1캔 제공"
+  },
+  {
+    "id": 331,
+    "name": "오타코",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 소프트웨어융합대학 학생 인증",
+    "orgType": "소프트웨어융합대학",
+    "orgName": "소프트웨어융합대학",
+    "benefit": "2인당 2000원 음료 증정",
+    "condition": "한양대 ERICA 소프트웨어융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "2인당 2000원 음료 증정"
+  },
+  {
+    "id": 332,
+    "name": "유가네닭갈비",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 소프트웨어융합대학 학생 인증",
+    "orgType": "소프트웨어융합대학",
+    "orgName": "소프트웨어융합대학",
+    "benefit": "단품 메뉴 주문 시 음료수 1캔 제공(볶음밥 제외)",
+    "condition": "한양대 ERICA 소프트웨어융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "단품 메뉴 주문 시 음료수 1캔 제공(볶음밥 제외)"
+  },
+  {
+    "id": 333,
+    "name": "레이지그라운드",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 소프트웨어융합대학 학생 인증",
+    "orgType": "소프트웨어융합대학",
+    "orgName": "소프트웨어융합대학",
+    "benefit": "식사류 주문 시 500원 할인, 2인 이상 3시간 이용권 구매 시 20분 추가 이용 가능",
+    "condition": "한양대 ERICA 소프트웨어융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "식사류 주문 시 500원 할인, 2인 이상 3시간 이용권 구매 시 20분 추가 이용 가능"
+  },
+  {
+    "id": 334,
+    "name": "탕화쿵푸 마라탕",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 소프트웨어융합대학 학생 인증",
+    "orgType": "소프트웨어융합대학",
+    "orgName": "소프트웨어융합대학",
+    "benefit": "2인 이상 방문 시 음료 1개 제공 or 주류 1개 2,000원 할인, 12,000원 이상 결제 시 꼬치 1개 제공",
+    "condition": "한양대 ERICA 소프트웨어융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "2인 이상 방문 시 음료 1개 제공 or 주류 1개 2,000원 할인, 12,000원 이상 결제 시 꼬치 1개 제공"
+  },
+  {
+    "id": 335,
+    "name": "홍당무",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 소프트웨어융합대학 학생 인증",
+    "orgType": "소프트웨어융합대학",
+    "orgName": "소프트웨어융합대학",
+    "benefit": "3인 이상 방문 시 음료 1캔 무료 제공",
+    "condition": "한양대 ERICA 소프트웨어융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "3인 이상 방문 시 음료 1캔 무료 제공"
+  },
+  {
+    "id": 336,
+    "name": "북경반점",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 소프트웨어융합대학 학생 인증",
+    "orgType": "소프트웨어융합대학",
+    "orgName": "소프트웨어융합대학",
+    "benefit": "테이블당 음료 한 캔",
+    "condition": "한양대 ERICA 소프트웨어융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "테이블당 음료 한 캔"
+  },
+  {
+    "id": 337,
+    "name": "버텍스",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 소프트웨어융합대학 학생 인증",
+    "orgType": "소프트웨어융합대학",
+    "orgName": "소프트웨어융합대학",
+    "benefit": "추가 메뉴 1회 한정 무료 제공 (닭고기, 새우, 야채, 볶음밥 제외)",
+    "condition": "한양대 ERICA 소프트웨어융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "추가 메뉴 1회 한정 무료 제공 (닭고기, 새우, 야채, 볶음밥 제외)"
+  },
+  {
+    "id": 338,
+    "name": "대홍훠궈 샤브샤브",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 소프트웨어융합대학 학생 인증",
+    "orgType": "소프트웨어융합대학",
+    "orgName": "소프트웨어융합대학",
+    "benefit": "2인 이상 무한 리필 주문 시 원하는 음료 1개 제공",
+    "condition": "한양대 ERICA 소프트웨어융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "2인 이상 무한 리필 주문 시 원하는 음료 1개 제공"
+  },
+  {
+    "id": 339,
+    "name": "신디도넛",
+    "subCategory": "카페",
+    "category": "카페",
+    "plusCode": "매장 방문 시 소프트웨어융합대학 학생 인증",
+    "orgType": "소프트웨어융합대학",
+    "orgName": "소프트웨어융합대학",
+    "benefit": "음료 + 도넛 10,000원 이상 주문 시 5% 할인, 음료 + 도넛 50,000원 이상 주문 시 7% 할인(현금/계좌이체 시 적용)",
+    "condition": "한양대 ERICA 소프트웨어융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "음료 + 도넛 10,000원 이상 주문 시 5% 할인, 음료 + 도넛 50,000원 이상 주문 시 7% 할인(현금/계좌이체 시 적용)"
+  },
+  {
+    "id": 340,
+    "name": "코지홀리데이",
+    "subCategory": "카페",
+    "category": "카페",
+    "plusCode": "매장 방문 시 소프트웨어융합대학 학생 인증",
+    "orgType": "소프트웨어융합대학",
+    "orgName": "소프트웨어융합대학",
+    "benefit": "4인 이상 테이크 아웃 주문 시 1,000원 할인",
+    "condition": "한양대 ERICA 소프트웨어융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "4인 이상 테이크 아웃 주문 시 1,000원 할인"
+  },
+  {
+    "id": 341,
+    "name": "묵커피바",
+    "subCategory": "카페",
+    "category": "카페",
+    "plusCode": "매장 방문 시 소프트웨어융합대학 학생 인증",
+    "orgType": "소프트웨어융합대학",
+    "orgName": "소프트웨어융합대학",
+    "benefit": "15,000원 이상 결제 시 결제 금액의 10% 할인, 주문제작 홀 케이크 2,000원 할인",
+    "condition": "한양대 ERICA 소프트웨어융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "15,000원 이상 결제 시 결제 금액의 10% 할인, 주문제작 홀 케이크 2,000원 할인"
+  },
+  {
+    "id": 342,
+    "name": "이스턴문",
+    "subCategory": "카페",
+    "category": "카페",
+    "plusCode": "매장 방문 시 소프트웨어융합대학 학생 인증",
+    "orgType": "소프트웨어융합대학",
+    "orgName": "소프트웨어융합대학",
+    "benefit": "12시~17시 인당 500원 할인, 17시 이후 주류 메뉴 4개 이상 주문시 감자칩 1개",
+    "condition": "한양대 ERICA 소프트웨어융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "12시~17시 인당 500원 할인, 17시 이후 주류 메뉴 4개 이상 주문시 감자칩 1개"
+  },
+  {
+    "id": 343,
+    "name": "오쏘커피",
+    "subCategory": "카페",
+    "category": "카페",
+    "plusCode": "매장 방문 시 소프트웨어융합대학 학생 인증",
+    "orgType": "소프트웨어융합대학",
+    "orgName": "소프트웨어융합대학",
+    "benefit": "테이크 아웃 시 음료 1잔 당 500원 할인, 매장 이용시 음료 1잔 당 500원 할인",
+    "condition": "한양대 ERICA 소프트웨어융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "테이크 아웃 시 음료 1잔 당 500원 할인, 매장 이용시 음료 1잔 당 500원 할인"
+  },
+  {
+    "id": 344,
+    "name": "어반 플레이스",
+    "subCategory": "카페",
+    "category": "카페",
+    "plusCode": "매장 방문 시 소프트웨어융합대학 학생 인증",
+    "orgType": "소프트웨어융합대학",
+    "orgName": "소프트웨어융합대학",
+    "benefit": "매장 이용 시 아메리카노 500원 할인, Take Out 시 모든 음료 500원 할인",
+    "condition": "한양대 ERICA 소프트웨어융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "매장 이용 시 아메리카노 500원 할인, Take Out 시 모든 음료 500원 할인"
+  },
+  {
+    "id": 345,
+    "name": "코이노커피",
+    "subCategory": "카페",
+    "category": "카페",
+    "plusCode": "매장 방문 시 소프트웨어융합대학 학생 인증",
+    "orgType": "소프트웨어융합대학",
+    "orgName": "소프트웨어융합대학",
+    "benefit": "1인 1음료 주문 시 음료 한잔 당 500원 할인",
+    "condition": "한양대 ERICA 소프트웨어융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "1인 1음료 주문 시 음료 한잔 당 500원 할인"
+  },
+  {
+    "id": 346,
+    "name": "워터킹 커피 로스터스",
+    "subCategory": "카페",
+    "category": "카페",
+    "plusCode": "매장 방문 시 소프트웨어융합대학 학생 인증",
+    "orgType": "소프트웨어융합대학",
+    "orgName": "소프트웨어융합대학",
+    "benefit": "평일 12시~14시 제외 특가메뉴를 제외한 커피 및 음료 전메뉴 1잔 당 500원 할인",
+    "condition": "한양대 ERICA 소프트웨어융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "평일 12시~14시 제외 특가메뉴를 제외한 커피 및 음료 전메뉴 1잔 당 500원 할인"
+  },
+  {
+    "id": 347,
+    "name": "썬더커피",
+    "subCategory": "카페",
+    "category": "카페",
+    "plusCode": "매장 방문 시 소프트웨어융합대학 학생 인증",
+    "orgType": "소프트웨어융합대학",
+    "orgName": "소프트웨어융합대학",
+    "benefit": "음료 4잔 주문 시 아메리카노 한 잔 제공",
+    "condition": "한양대 ERICA 소프트웨어융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "음료 4잔 주문 시 아메리카노 한 잔 제공"
+  },
+  {
+    "id": 348,
+    "name": "시저커피",
+    "subCategory": "카페",
+    "category": "카페",
+    "plusCode": "매장 방문 시 소프트웨어융합대학 학생 인증",
+    "orgType": "소프트웨어융합대학",
+    "orgName": "소프트웨어융합대학",
+    "benefit": "음료 주문 시 인당 500원 할인",
+    "condition": "한양대 ERICA 소프트웨어융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "음료 주문 시 인당 500원 할인"
+  },
+  {
+    "id": 349,
+    "name": "삐노누아",
+    "subCategory": "카페",
+    "category": "카페",
+    "plusCode": "매장 방문 시 소프트웨어융합대학 학생 인증",
+    "orgType": "소프트웨어융합대학",
+    "orgName": "소프트웨어융합대학",
+    "benefit": "테이크아웃 시 모든 음료 10% 할인, 매장 취식 시 1인 1음료 + 디저트 주문 시 디저트 300원 할인",
+    "condition": "한양대 ERICA 소프트웨어융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "테이크아웃 시 모든 음료 10% 할인, 매장 취식 시 1인 1음료 + 디저트 주문 시 디저트 300원 할인"
+  },
+  {
+    "id": 350,
+    "name": "모모커피",
+    "subCategory": "카페",
+    "category": "카페",
+    "plusCode": "매장 방문 시 소프트웨어융합대학 학생 인증",
+    "orgType": "소프트웨어융합대학",
+    "orgName": "소프트웨어융합대학",
+    "benefit": "음료 5개 이상 구매 시 아메리카노 s 사이즈 1개 증정 or 아이스크림 토핑 증정",
+    "condition": "한양대 ERICA 소프트웨어융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "음료 5개 이상 구매 시 아메리카노 s 사이즈 1개 증정 or 아이스크림 토핑 증정"
+  },
+  {
+    "id": 351,
+    "name": "오얏리커피",
+    "subCategory": "카페",
+    "category": "카페",
+    "plusCode": "매장 방문 시 소프트웨어융합대학 학생 인증",
+    "orgType": "소프트웨어융합대학",
+    "orgName": "소프트웨어융합대학",
+    "benefit": "메뉴 당 500원 할인",
+    "condition": "한양대 ERICA 소프트웨어융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "메뉴 당 500원 할인"
+  },
+  {
+    "id": 352,
+    "name": "아로하",
+    "subCategory": "카페",
+    "category": "카페",
+    "plusCode": "매장 방문 시 소프트웨어융합대학 학생 인증",
+    "orgType": "소프트웨어융합대학",
+    "orgName": "소프트웨어융합대학",
+    "benefit": "커피 메뉴 10% 할인, 커피 메뉴 외 다른 음료 5% 할인",
+    "condition": "한양대 ERICA 소프트웨어융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "커피 메뉴 10% 할인, 커피 메뉴 외 다른 음료 5% 할인"
+  },
+  {
+    "id": 353,
+    "name": "트라이뽀티",
+    "subCategory": "카페",
+    "category": "카페",
+    "plusCode": "매장 방문 시 소프트웨어융합대학 학생 인증",
+    "orgType": "소프트웨어융합대학",
+    "orgName": "소프트웨어융합대학",
+    "benefit": "8000원 이상 구매 시 현금/계좌이체 시 500원 즉시 할인, 4잔 이상 구매 시 현금/계좌이체 시 1000원 즉시 할인",
+    "condition": "한양대 ERICA 소프트웨어융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "8000원 이상 구매 시 현금/계좌이체 시 500원 즉시 할인, 4잔 이상 구매 시 현금/계좌이체 시 1000원 즉시 할인"
+  },
+  {
+    "id": 354,
+    "name": "슈퍼스타 코인노래방",
+    "subCategory": "기타",
+    "category": "여가",
+    "plusCode": "매장 방문 시 소프트웨어융합대학 학생 인증",
+    "orgType": "소프트웨어융합대학",
+    "orgName": "소프트웨어융합대학",
+    "benefit": "3000원 이상 결제 시 물 1개 제공, 9곡 시 2곡 추가 or 30분 시 10분 추가",
+    "condition": "한양대 ERICA 소프트웨어융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "3000원 이상 결제 시 물 1개 제공, 9곡 시 2곡 추가 or 30분 시 10분 추가"
+  },
+  {
+    "id": 355,
+    "name": "샛별 코인노래연습장",
+    "subCategory": "기타",
+    "category": "여가",
+    "plusCode": "매장 방문 시 소프트웨어융합대학 학생 인증",
+    "orgType": "소프트웨어융합대학",
+    "orgName": "소프트웨어융합대학",
+    "benefit": "3000원 이상 결제 시 물 1병 서비스",
+    "condition": "한양대 ERICA 소프트웨어융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "3000원 이상 결제 시 물 1병 서비스"
+  },
+  {
+    "id": 356,
+    "name": "레드버튼 안산고잔점",
+    "subCategory": "기타",
+    "category": "여가",
+    "plusCode": "매장 방문 시 소프트웨어융합대학 학생 인증",
+    "orgType": "소프트웨어융합대학",
+    "orgName": "소프트웨어융합대학",
+    "benefit": "식음료 전체 결제금액 10% 할인",
+    "condition": "한양대 ERICA 소프트웨어융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "식음료 전체 결제금액 10% 할인"
+  },
+  {
+    "id": 357,
+    "name": "큐 당구장",
+    "subCategory": "기타",
+    "category": "여가",
+    "plusCode": "매장 방문 시 소프트웨어융합대학 학생 인증",
+    "orgType": "소프트웨어융합대학",
+    "orgName": "소프트웨어융합대학",
+    "benefit": "요금 1인당 만원 이상 나왔을 시 5% 할인 적용",
+    "condition": "한양대 ERICA 소프트웨어융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "요금 1인당 만원 이상 나왔을 시 5% 할인 적용"
+  },
+  {
+    "id": 358,
+    "name": "브리드 복싱앤 크로스핏",
+    "subCategory": "기타",
+    "category": "생활",
+    "plusCode": "매장 방문 시 소프트웨어융합대학 학생 인증",
+    "orgType": "소프트웨어융합대학",
+    "orgName": "소프트웨어융합대학",
+    "benefit": "3개월 이상 가입 시 이벤트가에서 2만원 추가 할인 + 사물함, 티셔츠 이용권 무료제공 → 총 4만원 상당 할인",
+    "condition": "한양대 ERICA 소프트웨어융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "3개월 이상 가입 시 이벤트가에서 2만원 추가 할인 + 사물함, 티셔츠 이용권 무료제공 → 총 4만원 상당 할인"
+  },
+  {
+    "id": 359,
+    "name": "동그라미",
+    "subCategory": "기타",
+    "category": "써클",
+    "plusCode": "매장 방문 시 소프트웨어융합대학 학생 인증",
+    "orgType": "소프트웨어융합대학",
+    "orgName": "소프트웨어융합대학",
+    "benefit": "4인 이상 테이블 음료 1캔 서비스, 5만원 이상 현금/계좌이체 시 5% 할인",
+    "condition": "한양대 ERICA 소프트웨어융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "4인 이상 테이블 음료 1캔 서비스, 5만원 이상 현금/계좌이체 시 5% 할인"
+  },
+  {
+    "id": 360,
+    "name": "미쳐버린파닭",
+    "subCategory": "술집",
+    "category": "술집",
+    "plusCode": "매장 방문 시 소프트웨어융합대학 학생 인증",
+    "orgType": "소프트웨어융합대학",
+    "orgName": "소프트웨어융합대학",
+    "benefit": "테이블 당 1000원 상당의 서비스 / 테이블 당 7만원 이상 주문 시 떡볶이 1인분",
+    "condition": "한양대 ERICA 소프트웨어융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "테이블 당 1000원 상당의 서비스 / 테이블 당 7만원 이상 주문 시 떡볶이 1인분"
+  },
+  {
+    "id": 361,
+    "name": "더술",
+    "subCategory": "술집",
+    "category": "술집",
+    "plusCode": "매장 방문 시 소프트웨어융합대학 학생 인증",
+    "orgType": "소프트웨어융합대학",
+    "orgName": "소프트웨어융합대학",
+    "benefit": "2,3인 테이블당 음료수 1개 or 4인 이상 방문 시 서비스 메뉴 제공, 현금/계좌이체 시 10% 할인",
+    "condition": "한양대 ERICA 소프트웨어융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "2,3인 테이블당 음료수 1개 or 4인 이상 방문 시 서비스 메뉴 제공, 현금/계좌이체 시 10% 할인"
+  },
+  {
+    "id": 362,
+    "name": "만취",
+    "subCategory": "술집",
+    "category": "술집",
+    "plusCode": "매장 방문 시 소프트웨어융합대학 학생 인증",
+    "orgType": "소프트웨어융합대학",
+    "orgName": "소프트웨어융합대학",
+    "benefit": "4인 테이블 당 샤베트 1회 제공, 2인 테이블 당 음료 1개 제공",
+    "condition": "한양대 ERICA 소프트웨어융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "4인 테이블 당 샤베트 1회 제공, 2인 테이블 당 음료 1개 제공"
+  },
+  {
+    "id": 363,
+    "name": "교반육회비빔밥",
+    "subCategory": "술집",
+    "category": "술집",
+    "plusCode": "매장 방문 시 소프트웨어융합대학 학생 인증",
+    "orgType": "소프트웨어융합대학",
+    "orgName": "소프트웨어융합대학",
+    "benefit": "4인당 음료 2개 제공, 3만원 이상 주문 시 육회 1개 제공",
+    "condition": "한양대 ERICA 소프트웨어융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "4인당 음료 2개 제공, 3만원 이상 주문 시 육회 1개 제공"
+  },
+  {
+    "id": 364,
+    "name": "더치킨",
+    "subCategory": "술집",
+    "category": "술집",
+    "plusCode": "매장 방문 시 소프트웨어융합대학 학생 인증",
+    "orgType": "소프트웨어융합대학",
+    "orgName": "소프트웨어융합대학",
+    "benefit": "위풍당닭 or 사계천왕 or 치뽀끼 주문 시 감자튀김 서비스 제공",
+    "condition": "한양대 ERICA 소프트웨어융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "위풍당닭 or 사계천왕 or 치뽀끼 주문 시 감자튀김 서비스 제공"
+  },
+  {
+    "id": 401,
+    "name": "코운즈",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 약학대학 학생 인증",
+    "orgType": "약학대학",
+    "orgName": "약학대학",
+    "benefit": "2인 당 탄산 음료 1개 제공",
+    "condition": "한양대 ERICA 약학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "2인 당 탄산 음료 1개 제공"
+  },
+  {
+    "id": 402,
+    "name": "언니네 화덕핏짜",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 약학대학 학생 인증",
+    "orgType": "약학대학",
+    "orgName": "약학대학",
+    "benefit": "3인 이상 방문 시 테이블당 음료수 1개 제공",
+    "condition": "한양대 ERICA 약학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "3인 이상 방문 시 테이블당 음료수 1개 제공"
+  },
+  {
+    "id": 403,
+    "name": "앤의 식탁",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 약학대학 학생 인증",
+    "orgType": "약학대학",
+    "orgName": "약학대학",
+    "benefit": "2인 이상 방문 시, 음료 1캔 증정",
+    "condition": "한양대 ERICA 약학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "2인 이상 방문 시, 음료 1캔 증정"
+  },
+  {
+    "id": 404,
+    "name": "이삭토스트",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 약학대학 학생 인증",
+    "orgType": "약학대학",
+    "orgName": "약학대학",
+    "benefit": "세트 주문 시 1000원 할인",
+    "condition": "한양대 ERICA 약학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "세트 주문 시 1000원 할인"
+  },
+  {
+    "id": 405,
+    "name": "육앤사",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 약학대학 학생 인증",
+    "orgType": "약학대학",
+    "orgName": "약학대학",
+    "benefit": "18시 이후 소주 3000원, 샤브 4인분 이상 주문 시 육회비빔밥 or 샤브 1 제공",
+    "condition": "한양대 ERICA 약학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "18시 이후 소주 3000원, 샤브 4인분 이상 주문 시 육회비빔밥 or 샤브 1 제공"
+  },
+  {
+    "id": 406,
+    "name": "일미 닭갈비 파전",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 약학대학 학생 인증",
+    "orgType": "약학대학",
+    "orgName": "약학대학",
+    "benefit": "3인분 이상 주문 시 볶음밥 1인분 제공",
+    "condition": "한양대 ERICA 약학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "3인분 이상 주문 시 볶음밥 1인분 제공"
+  },
+  {
+    "id": 407,
+    "name": "이서식당",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 약학대학 학생 인증",
+    "orgType": "약학대학",
+    "orgName": "약학대학",
+    "benefit": "2인 당 음료 1캔 제공 4인 당 음료 2캔 또는 주류 1병 제공",
+    "condition": "한양대 ERICA 약학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "2인 당 음료 1캔 제공 4인 당 음료 2캔 또는 주류 1병 제공"
+  },
+  {
+    "id": 408,
+    "name": "신선샤브앤칼국수",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 약학대학 학생 인증",
+    "orgType": "약학대학",
+    "orgName": "약학대학",
+    "benefit": "테이블 당 음료 1캔 or 사리종류 제공",
+    "condition": "한양대 ERICA 약학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "테이블 당 음료 1캔 or 사리종류 제공"
+  },
+  {
+    "id": 409,
+    "name": "돼지우리",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 약학대학 학생 인증",
+    "orgType": "약학대학",
+    "orgName": "약학대학",
+    "benefit": "현금/계좌이체 시 5% 할인, 냉면 500원 할인",
+    "condition": "한양대 ERICA 약학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "현금/계좌이체 시 5% 할인, 냉면 500원 할인"
+  },
+  {
+    "id": 410,
+    "name": "계림원 누룽지 통닭",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 약학대학 학생 인증",
+    "orgType": "약학대학",
+    "orgName": "약학대학",
+    "benefit": "3인 이상 방문 시 1개 제공",
+    "condition": "한양대 ERICA 약학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "3인 이상 방문 시 1개 제공"
+  },
+  {
+    "id": 411,
+    "name": "소담골",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 약학대학 학생 인증",
+    "orgType": "약학대학",
+    "orgName": "약학대학",
+    "benefit": "3인 이상 방문 시 음료 1개 제공",
+    "condition": "한양대 ERICA 약학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "3인 이상 방문 시 음료 1개 제공"
+  },
+  {
+    "id": 412,
+    "name": "91콩삼",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 약학대학 학생 인증",
+    "orgType": "약학대학",
+    "orgName": "약학대학",
+    "benefit": "4인 테이블 당 우동 or 당면사리 제공",
+    "condition": "한양대 ERICA 약학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "4인 테이블 당 우동 or 당면사리 제공"
+  },
+  {
+    "id": 413,
+    "name": "인더비엔",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 약학대학 학생 인증",
+    "orgType": "약학대학",
+    "orgName": "약학대학",
+    "benefit": "4인 이상 방문 시 음료 1개 제공",
+    "condition": "한양대 ERICA 약학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "4인 이상 방문 시 음료 1개 제공"
+  },
+  {
+    "id": 414,
+    "name": "미쳐버린파닭",
+    "subCategory": "술집",
+    "category": "술집",
+    "plusCode": "매장 방문 시 약학대학 학생 인증",
+    "orgType": "약학대학",
+    "orgName": "약학대학",
+    "benefit": "테이블 당 1000원 상당의 서비스 / 테이블 당 7만원 이상 주문 시 떡볶이 1인분",
+    "condition": "한양대 ERICA 약학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "테이블 당 1000원 상당의 서비스 / 테이블 당 7만원 이상 주문 시 떡볶이 1인분"
+  },
+  {
+    "id": 415,
+    "name": "더술",
+    "subCategory": "술집",
+    "category": "술집",
+    "plusCode": "매장 방문 시 약학대학 학생 인증",
+    "orgType": "약학대학",
+    "orgName": "약학대학",
+    "benefit": "2,3인 테이블당 음료수 1개 or 4인 이상 방문 시 서비스 메뉴 제공, 현금/계좌이체 시 10% 할인",
+    "condition": "한양대 ERICA 약학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "2,3인 테이블당 음료수 1개 or 4인 이상 방문 시 서비스 메뉴 제공, 현금/계좌이체 시 10% 할인"
+  },
+  {
+    "id": 416,
+    "name": "만취",
+    "subCategory": "술집",
+    "category": "술집",
+    "plusCode": "매장 방문 시 약학대학 학생 인증",
+    "orgType": "약학대학",
+    "orgName": "약학대학",
+    "benefit": "4인 테이블 당 샤베트 1회 제공, 2인 테이블 당 음료 1개 제공",
+    "condition": "한양대 ERICA 약학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "4인 테이블 당 샤베트 1회 제공, 2인 테이블 당 음료 1개 제공"
+  },
+  {
+    "id": 417,
+    "name": "교반육회비빔밥",
+    "subCategory": "술집",
+    "category": "술집",
+    "plusCode": "매장 방문 시 약학대학 학생 인증",
+    "orgType": "약학대학",
+    "orgName": "약학대학",
+    "benefit": "4인당 음료 2개 제공, 3만원 이상 주문 시 육회 1개 제공",
+    "condition": "한양대 ERICA 약학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "4인당 음료 2개 제공, 3만원 이상 주문 시 육회 1개 제공"
+  },
+  {
+    "id": 418,
+    "name": "더치킨",
+    "subCategory": "술집",
+    "category": "술집",
+    "plusCode": "매장 방문 시 약학대학 학생 인증",
+    "orgType": "약학대학",
+    "orgName": "약학대학",
+    "benefit": "위풍당닭 or 사계천왕 or 치뽀끼 주문 시 감자튀김 서비스 제공",
+    "condition": "한양대 ERICA 약학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "위풍당닭 or 사계천왕 or 치뽀끼 주문 시 감자튀김 서비스 제공"
+  },
+  {
+    "id": 419,
+    "name": "달달포차",
+    "subCategory": "술집",
+    "category": "술집",
+    "plusCode": "매장 방문 시 약학대학 학생 인증",
+    "orgType": "약학대학",
+    "orgName": "약학대학",
+    "benefit": "계좌이체 결제 시 소주/맥주 병당 500원 할인",
+    "condition": "한양대 ERICA 약학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "계좌이체 결제 시 소주/맥주 병당 500원 할인"
+  },
+  {
+    "id": 420,
+    "name": "코지홀리데이",
+    "subCategory": "카페",
+    "category": "카페",
+    "plusCode": "매장 방문 시 약학대학 학생 인증",
+    "orgType": "약학대학",
+    "orgName": "약학대학",
+    "benefit": "4인 이상 테이크 아웃 주문 시 1000원 할인 음료 현금 결제 시 10% 할인",
+    "condition": "한양대 ERICA 약학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "4인 이상 테이크 아웃 주문 시 1000원 할인 음료 현금 결제 시 10% 할인"
+  },
+  {
+    "id": 421,
+    "name": "묵커피바",
+    "subCategory": "카페",
+    "category": "카페",
+    "plusCode": "매장 방문 시 약학대학 학생 인증",
+    "orgType": "약학대학",
+    "orgName": "약학대학",
+    "benefit": "15000원 이상 결제 시 결제 금액의 10% 할인, 주문제작 케이크 2천원 할인",
+    "condition": "한양대 ERICA 약학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "15000원 이상 결제 시 결제 금액의 10% 할인, 주문제작 케이크 2천원 할인"
+  },
+  {
+    "id": 422,
+    "name": "어반플레이스",
+    "subCategory": "카페",
+    "category": "카페",
+    "plusCode": "매장 방문 시 약학대학 학생 인증",
+    "orgType": "약학대학",
+    "orgName": "약학대학",
+    "benefit": "매장 이용 시 아메리카노 500원 할인, take out 시 모든 음료 500원 할인",
+    "condition": "한양대 ERICA 약학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "매장 이용 시 아메리카노 500원 할인, take out 시 모든 음료 500원 할인"
+  },
+  {
+    "id": 423,
+    "name": "코이노커피",
+    "subCategory": "카페",
+    "category": "카페",
+    "plusCode": "매장 방문 시 약학대학 학생 인증",
+    "orgType": "약학대학",
+    "orgName": "약학대학",
+    "benefit": "학생증을 제시한 인원 대상으로 전 메뉴 500원 할인",
+    "condition": "한양대 ERICA 약학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "학생증을 제시한 인원 대상으로 전 메뉴 500원 할인"
+  },
+  {
+    "id": 424,
+    "name": "모모커피",
+    "subCategory": "카페",
+    "category": "카페",
+    "plusCode": "매장 방문 시 약학대학 학생 인증",
+    "orgType": "약학대학",
+    "orgName": "약학대학",
+    "benefit": "음료 5잔 이상 구매 시 아메리카노 s 사이즈 1잔 증정 or 아이스크림 토핑 제공",
+    "condition": "한양대 ERICA 약학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "음료 5잔 이상 구매 시 아메리카노 s 사이즈 1잔 증정 or 아이스크림 토핑 제공"
+  },
+  {
+    "id": 425,
+    "name": "오얏리커피",
+    "subCategory": "카페",
+    "category": "카페",
+    "plusCode": "매장 방문 시 약학대학 학생 인증",
+    "orgType": "약학대학",
+    "orgName": "약학대학",
+    "benefit": "모든 제조 음료 500원 할인",
+    "condition": "한양대 ERICA 약학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "모든 제조 음료 500원 할인"
+  },
+  {
+    "id": 426,
+    "name": "슈퍼스타 코인노래방",
+    "subCategory": "기타",
+    "category": "여가",
+    "plusCode": "매장 방문 시 약학대학 학생 인증",
+    "orgType": "약학대학",
+    "orgName": "약학대학",
+    "benefit": "3천원 이상 결제 시 물 한 병 제공, 9곡 결제 시 2곡 서비스 or 30분 결제 시 10분 서비스",
+    "condition": "한양대 ERICA 약학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "3천원 이상 결제 시 물 한 병 제공, 9곡 결제 시 2곡 서비스 or 30분 결제 시 10분 서비스"
+  },
+  {
+    "id": 427,
+    "name": "포세이돈 PC",
+    "subCategory": "기타",
+    "category": "여가",
+    "plusCode": "매장 방문 시 약학대학 학생 인증",
+    "orgType": "약학대학",
+    "orgName": "약학대학",
+    "benefit": "1만원 이상 충전 시 음료수 s 사이즈 1개 제공",
+    "condition": "한양대 ERICA 약학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "1만원 이상 충전 시 음료수 s 사이즈 1개 제공"
+  },
+  {
+    "id": 428,
+    "name": "어반스터디카페",
+    "subCategory": "기타",
+    "category": "생활",
+    "plusCode": "매장 방문 시 약학대학 학생 인증",
+    "orgType": "약학대학",
+    "orgName": "약학대학",
+    "benefit": "기간권이나 정액권 구매 시 10% 할인, 기간권의 경우 1개월간 사물함 무료 제공",
+    "condition": "한양대 ERICA 약학대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "기간권이나 정액권 구매 시 10% 할인, 기간권의 경우 1개월간 사물함 무료 제공"
+  },
+  {
+    "id": 501,
+    "name": "기찬고기",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 첨단융합대학 학생 인증",
+    "orgType": "첨단융합대학",
+    "orgName": "첨단융합대학",
+    "benefit": "4인 이상 방문 시 냉국수, 찌개, 버섯 중 택 1 제공",
+    "condition": "한양대 ERICA 첨단융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "4인 이상 방문 시 냉국수, 찌개, 버섯 중 택 1 제공"
+  },
+  {
+    "id": 502,
+    "name": "이서식당",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 첨단융합대학 학생 인증",
+    "orgType": "첨단융합대학",
+    "orgName": "첨단융합대학",
+    "benefit": "2인 이상 방문 시 음료수 1캔 제공 / 4인 이상 방문 시 음료수 2캔 or 주류 1병 제공",
+    "condition": "한양대 ERICA 첨단융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "2인 이상 방문 시 음료수 1캔 제공 / 4인 이상 방문 시 음료수 2캔 or 주류 1병 제공"
+  },
+  {
+    "id": 503,
+    "name": "교반",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 첨단융합대학 학생 인증",
+    "orgType": "첨단융합대학",
+    "orgName": "첨단융합대학",
+    "benefit": "(주류, 안주 메뉴 한정) 30,000원 이상 주문 시 육회 한 접시 제공 / 4인 이상 테이블 음료수 2개 제공",
+    "condition": "한양대 ERICA 첨단융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "(주류, 안주 메뉴 한정) 30,000원 이상 주문 시 육회 한 접시 제공 / 4인 이상 테이블 음료수 2개 제공"
+  },
+  {
+    "id": 504,
+    "name": "보배반점",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 첨단융합대학 학생 인증",
+    "orgType": "첨단융합대학",
+    "orgName": "첨단융합대학",
+    "benefit": "4인 이상 테이블에 마라 만두 4p 제공",
+    "condition": "한양대 ERICA 첨단융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "4인 이상 테이블에 마라 만두 4p 제공"
+  },
+  {
+    "id": 505,
+    "name": "도야짬뽕",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 첨단융합대학 학생 인증",
+    "orgType": "첨단융합대학",
+    "orgName": "첨단융합대학",
+    "benefit": "2인 이상 방문 시 음료수 1캔 제공",
+    "condition": "한양대 ERICA 첨단융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "2인 이상 방문 시 음료수 1캔 제공"
+  },
+  {
+    "id": 506,
+    "name": "페퍼로니 버튼",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 첨단융합대학 학생 인증",
+    "orgType": "첨단융합대학",
+    "orgName": "첨단융합대학",
+    "benefit": "캔 음료 1캔 제공 (학생증 지참, 피자 사이즈 상관X)",
+    "condition": "한양대 ERICA 첨단융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "캔 음료 1캔 제공 (학생증 지참, 피자 사이즈 상관X)"
+  },
+  {
+    "id": 507,
+    "name": "참새 방앗간",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 첨단융합대학 학생 인증",
+    "orgType": "첨단융합대학",
+    "orgName": "첨단융합대학",
+    "benefit": "3인 이상 방문 시 음료수 or 사리 1인분 제공",
+    "condition": "한양대 ERICA 첨단융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "3인 이상 방문 시 음료수 or 사리 1인분 제공"
+  },
+  {
+    "id": 508,
+    "name": "육앤샤",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 첨단융합대학 학생 인증",
+    "orgType": "첨단융합대학",
+    "orgName": "첨단융합대학",
+    "benefit": "4인분 이상 주문 시 육회비빔밥 제공 or 소주 3,000원 (두 가지 모두 오후 6시 이후 방문 시 적용)",
+    "condition": "한양대 ERICA 첨단융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "4인분 이상 주문 시 육회비빔밥 제공 or 소주 3,000원 (두 가지 모두 오후 6시 이후 방문 시 적용)"
+  },
+  {
+    "id": 509,
+    "name": "유가네 닭갈비",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 첨단융합대학 학생 인증",
+    "orgType": "첨단융합대학",
+    "orgName": "첨단융합대학",
+    "benefit": "2인 이상 방문 시 또는 단품(고기)메뉴 주문 시 음료수 1캔 제공",
+    "condition": "한양대 ERICA 첨단융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "2인 이상 방문 시 또는 단품(고기)메뉴 주문 시 음료수 1캔 제공"
+  },
+  {
+    "id": 510,
+    "name": "이삭 토스트",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 첨단융합대학 학생 인증",
+    "orgType": "첨단융합대학",
+    "orgName": "첨단융합대학",
+    "benefit": "토스트&음료 구매 시 1,000원 할인",
+    "condition": "한양대 ERICA 첨단융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "토스트&음료 구매 시 1,000원 할인"
+  },
+  {
+    "id": 511,
+    "name": "양식당",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 첨단융합대학 학생 인증",
+    "orgType": "첨단융합대학",
+    "orgName": "첨단융합대학",
+    "benefit": "2인 이상 방문 시 빅갈릭바게트 or 음료수 1캔 제공",
+    "condition": "한양대 ERICA 첨단융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "2인 이상 방문 시 빅갈릭바게트 or 음료수 1캔 제공"
+  },
+  {
+    "id": 512,
+    "name": "앤의식탁",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 첨단융합대학 학생 인증",
+    "orgType": "첨단융합대학",
+    "orgName": "첨단융합대학",
+    "benefit": "2인 이상 방문 시 음료수 1캔 제공",
+    "condition": "한양대 ERICA 첨단융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "2인 이상 방문 시 음료수 1캔 제공"
+  },
+  {
+    "id": 513,
+    "name": "언니네 화덕핏짜",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 첨단융합대학 학생 인증",
+    "orgType": "첨단융합대학",
+    "orgName": "첨단융합대학",
+    "benefit": "3인 이상 테이블 음료수 하나 제공 / 현금 및 계좌이체 시 메뉴 하나 당 1,000원 할인",
+    "condition": "한양대 ERICA 첨단융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "3인 이상 테이블 음료수 하나 제공 / 현금 및 계좌이체 시 메뉴 하나 당 1,000원 할인"
+  },
+  {
+    "id": 514,
+    "name": "버텍스",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 첨단융합대학 학생 인증",
+    "orgType": "첨단융합대학",
+    "orgName": "첨단융합대학",
+    "benefit": "추가 메뉴 1회 무료 제공 (닭고기, 새우, 야채 볶음밥 제외) / 4인 이상 주문 시 음료수 1캔 제공 (포장 시 동일 적용)",
+    "condition": "한양대 ERICA 첨단융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "추가 메뉴 1회 무료 제공 (닭고기, 새우, 야채 볶음밥 제외) / 4인 이상 주문 시 음료수 1캔 제공 (포장 시 동일 적용)"
+  },
+  {
+    "id": 515,
+    "name": "예산닭갈비 감자탕",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 첨단융합대학 학생 인증",
+    "orgType": "첨단융합대학",
+    "orgName": "첨단융합대학",
+    "benefit": "테이블당 음료수 1캔 제공",
+    "condition": "한양대 ERICA 첨단융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "테이블당 음료수 1캔 제공"
+  },
+  {
+    "id": 516,
+    "name": "신선샤브 &칼국수",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 첨단융합대학 학생 인증",
+    "orgType": "첨단융합대학",
+    "orgName": "첨단융합대학",
+    "benefit": "서비스 (야채, 버섯, 칼국수, 물만두, 볶음밥, 탄산음료) 중 택 1 (네이버 영수증과 중복 가능, 학생증 지참)",
+    "condition": "한양대 ERICA 첨단융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "서비스 (야채, 버섯, 칼국수, 물만두, 볶음밥, 탄산음료) 중 택 1 (네이버 영수증과 중복 가능, 학생증 지참)"
+  },
+  {
+    "id": 517,
+    "name": "미쳐버린 파닭",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 첨단융합대학 학생 인증",
+    "orgType": "첨단융합대학",
+    "orgName": "첨단융합대학",
+    "benefit": "테이블 당 1,000원 상당의 서비스 제공 / 7만원 이상 주문 시 떡볶이 1인분 제공",
+    "condition": "한양대 ERICA 첨단융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "테이블 당 1,000원 상당의 서비스 제공 / 7만원 이상 주문 시 떡볶이 1인분 제공"
+  },
+  {
+    "id": 518,
+    "name": "정직유부",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 첨단융합대학 학생 인증",
+    "orgType": "첨단융합대학",
+    "orgName": "첨단융합대학",
+    "benefit": "1인분 구매 시 팩 음료 제공",
+    "condition": "한양대 ERICA 첨단융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "1인분 구매 시 팩 음료 제공"
+  },
+  {
+    "id": 519,
+    "name": "더치킨",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 첨단융합대학 학생 인증",
+    "orgType": "첨단융합대학",
+    "orgName": "첨단융합대학",
+    "benefit": "사계천왕 or 치뽀끼 주문 시 감자튀김 추가",
+    "condition": "한양대 ERICA 첨단융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "사계천왕 or 치뽀끼 주문 시 감자튀김 추가"
+  },
+  {
+    "id": 520,
+    "name": "핵밥",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 첨단융합대학 학생 인증",
+    "orgType": "첨단융합대학",
+    "orgName": "첨단융합대학",
+    "benefit": "4인 이상 테이블에 카라아게 5p 제공 or 인당 음료 1캔 제공 (중복 불가, 네이버 리뷰 작성 필요)",
+    "condition": "한양대 ERICA 첨단융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "4인 이상 테이블에 카라아게 5p 제공 or 인당 음료 1캔 제공 (중복 불가, 네이버 리뷰 작성 필요)"
+  },
+  {
+    "id": 521,
+    "name": "원조감자탕 일미집",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 첨단융합대학 학생 인증",
+    "orgType": "첨단융합대학",
+    "orgName": "첨단융합대학",
+    "benefit": "2인당 음료 1캔 or 감자탕 주문 시 사리 제공",
+    "condition": "한양대 ERICA 첨단융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "2인당 음료 1캔 or 감자탕 주문 시 사리 제공"
+  },
+  {
+    "id": 522,
+    "name": "일미닭갈비 파전",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 첨단융합대학 학생 인증",
+    "orgType": "첨단융합대학",
+    "orgName": "첨단융합대학",
+    "benefit": "닭갈비 3인분 주문 시 볶음밥 1인분 제공 (테이블에 첨단융합대학 학생들로만 구성 시)",
+    "condition": "한양대 ERICA 첨단융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "닭갈비 3인분 주문 시 볶음밥 1인분 제공 (테이블에 첨단융합대학 학생들로만 구성 시)"
+  },
+  {
+    "id": 523,
+    "name": "동아리 식당",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 첨단융합대학 학생 인증",
+    "orgType": "첨단융합대학",
+    "orgName": "첨단융합대학",
+    "benefit": "3인 이상 방문 시 된장 or 순두부 찌개 제공 (1인분 메뉴)",
+    "condition": "한양대 ERICA 첨단융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "3인 이상 방문 시 된장 or 순두부 찌개 제공 (1인분 메뉴)"
+  },
+  {
+    "id": 524,
+    "name": "탕화쿵푸",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 첨단융합대학 학생 인증",
+    "orgType": "첨단융합대학",
+    "orgName": "첨단융합대학",
+    "benefit": "2인 이상 방문 시 음료 제공 (탄산, 중국음료) or 주류 한 병 2,000원 할인 / 마라탕 12,000원 이상 주문 시 꼬치 1개 서비스 (중복 적용 불가)",
+    "condition": "한양대 ERICA 첨단융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "2인 이상 방문 시 음료 제공 (탄산, 중국음료) or 주류 한 병 2,000원 할인 / 마라탕 12,000원 이상 주문 시 꼬치 1개 서비스 (중복 적용 불가)"
+  },
+  {
+    "id": 525,
+    "name": "동양솥밥",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 첨단융합대학 학생 인증",
+    "orgType": "첨단융합대학",
+    "orgName": "첨단융합대학",
+    "benefit": "4인 이상 방문 시 계절에 맞는 사이드 메뉴 제공 (학생증 지참, 카카오톡 채널 추가)",
+    "condition": "한양대 ERICA 첨단융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "4인 이상 방문 시 계절에 맞는 사이드 메뉴 제공 (학생증 지참, 카카오톡 채널 추가)"
+  },
+  {
+    "id": 526,
+    "name": "홍성 마라미방",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 첨단융합대학 학생 인증",
+    "orgType": "첨단융합대학",
+    "orgName": "첨단융합대학",
+    "benefit": "3인 이상 테이블에 음료수 하나 제공 or 10,000원 이상 현금 결제 시 5% 할인",
+    "condition": "한양대 ERICA 첨단융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "3인 이상 테이블에 음료수 하나 제공 or 10,000원 이상 현금 결제 시 5% 할인"
+  },
+  {
+    "id": 527,
+    "name": "헤브론 카페",
+    "subCategory": "카페",
+    "category": "카페",
+    "plusCode": "매장 방문 시 첨단융합대학 학생 인증",
+    "orgType": "첨단융합대학",
+    "orgName": "첨단융합대학",
+    "benefit": "음료 주문 시 500원 할인 / 만원의 행복 메뉴 1,000원 할인",
+    "condition": "한양대 ERICA 첨단융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "음료 주문 시 500원 할인 / 만원의 행복 메뉴 1,000원 할인"
+  },
+  {
+    "id": 528,
+    "name": "신디도넛",
+    "subCategory": "카페",
+    "category": "카페",
+    "plusCode": "매장 방문 시 첨단융합대학 학생 인증",
+    "orgType": "첨단융합대학",
+    "orgName": "첨단융합대학",
+    "benefit": "음료 + 도넛 10,000원 이상 주문 시 5% 할인 / 50,000원 이상 주문 시 7% 할인 (계좌이체 or 현금결제 시 적용)",
+    "condition": "한양대 ERICA 첨단융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "음료 + 도넛 10,000원 이상 주문 시 5% 할인 / 50,000원 이상 주문 시 7% 할인 (계좌이체 or 현금결제 시 적용)"
+  },
+  {
+    "id": 529,
+    "name": "코이노 커피",
+    "subCategory": "카페",
+    "category": "카페",
+    "plusCode": "매장 방문 시 첨단융합대학 학생 인증",
+    "orgType": "첨단융합대학",
+    "orgName": "첨단융합대학",
+    "benefit": "방문 인원 수 만큼 500원 할인 (테이크 아웃, 매장 이용 둘 다 가능)",
+    "condition": "한양대 ERICA 첨단융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "방문 인원 수 만큼 500원 할인 (테이크 아웃, 매장 이용 둘 다 가능)"
+  },
+  {
+    "id": 530,
+    "name": "시저커피",
+    "subCategory": "카페",
+    "category": "카페",
+    "plusCode": "매장 방문 시 첨단융합대학 학생 인증",
+    "orgType": "첨단융합대학",
+    "orgName": "첨단융합대학",
+    "benefit": "음료 한 잔당 500원 할인",
+    "condition": "한양대 ERICA 첨단융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "음료 한 잔당 500원 할인"
+  },
+  {
+    "id": 531,
+    "name": "묵커피바",
+    "subCategory": "카페",
+    "category": "카페",
+    "plusCode": "매장 방문 시 첨단융합대학 학생 인증",
+    "orgType": "첨단융합대학",
+    "orgName": "첨단융합대학",
+    "benefit": "15,000원 이상 결제 시 결제 금액의 10% 할인 / 주문제작 케이크 2,000원 할인 (주말 제외 적용)",
+    "condition": "한양대 ERICA 첨단융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "15,000원 이상 결제 시 결제 금액의 10% 할인 / 주문제작 케이크 2,000원 할인 (주말 제외 적용)"
+  },
+  {
+    "id": 532,
+    "name": "썬더커피",
+    "subCategory": "카페",
+    "category": "카페",
+    "plusCode": "매장 방문 시 첨단융합대학 학생 인증",
+    "orgType": "첨단융합대학",
+    "orgName": "첨단융합대학",
+    "benefit": "음료 4잔 주문 시 venti size 아메리카노 1잔 제공 (더치페이 가능, 테이크 아웃 시 가능)",
+    "condition": "한양대 ERICA 첨단융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "음료 4잔 주문 시 venti size 아메리카노 1잔 제공 (더치페이 가능, 테이크 아웃 시 가능)"
+  },
+  {
+    "id": 533,
+    "name": "오멜트",
+    "subCategory": "카페",
+    "category": "카페",
+    "plusCode": "매장 방문 시 첨단융합대학 학생 인증",
+    "orgType": "첨단융합대학",
+    "orgName": "첨단융합대학",
+    "benefit": "음료 구매 시 매장 취식 500원, 테이크 아웃 1000원 할인 / 음료와 디저트 구매 시 매장 취식 1000원, 테이크 아웃 1500원 할인",
+    "condition": "한양대 ERICA 첨단융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "음료 구매 시 매장 취식 500원, 테이크 아웃 1000원 할인 / 음료와 디저트 구매 시 매장 취식 1000원, 테이크 아웃 1500원 할인"
+  },
+  {
+    "id": 534,
+    "name": "UP플레이스",
+    "subCategory": "카페",
+    "category": "카페",
+    "plusCode": "매장 방문 시 첨단융합대학 학생 인증",
+    "orgType": "첨단융합대학",
+    "orgName": "첨단융합대학",
+    "benefit": "테이크 아웃 음료 전체 500원 할인 or 홀 내에서 아메리카노 (사이즈 무관) 500원 할인 (중복 가능)",
+    "condition": "한양대 ERICA 첨단융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "테이크 아웃 음료 전체 500원 할인 or 홀 내에서 아메리카노 (사이즈 무관) 500원 할인 (중복 가능)"
+  },
+  {
+    "id": 535,
+    "name": "이스턴문",
+    "subCategory": "카페",
+    "category": "카페",
+    "plusCode": "매장 방문 시 첨단융합대학 학생 인증",
+    "orgType": "첨단융합대학",
+    "orgName": "첨단융합대학",
+    "benefit": "12~17시 인당 500원 할인 / 17시 이후 주류메뉴 4개 이상 주문 시 감자칩 1개 제공 (스토리 태그 후 공유 or 영수증 리뷰 시)",
+    "condition": "한양대 ERICA 첨단융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "12~17시 인당 500원 할인 / 17시 이후 주류메뉴 4개 이상 주문 시 감자칩 1개 제공 (스토리 태그 후 공유 or 영수증 리뷰 시)"
+  },
+  {
+    "id": 536,
+    "name": "카페 디캔바스",
+    "subCategory": "카페",
+    "category": "카페",
+    "plusCode": "매장 방문 시 첨단융합대학 학생 인증",
+    "orgType": "첨단융합대학",
+    "orgName": "첨단융합대학",
+    "benefit": "아메리카노 주문 시 500원 할인",
+    "condition": "한양대 ERICA 첨단융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "아메리카노 주문 시 500원 할인"
+  },
+  {
+    "id": 537,
+    "name": "로드락비어",
+    "subCategory": "술집",
+    "category": "술집 / 주류",
+    "plusCode": "매장 방문 시 첨단융합대학 학생 인증",
+    "orgType": "첨단융합대학",
+    "orgName": "첨단융합대학",
+    "benefit": "18시 이전 방문 시 음료 2캔 or 생맥주 1잔 제공",
+    "condition": "한양대 ERICA 첨단융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "18시 이전 방문 시 음료 2캔 or 생맥주 1잔 제공"
+  },
+  {
+    "id": 538,
+    "name": "만취",
+    "subCategory": "술집",
+    "category": "술집 / 주류",
+    "plusCode": "매장 방문 시 첨단융합대학 학생 인증",
+    "orgType": "첨단융합대학",
+    "orgName": "첨단융합대학",
+    "benefit": "3인 이상 테이블 (1인 1병) 라면 또는 우동 제공 / 4인 이상 테이블 파인애플 샤베트 1개 제공",
+    "condition": "한양대 ERICA 첨단융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "3인 이상 테이블 (1인 1병) 라면 또는 우동 제공 / 4인 이상 테이블 파인애플 샤베트 1개 제공"
+  },
+  {
+    "id": 539,
+    "name": "역전 할머니맥주",
+    "subCategory": "술집",
+    "category": "술집 / 주류",
+    "plusCode": "매장 방문 시 첨단융합대학 학생 인증",
+    "orgType": "첨단융합대학",
+    "orgName": "첨단융합대학",
+    "benefit": "3인 이상 방문 시 테이블 당 음료 1캔 제공",
+    "condition": "한양대 ERICA 첨단융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "3인 이상 방문 시 테이블 당 음료 1캔 제공"
+  },
+  {
+    "id": 540,
+    "name": "달달포차",
+    "subCategory": "술집",
+    "category": "술집 / 주류",
+    "plusCode": "매장 방문 시 첨단융합대학 학생 인증",
+    "orgType": "첨단융합대학",
+    "orgName": "첨단융합대학",
+    "benefit": "계좌이체 시 소주 / 맥주 병당 500원 할인 (다른 이벤트와 중복 불가)",
+    "condition": "한양대 ERICA 첨단융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "계좌이체 시 소주 / 맥주 병당 500원 할인 (다른 이벤트와 중복 불가)"
+  },
+  {
+    "id": 541,
+    "name": "써클",
+    "subCategory": "술집",
+    "category": "술집 / 주류",
+    "plusCode": "매장 방문 시 첨단융합대학 학생 인증",
+    "orgType": "첨단융합대학",
+    "orgName": "첨단융합대학",
+    "benefit": "5만원 이상 현금 또는 계좌이체 시 5% 할인 / 4인 이상 테이블 음료수 하나 제공 / 메인 메뉴 3개 이상 주문 시 소주 한 병 제공",
+    "condition": "한양대 ERICA 첨단융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "5만원 이상 현금 또는 계좌이체 시 5% 할인 / 4인 이상 테이블 음료수 하나 제공 / 메인 메뉴 3개 이상 주문 시 소주 한 병 제공"
+  },
+  {
+    "id": 542,
+    "name": "더술",
+    "subCategory": "술집",
+    "category": "술집 / 주류",
+    "plusCode": "매장 방문 시 첨단융합대학 학생 인증",
+    "orgType": "첨단융합대학",
+    "orgName": "첨단융합대학",
+    "benefit": "2~3인 방문 시 음료 1캔 제공 / 4인 이상 방문 시 서비스 메뉴 제공 / 현금 및 계좌이체 시 10% 할인",
+    "condition": "한양대 ERICA 첨단융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "2~3인 방문 시 음료 1캔 제공 / 4인 이상 방문 시 서비스 메뉴 제공 / 현금 및 계좌이체 시 10% 할인"
+  },
+  {
+    "id": 543,
+    "name": "에이플러스",
+    "subCategory": "술집",
+    "category": "술집 / 주류",
+    "plusCode": "매장 방문 시 첨단융합대학 학생 인증",
+    "orgType": "첨단융합대학",
+    "orgName": "첨단융합대학",
+    "benefit": "찌개류 주문 시 라면사리 무한 / 10인 이하 테이블 쭈쭈바 제공 / 스토리 업로드 시 기본안주로 라면 제공 (심야타임 1시~5시 해당)",
+    "condition": "한양대 ERICA 첨단융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "찌개류 주문 시 라면사리 무한 / 10인 이하 테이블 쭈쭈바 제공 / 스토리 업로드 시 기본안주로 라면 제공 (심야타임 1시~5시 해당)"
+  },
+  {
+    "id": 544,
+    "name": "레드버튼",
+    "subCategory": "술집",
+    "category": "술집 / 주류",
+    "plusCode": "매장 방문 시 첨단융합대학 학생 인증",
+    "orgType": "첨단융합대학",
+    "orgName": "첨단융합대학",
+    "benefit": "식음료 결제 금액 10% 할인 / 첨융대 재학생 4인 이상 방문 시 1시간 쿠폰(1인 1매) 증정",
+    "condition": "한양대 ERICA 첨단융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "식음료 결제 금액 10% 할인 / 첨융대 재학생 4인 이상 방문 시 1시간 쿠폰(1인 1매) 증정"
+  },
+  {
+    "id": 545,
+    "name": "한양사",
+    "subCategory": "기타",
+    "category": "기타",
+    "plusCode": "매장 방문 시 첨단융합대학 학생 인증",
+    "orgType": "첨단융합대학",
+    "orgName": "첨단융합대학",
+    "benefit": "5,000원 이상 현금 결제 시 10% 할인",
+    "condition": "한양대 ERICA 첨단융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "5,000원 이상 현금 결제 시 10% 할인"
+  },
+  {
+    "id": 546,
+    "name": "슈퍼스타 코인노래연습장",
+    "subCategory": "기타",
+    "category": "기타 / 여가",
+    "plusCode": "매장 방문 시 첨단융합대학 학생 인증",
+    "orgType": "첨단융합대학",
+    "orgName": "첨단융합대학",
+    "benefit": "3,000원 이상 결제 시 물 1병 서비스 / 9곡 결제 시 2곡 서비스 / 30분 이상 결제 시 10분 서비스",
+    "condition": "한양대 ERICA 첨단융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "3,000원 이상 결제 시 물 1병 서비스 / 9곡 결제 시 2곡 서비스 / 30분 이상 결제 시 10분 서비스"
+  },
+  {
+    "id": 547,
+    "name": "샛별 코인노래연습장",
+    "subCategory": "기타",
+    "category": "기타 / 여가",
+    "plusCode": "매장 방문 시 첨단융합대학 학생 인증",
+    "orgType": "첨단융합대학",
+    "orgName": "첨단융합대학",
+    "benefit": "3,000원 이상 결제 시 물 1병 서비스",
+    "condition": "한양대 ERICA 첨단융합대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "3,000원 이상 결제 시 물 1병 서비스"
+  },
+  {
+    "id": 601,
+    "name": "코운즈",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 글로벌문화통상대학 학생 인증",
+    "orgType": "글로벌문화통상대학",
+    "orgName": "글로벌문화통상대학",
+    "benefit": "2인 당 탄산 음료 1개 제공",
+    "condition": "한양대 ERICA 글로벌문화통상대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "2인 당 탄산 음료 1개 제공"
+  },
+  {
+    "id": 602,
+    "name": "앤의 식탁",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 글로벌문화통상대학 학생 인증",
+    "orgType": "글로벌문화통상대학",
+    "orgName": "글로벌문화통상대학",
+    "benefit": "2인 이상 방문 시, 음료 1캔 제공",
+    "condition": "한양대 ERICA 글로벌문화통상대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "2인 이상 방문 시, 음료 1캔 제공"
+  },
+  {
+    "id": 603,
+    "name": "이삭토스트",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 글로벌문화통상대학 학생 인증",
+    "orgType": "글로벌문화통상대학",
+    "orgName": "글로벌문화통상대학",
+    "benefit": "세트 주문 시 1000원 할인",
+    "condition": "한양대 ERICA 글로벌문화통상대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "세트 주문 시 1000원 할인"
+  },
+  {
+    "id": 604,
+    "name": "토핑스온패티스",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 글로벌문화통상대학 학생 인증",
+    "orgType": "글로벌문화통상대학",
+    "orgName": "글로벌문화통상대학",
+    "benefit": "2인 이상 방문 시 감자튀김 제공",
+    "condition": "한양대 ERICA 글로벌문화통상대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "2인 이상 방문 시 감자튀김 제공"
+  },
+  {
+    "id": 605,
+    "name": "도야짬뽕",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 글로벌문화통상대학 학생 인증",
+    "orgType": "글로벌문화통상대학",
+    "orgName": "글로벌문화통상대학",
+    "benefit": "2인 이상 방문 시 만두 제공",
+    "condition": "한양대 ERICA 글로벌문화통상대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "2인 이상 방문 시 만두 제공"
+  },
+  {
+    "id": 606,
+    "name": "탐나는 바지락 손칼국수",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 글로벌문화통상대학 학생 인증",
+    "orgType": "글로벌문화통상대학",
+    "orgName": "글로벌문화통상대학",
+    "benefit": "현금/계좌이체 시 10% 할인",
+    "condition": "한양대 ERICA 글로벌문화통상대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "현금/계좌이체 시 10% 할인"
+  },
+  {
+    "id": 607,
+    "name": "육앤샤",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 글로벌문화통상대학 학생 인증",
+    "orgType": "글로벌문화통상대학",
+    "orgName": "글로벌문화통상대학",
+    "benefit": "18시 이후 소주 3000원/샤브 4인분 이상 주문 시 육회비빔밥 or 샤브 1 제공",
+    "condition": "한양대 ERICA 글로벌문화통상대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "18시 이후 소주 3000원/샤브 4인분 이상 주문 시 육회비빔밥 or 샤브 1 제공"
+  },
+  {
+    "id": 608,
+    "name": "이서식당",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 글로벌문화통상대학 학생 인증",
+    "orgType": "글로벌문화통상대학",
+    "orgName": "글로벌문화통상대학",
+    "benefit": "2인 당 음료 1캔 제공, 4인 당 음료 2캔 또는 주류 1병 제공",
+    "condition": "한양대 ERICA 글로벌문화통상대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "2인 당 음료 1캔 제공, 4인 당 음료 2캔 또는 주류 1병 제공"
+  },
+  {
+    "id": 609,
+    "name": "신선샤브앤칼국수",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 글로벌문화통상대학 학생 인증",
+    "orgType": "글로벌문화통상대학",
+    "orgName": "글로벌문화통상대학",
+    "benefit": "테이블 당 음료 1캔 or 사리종류 제공",
+    "condition": "한양대 ERICA 글로벌문화통상대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "테이블 당 음료 1캔 or 사리종류 제공"
+  },
+  {
+    "id": 610,
+    "name": "돼지우리",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 글로벌문화통상대학 학생 인증",
+    "orgType": "글로벌문화통상대학",
+    "orgName": "글로벌문화통상대학",
+    "benefit": "현금/계좌이체 시 5% 할인, 냉면 500원 할인",
+    "condition": "한양대 ERICA 글로벌문화통상대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "현금/계좌이체 시 5% 할인, 냉면 500원 할인"
+  },
+  {
+    "id": 611,
+    "name": "밀숲",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 글로벌문화통상대학 학생 인증",
+    "orgType": "글로벌문화통상대학",
+    "orgName": "글로벌문화통상대학",
+    "benefit": "3인 이상 방문 시 테이블당 음료 1캔 제공",
+    "condition": "한양대 ERICA 글로벌문화통상대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "3인 이상 방문 시 테이블당 음료 1캔 제공"
+  },
+  {
+    "id": 612,
+    "name": "참새방앗간",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 글로벌문화통상대학 학생 인증",
+    "orgType": "글로벌문화통상대학",
+    "orgName": "글로벌문화통상대학",
+    "benefit": "3인 이상 주문 시 사리 1개 or 음료 1캔 제공",
+    "condition": "한양대 ERICA 글로벌문화통상대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "3인 이상 주문 시 사리 1개 or 음료 1캔 제공"
+  },
+  {
+    "id": 613,
+    "name": "계림원 누룽지 통닭",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 글로벌문화통상대학 학생 인증",
+    "orgType": "글로벌문화통상대학",
+    "orgName": "글로벌문화통상대학",
+    "benefit": "3인 이상 방문 시 음료 1개 제공",
+    "condition": "한양대 ERICA 글로벌문화통상대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "3인 이상 방문 시 음료 1개 제공"
+  },
+  {
+    "id": 614,
+    "name": "91콩삼",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 글로벌문화통상대학 학생 인증",
+    "orgType": "글로벌문화통상대학",
+    "orgName": "글로벌문화통상대학",
+    "benefit": "4인 테이블 당 우동 or 당면사리 제공",
+    "condition": "한양대 ERICA 글로벌문화통상대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "4인 테이블 당 우동 or 당면사리 제공"
+  },
+  {
+    "id": 615,
+    "name": "에비수",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 글로벌문화통상대학 학생 인증",
+    "orgType": "글로벌문화통상대학",
+    "orgName": "글로벌문화통상대학",
+    "benefit": "2인 테이블 당 음료 1개 제공",
+    "condition": "한양대 ERICA 글로벌문화통상대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "2인 테이블 당 음료 1개 제공"
+  },
+  {
+    "id": 616,
+    "name": "조박사부대찌개",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 글로벌문화통상대학 학생 인증",
+    "orgType": "글로벌문화통상대학",
+    "orgName": "글로벌문화통상대학",
+    "benefit": "테이블 당 음료 1캔 제공",
+    "condition": "한양대 ERICA 글로벌문화통상대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "테이블 당 음료 1캔 제공"
+  },
+  {
+    "id": 617,
+    "name": "오타코",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 글로벌문화통상대학 학생 인증",
+    "orgType": "글로벌문화통상대학",
+    "orgName": "글로벌문화통상대학",
+    "benefit": "2인당 2000원 음료 증정",
+    "condition": "한양대 ERICA 글로벌문화통상대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "2인당 2000원 음료 증정"
+  },
+  {
+    "id": 618,
+    "name": "기찬고기",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 글로벌문화통상대학 학생 인증",
+    "orgType": "글로벌문화통상대학",
+    "orgName": "글로벌문화통상대학",
+    "benefit": "4인 이상 테이블당 서비스 택 2 제공(된장찌개, 냉국수, 버섯 중 택 2)",
+    "condition": "한양대 ERICA 글로벌문화통상대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "4인 이상 테이블당 서비스 택 2 제공(된장찌개, 냉국수, 버섯 중 택 2)"
+  },
+  {
+    "id": 619,
+    "name": "유가네닭갈비",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 글로벌문화통상대학 학생 인증",
+    "orgType": "글로벌문화통상대학",
+    "orgName": "글로벌문화통상대학",
+    "benefit": "단품 메뉴 주문 시 음료수 1캔 제공",
+    "condition": "한양대 ERICA 글로벌문화통상대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "단품 메뉴 주문 시 음료수 1캔 제공"
+  },
+  {
+    "id": 620,
+    "name": "버텍스",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 글로벌문화통상대학 학생 인증",
+    "orgType": "글로벌문화통상대학",
+    "orgName": "글로벌문화통상대학",
+    "benefit": "추가 메뉴 1회 한정 무료 제공(닭고기, 새우, 야채, 볶음밥 제외)",
+    "condition": "한양대 ERICA 글로벌문화통상대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "추가 메뉴 1회 한정 무료 제공(닭고기, 새우, 야채, 볶음밥 제외)"
+  },
+  {
+    "id": 621,
+    "name": "올리바 샌드위치",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 글로벌문화통상대학 학생 인증",
+    "orgType": "글로벌문화통상대학",
+    "orgName": "글로벌문화통상대학",
+    "benefit": "테이블 당 구매금액 8000원 단위마다 탄산음료 1잔씩 제공",
+    "condition": "한양대 ERICA 글로벌문화통상대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "테이블 당 구매금액 8000원 단위마다 탄산음료 1잔씩 제공"
+  },
+  {
+    "id": 622,
+    "name": "R샐러드카페",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 글로벌문화통상대학 학생 인증",
+    "orgType": "글로벌문화통상대학",
+    "orgName": "글로벌문화통상대학",
+    "benefit": "샐러드 + 음료 주문 시 5% 할인(포장 시, 사전 전화)",
+    "condition": "한양대 ERICA 글로벌문화통상대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "샐러드 + 음료 주문 시 5% 할인(포장 시, 사전 전화)"
+  },
+  {
+    "id": 623,
+    "name": "신전 떡볶이",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 글로벌문화통상대학 학생 인증",
+    "orgType": "글로벌문화통상대학",
+    "orgName": "글로벌문화통상대학",
+    "benefit": "테이블 당 15000원 주문 시 기본 튀김 4종 중 택1 or 쿨피스 한 개",
+    "condition": "한양대 ERICA 글로벌문화통상대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "테이블 당 15000원 주문 시 기본 튀김 4종 중 택1 or 쿨피스 한 개"
+  },
+  {
+    "id": 624,
+    "name": "신디도넛",
+    "subCategory": "카페",
+    "category": "카페",
+    "plusCode": "매장 방문 시 글로벌문화통상대학 학생 인증",
+    "orgType": "글로벌문화통상대학",
+    "orgName": "글로벌문화통상대학",
+    "benefit": "음료 + 도넛 10,000원 이상 주문 시 5% 할인, 음료 + 도넛 50,000원 이상 주문 시 7% 할인(현금/계좌이체 시 적용)",
+    "condition": "한양대 ERICA 글로벌문화통상대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "음료 + 도넛 10,000원 이상 주문 시 5% 할인, 음료 + 도넛 50,000원 이상 주문 시 7% 할인(현금/계좌이체 시 적용)"
+  },
+  {
+    "id": 625,
+    "name": "코지홀리데이",
+    "subCategory": "카페",
+    "category": "카페",
+    "plusCode": "매장 방문 시 글로벌문화통상대학 학생 인증",
+    "orgType": "글로벌문화통상대학",
+    "orgName": "글로벌문화통상대학",
+    "benefit": "4인 이상 테이크 아웃 주문 시 1000원 할인, 음료 현금 결제 시 10% 할인",
+    "condition": "한양대 ERICA 글로벌문화통상대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "4인 이상 테이크 아웃 주문 시 1000원 할인, 음료 현금 결제 시 10% 할인"
+  },
+  {
+    "id": 626,
+    "name": "묵커피바",
+    "subCategory": "카페",
+    "category": "카페",
+    "plusCode": "매장 방문 시 글로벌문화통상대학 학생 인증",
+    "orgType": "글로벌문화통상대학",
+    "orgName": "글로벌문화통상대학",
+    "benefit": "15000원 이상 결제 시 결제 금액의 10% 할인, 주문제작 케이크 2천원 할인",
+    "condition": "한양대 ERICA 글로벌문화통상대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "15000원 이상 결제 시 결제 금액의 10% 할인, 주문제작 케이크 2천원 할인"
+  },
+  {
+    "id": 627,
+    "name": "이스턴문",
+    "subCategory": "카페",
+    "category": "카페",
+    "plusCode": "매장 방문 시 글로벌문화통상대학 학생 인증",
+    "orgType": "글로벌문화통상대학",
+    "orgName": "글로벌문화통상대학",
+    "benefit": "12:00~17:30 주문 시 음료 메뉴 500원 할인, 음료 4잔 이상 주문 시 감자칩(소) or 웨지 제공",
+    "condition": "한양대 ERICA 글로벌문화통상대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "12:00~17:30 주문 시 음료 메뉴 500원 할인, 음료 4잔 이상 주문 시 감자칩(소) or 웨지 제공"
+  },
+  {
+    "id": 628,
+    "name": "어반플레이스",
+    "subCategory": "카페",
+    "category": "카페",
+    "plusCode": "매장 방문 시 글로벌문화통상대학 학생 인증",
+    "orgType": "글로벌문화통상대학",
+    "orgName": "글로벌문화통상대학",
+    "benefit": "매장 이용 시 아메리카노 500원 할인, 테이크 아웃 시 모든 음료 500원 할인",
+    "condition": "한양대 ERICA 글로벌문화통상대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "매장 이용 시 아메리카노 500원 할인, 테이크 아웃 시 모든 음료 500원 할인"
+  },
+  {
+    "id": 629,
+    "name": "모모커피",
+    "subCategory": "카페",
+    "category": "카페",
+    "plusCode": "매장 방문 시 글로벌문화통상대학 학생 인증",
+    "orgType": "글로벌문화통상대학",
+    "orgName": "글로벌문화통상대학",
+    "benefit": "음료 5잔 이상 동시 주문 시 아메리카노 s사이즈 1잔 or 아이스크림 제공 (2가지 중 택1)",
+    "condition": "한양대 ERICA 글로벌문화통상대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "음료 5잔 이상 동시 주문 시 아메리카노 s사이즈 1잔 or 아이스크림 제공 (2가지 중 택1)"
+  },
+  {
+    "id": 630,
+    "name": "미쳐버린파닭",
+    "subCategory": "술집",
+    "category": "술집",
+    "plusCode": "매장 방문 시 글로벌문화통상대학 학생 인증",
+    "orgType": "글로벌문화통상대학",
+    "orgName": "글로벌문화통상대학",
+    "benefit": "테이블 당 1000원 상당의 서비스 / 테이블 당 7만원 이상 주문 시 떡볶이 1인분",
+    "condition": "한양대 ERICA 글로벌문화통상대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "테이블 당 1000원 상당의 서비스 / 테이블 당 7만원 이상 주문 시 떡볶이 1인분"
+  },
+  {
+    "id": 631,
+    "name": "더술",
+    "subCategory": "술집",
+    "category": "술집",
+    "plusCode": "매장 방문 시 글로벌문화통상대학 학생 인증",
+    "orgType": "글로벌문화통상대학",
+    "orgName": "글로벌문화통상대학",
+    "benefit": "2,3인 테이블당 음료수 1개 or 4인 이상 방문 시 서비스 메뉴 제공, 현금/계좌이체 시 10% 할인",
+    "condition": "한양대 ERICA 글로벌문화통상대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "2,3인 테이블당 음료수 1개 or 4인 이상 방문 시 서비스 메뉴 제공, 현금/계좌이체 시 10% 할인"
+  },
+  {
+    "id": 632,
+    "name": "만취",
+    "subCategory": "술집",
+    "category": "술집",
+    "plusCode": "매장 방문 시 글로벌문화통상대학 학생 인증",
+    "orgType": "글로벌문화통상대학",
+    "orgName": "글로벌문화통상대학",
+    "benefit": "4인 테이블 당 샤베트 1회 제공, 2인 테이블 당 음료 1개 제공",
+    "condition": "한양대 ERICA 글로벌문화통상대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "4인 테이블 당 샤베트 1회 제공, 2인 테이블 당 음료 1개 제공"
+  },
+  {
+    "id": 633,
+    "name": "교반육회비빔밥",
+    "subCategory": "술집",
+    "category": "술집",
+    "plusCode": "매장 방문 시 글로벌문화통상대학 학생 인증",
+    "orgType": "글로벌문화통상대학",
+    "orgName": "글로벌문화통상대학",
+    "benefit": "4인당 음료 2개 제공, 3만원 이상 주문 시 육회 1개 제공",
+    "condition": "한양대 ERICA 글로벌문화통상대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "4인당 음료 2개 제공, 3만원 이상 주문 시 육회 1개 제공"
+  },
+  {
+    "id": 634,
+    "name": "더치킨",
+    "subCategory": "술집",
+    "category": "술집",
+    "plusCode": "매장 방문 시 글로벌문화통상대학 학생 인증",
+    "orgType": "글로벌문화통상대학",
+    "orgName": "글로벌문화통상대학",
+    "benefit": "위풍당닭 or 사계천왕 or 치뽀끼 주문 시 감자튀김 서비스 제공",
+    "condition": "한양대 ERICA 글로벌문화통상대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "위풍당닭 or 사계천왕 or 치뽀끼 주문 시 감자튀김 서비스 제공"
+  },
+  {
+    "id": 635,
+    "name": "달달포차",
+    "subCategory": "술집",
+    "category": "술집",
+    "plusCode": "매장 방문 시 글로벌문화통상대학 학생 인증",
+    "orgType": "글로벌문화통상대학",
+    "orgName": "글로벌문화통상대학",
+    "benefit": "계좌이체 결제 시 소주/맥주 병당 500원 할인",
+    "condition": "한양대 ERICA 글로벌문화통상대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "계좌이체 결제 시 소주/맥주 병당 500원 할인"
+  },
+  {
+    "id": 636,
+    "name": "동그라미(써클)",
+    "subCategory": "술집",
+    "category": "술집",
+    "plusCode": "매장 방문 시 글로벌문화통상대학 학생 인증",
+    "orgType": "글로벌문화통상대학",
+    "orgName": "글로벌문화통상대학",
+    "benefit": "4인 이상 방문 시 음료 1캔 제공, 테이블당 메인 메뉴 2개 이상 주문 시 감자튀김 서비스",
+    "condition": "한양대 ERICA 글로벌문화통상대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "4인 이상 방문 시 음료 1캔 제공, 테이블당 메인 메뉴 2개 이상 주문 시 감자튀김 서비스"
+  },
+  {
+    "id": 637,
+    "name": "로드락비어",
+    "subCategory": "술집",
+    "category": "술집",
+    "plusCode": "매장 방문 시 글로벌문화통상대학 학생 인증",
+    "orgType": "글로벌문화통상대학",
+    "orgName": "글로벌문화통상대학",
+    "benefit": "4인 이상 방문 시 음료 1캔 서비스",
+    "condition": "한양대 ERICA 글로벌문화통상대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "4인 이상 방문 시 음료 1캔 서비스"
+  },
+  {
+    "id": 638,
+    "name": "락",
+    "subCategory": "술집",
+    "category": "술집",
+    "plusCode": "매장 방문 시 글로벌문화통상대학 학생 인증",
+    "orgType": "글로벌문화통상대학",
+    "orgName": "글로벌문화통상대학",
+    "benefit": "9시 주문 시, 소주 천원 할인(병수 제한 없음, 기본 소주만 가능)",
+    "condition": "한양대 ERICA 글로벌문화통상대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "9시 주문 시, 소주 천원 할인(병수 제한 없음, 기본 소주만 가능)"
+  },
+  {
+    "id": 639,
+    "name": "홈즈앤루팡",
+    "subCategory": "기타",
+    "category": "여가",
+    "plusCode": "매장 방문 시 글로벌문화통상대학 학생 인증",
+    "orgType": "글로벌문화통상대학",
+    "orgName": "글로벌문화통상대학",
+    "benefit": "문자로 학생증 인증 후 시간 30분 추가 지급",
+    "condition": "한양대 ERICA 글로벌문화통상대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "문자로 학생증 인증 후 시간 30분 추가 지급"
+  },
+  {
+    "id": 640,
+    "name": "브리드 복싱앤 크로스핏",
+    "subCategory": "기타",
+    "category": "생활",
+    "plusCode": "매장 방문 시 글로벌문화통상대학 학생 인증",
+    "orgType": "글로벌문화통상대학",
+    "orgName": "글로벌문화통상대학",
+    "benefit": "3개월 이상 가입 시 이벤트가에서 2만원 추가 할인 + 사물함, 티셔츠 이용권 무료제공 → 총 4만원 상당 할인",
+    "condition": "한양대 ERICA 글로벌문화통상대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "3개월 이상 가입 시 이벤트가에서 2만원 추가 할인 + 사물함, 티셔츠 이용권 무료제공 → 총 4만원 상당 할인"
+  },
+  {
+    "id": 701,
+    "name": "마라미방",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 커뮤니케이션&컬쳐대학 학생 인증",
+    "orgType": "커뮤니케이션&컬쳐대학",
+    "orgName": "커뮤니케이션&컬쳐대학",
+    "benefit": "3인 이상 방문 시 음료수 1캔 제공",
+    "condition": "한양대 ERICA 커뮤니케이션&컬쳐대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "3인 이상 방문 시 음료수 1캔 제공"
+  },
+  {
+    "id": 702,
+    "name": "언니네 화덕핏짜",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 커뮤니케이션&컬쳐대학 학생 인증",
+    "orgType": "커뮤니케이션&컬쳐대학",
+    "orgName": "커뮤니케이션&컬쳐대학",
+    "benefit": "3인 이상 방문 시 테이블 당 음료 1캔 제공, 현금/계좌이체 결제 시 메인메뉴 당 천원 할인",
+    "condition": "한양대 ERICA 커뮤니케이션&컬쳐대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "3인 이상 방문 시 테이블 당 음료 1캔 제공, 현금/계좌이체 결제 시 메인메뉴 당 천원 할인"
+  },
+  {
+    "id": 703,
+    "name": "앤의 식탁",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 커뮤니케이션&컬쳐대학 학생 인증",
+    "orgType": "커뮤니케이션&컬쳐대학",
+    "orgName": "커뮤니케이션&컬쳐대학",
+    "benefit": "2인 이상 방문 시, 음료 1캔 증정",
+    "condition": "한양대 ERICA 커뮤니케이션&컬쳐대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "2인 이상 방문 시, 음료 1캔 증정"
+  },
+  {
+    "id": 704,
+    "name": "이삭토스트",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 커뮤니케이션&컬쳐대학 학생 인증",
+    "orgType": "커뮤니케이션&컬쳐대학",
+    "orgName": "커뮤니케이션&컬쳐대학",
+    "benefit": "세트 주문 시 천원 할인",
+    "condition": "한양대 ERICA 커뮤니케이션&컬쳐대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "세트 주문 시 천원 할인"
+  },
+  {
+    "id": 705,
+    "name": "도야짬뽕",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 커뮤니케이션&컬쳐대학 학생 인증",
+    "orgType": "커뮤니케이션&컬쳐대학",
+    "orgName": "커뮤니케이션&컬쳐대학",
+    "benefit": "2인 이상 방문 시 만두 제공",
+    "condition": "한양대 ERICA 커뮤니케이션&컬쳐대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "2인 이상 방문 시 만두 제공"
+  },
+  {
+    "id": 706,
+    "name": "페퍼로니버튼",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 커뮤니케이션&컬쳐대학 학생 인증",
+    "orgType": "커뮤니케이션&컬쳐대학",
+    "orgName": "커뮤니케이션&컬쳐대학",
+    "benefit": "피자 1판 당 음료 1개 제공",
+    "condition": "한양대 ERICA 커뮤니케이션&컬쳐대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "피자 1판 당 음료 1개 제공"
+  },
+  {
+    "id": 707,
+    "name": "밀숲",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 커뮤니케이션&컬쳐대학 학생 인증",
+    "orgType": "커뮤니케이션&컬쳐대학",
+    "orgName": "커뮤니케이션&컬쳐대학",
+    "benefit": "3인 이상 방문 시 테이블 당 음료 1캔 제공",
+    "condition": "한양대 ERICA 커뮤니케이션&컬쳐대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "3인 이상 방문 시 테이블 당 음료 1캔 제공"
+  },
+  {
+    "id": 708,
+    "name": "청학칡냉면",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 커뮤니케이션&컬쳐대학 학생 인증",
+    "orgType": "커뮤니케이션&컬쳐대학",
+    "orgName": "커뮤니케이션&컬쳐대학",
+    "benefit": "4인 이상 방문 시 만두 추가, 25000원 이상 주문 시 음료수 1캔 제공, 50000원 이상 주문 시 만두 추가 및 사리 or 음료수 택 1 제공",
+    "condition": "한양대 ERICA 커뮤니케이션&컬쳐대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "4인 이상 방문 시 만두 추가, 25000원 이상 주문 시 음료수 1캔 제공, 50000원 이상 주문 시 만두 추가 및 사리 or 음료수 택 1 제공"
+  },
+  {
+    "id": 709,
+    "name": "텐버거",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 커뮤니케이션&컬쳐대학 학생 인증",
+    "orgType": "커뮤니케이션&컬쳐대학",
+    "orgName": "커뮤니케이션&컬쳐대학",
+    "benefit": "15000원 이상 주문 시 택 1 (치즈스틱(2개) or 어니언링(3개) or 오징어링(2개))",
+    "condition": "한양대 ERICA 커뮤니케이션&컬쳐대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "15000원 이상 주문 시 택 1 (치즈스틱(2개) or 어니언링(3개) or 오징어링(2개))"
+  },
+  {
+    "id": 710,
+    "name": "조박사부대찌개",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 커뮤니케이션&컬쳐대학 학생 인증",
+    "orgType": "커뮤니케이션&컬쳐대학",
+    "orgName": "커뮤니케이션&컬쳐대학",
+    "benefit": "테이블 당 음료 1캔 제공",
+    "condition": "한양대 ERICA 커뮤니케이션&컬쳐대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "테이블 당 음료 1캔 제공"
+  },
+  {
+    "id": 711,
+    "name": "기찬고기",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 커뮤니케이션&컬쳐대학 학생 인증",
+    "orgType": "커뮤니케이션&컬쳐대학",
+    "orgName": "커뮤니케이션&컬쳐대학",
+    "benefit": "4인 이상 테이블당 서비스 택 2 제공(된장찌개, 냉국수, 버섯 중 택 2)",
+    "condition": "한양대 ERICA 커뮤니케이션&컬쳐대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "4인 이상 테이블당 서비스 택 2 제공(된장찌개, 냉국수, 버섯 중 택 2)"
+  },
+  {
+    "id": 712,
+    "name": "유가네닭갈비",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 커뮤니케이션&컬쳐대학 학생 인증",
+    "orgType": "커뮤니케이션&컬쳐대학",
+    "orgName": "커뮤니케이션&컬쳐대학",
+    "benefit": "단품 메뉴 주문 시 음료수 1캔 제공(볶음밥 제외)",
+    "condition": "한양대 ERICA 커뮤니케이션&컬쳐대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "단품 메뉴 주문 시 음료수 1캔 제공(볶음밥 제외)"
+  },
+  {
+    "id": 713,
+    "name": "홍당무",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 커뮤니케이션&컬쳐대학 학생 인증",
+    "orgType": "커뮤니케이션&컬쳐대학",
+    "orgName": "커뮤니케이션&컬쳐대학",
+    "benefit": "3인 이상 방문 시 음료 1캔 제공",
+    "condition": "한양대 ERICA 커뮤니케이션&컬쳐대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "3인 이상 방문 시 음료 1캔 제공"
+  },
+  {
+    "id": 714,
+    "name": "떼드떼",
+    "subCategory": "카페",
+    "category": "카페",
+    "plusCode": "매장 방문 시 커뮤니케이션&컬쳐대학 학생 인증",
+    "orgType": "커뮤니케이션&컬쳐대학",
+    "orgName": "커뮤니케이션&컬쳐대학",
+    "benefit": "음료 주문 시 2인 : 500원 할인, 3인 1000원 할인/아메리카노 사이즈업, 4인 : 1500원 할인/아메리카노 2잔 사이즈업/쿠키 1개",
+    "condition": "한양대 ERICA 커뮤니케이션&컬쳐대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "음료 주문 시 2인 : 500원 할인, 3인 1000원 할인/아메리카노 사이즈업, 4인 : 1500원 할인/아메리카노 2잔 사이즈업/쿠키 1개"
+  },
+  {
+    "id": 715,
+    "name": "시저커피",
+    "subCategory": "카페",
+    "category": "카페",
+    "plusCode": "매장 방문 시 커뮤니케이션&컬쳐대학 학생 인증",
+    "orgType": "커뮤니케이션&컬쳐대학",
+    "orgName": "커뮤니케이션&컬쳐대학",
+    "benefit": "음료 주문 시 500원 할인",
+    "condition": "한양대 ERICA 커뮤니케이션&컬쳐대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "음료 주문 시 500원 할인"
+  },
+  {
+    "id": 716,
+    "name": "오얏리커피",
+    "subCategory": "카페",
+    "category": "카페",
+    "plusCode": "매장 방문 시 커뮤니케이션&컬쳐대학 학생 인증",
+    "orgType": "커뮤니케이션&컬쳐대학",
+    "orgName": "커뮤니케이션&컬쳐대학",
+    "benefit": "모든 제조 음료 500원 할인",
+    "condition": "한양대 ERICA 커뮤니케이션&컬쳐대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "모든 제조 음료 500원 할인"
+  },
+  {
+    "id": 717,
+    "name": "더술",
+    "subCategory": "술집",
+    "category": "술집",
+    "plusCode": "매장 방문 시 커뮤니케이션&컬쳐대학 학생 인증",
+    "orgType": "커뮤니케이션&컬쳐대학",
+    "orgName": "커뮤니케이션&컬쳐대학",
+    "benefit": "2,3인 테이블당 음료수 1개 or 4인 이상 방문 시 서비스 메뉴 제공, 현금/계좌이체 시 10% 할인",
+    "condition": "한양대 ERICA 커뮤니케이션&컬쳐대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "2,3인 테이블당 음료수 1개 or 4인 이상 방문 시 서비스 메뉴 제공, 현금/계좌이체 시 10% 할인"
+  },
+  {
+    "id": 718,
+    "name": "더치킨",
+    "subCategory": "술집",
+    "category": "술집",
+    "plusCode": "매장 방문 시 커뮤니케이션&컬쳐대학 학생 인증",
+    "orgType": "커뮤니케이션&컬쳐대학",
+    "orgName": "커뮤니케이션&컬쳐대학",
+    "benefit": "위풍당닭 or 사계천왕 or 치뽀끼 주문 시 감자튀김 서비스 제공",
+    "condition": "한양대 ERICA 커뮤니케이션&컬쳐대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "위풍당닭 or 사계천왕 or 치뽀끼 주문 시 감자튀김 서비스 제공"
+  },
+  {
+    "id": 719,
+    "name": "슈퍼스타 코인노래방",
+    "subCategory": "기타",
+    "category": "여가",
+    "plusCode": "매장 방문 시 커뮤니케이션&컬쳐대학 학생 인증",
+    "orgType": "커뮤니케이션&컬쳐대학",
+    "orgName": "커뮤니케이션&컬쳐대학",
+    "benefit": "3천원 이상 결제 시 물 한 병 제공, 9곡 결제 시 2곡 서비스 or 30분 결제 시 10분 서비스",
+    "condition": "한양대 ERICA 커뮤니케이션&컬쳐대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "3천원 이상 결제 시 물 한 병 제공, 9곡 결제 시 2곡 서비스 or 30분 결제 시 10분 서비스"
+  },
+  {
+    "id": 801,
+    "name": "코운즈",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 경상대학 학생 인증",
+    "orgType": "경상대학",
+    "orgName": "경상대학",
+    "benefit": "2인 당 탄산 음료 1개 제공",
+    "condition": "한양대 ERICA 경상대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "2인 당 탄산 음료 1개 제공"
+  },
+  {
+    "id": 802,
+    "name": "마라미방",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 경상대학 학생 인증",
+    "orgType": "경상대학",
+    "orgName": "경상대학",
+    "benefit": "3인 이상 방문 시 음료수 1개 제공, 10000원 이상 현금 결제 시 500원 할인(중복 적용X), 2인 이상 주문 시 쿠폰 추가 적림",
+    "condition": "한양대 ERICA 경상대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "3인 이상 방문 시 음료수 1개 제공, 10000원 이상 현금 결제 시 500원 할인(중복 적용X), 2인 이상 주문 시 쿠폰 추가 적림"
+  },
+  {
+    "id": 803,
+    "name": "언니네 화덕핏짜",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 경상대학 학생 인증",
+    "orgType": "경상대학",
+    "orgName": "경상대학",
+    "benefit": "3인 이상 방문 시 테이블 당 음료 1캔 제공, 현금/계좌이체 결제 시 메인메뉴 당 천원 할인",
+    "condition": "한양대 ERICA 경상대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "3인 이상 방문 시 테이블 당 음료 1캔 제공, 현금/계좌이체 결제 시 메인메뉴 당 천원 할인"
+  },
+  {
+    "id": 804,
+    "name": "앤의 식탁",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 경상대학 학생 인증",
+    "orgType": "경상대학",
+    "orgName": "경상대학",
+    "benefit": "2인 이상 방문 시, 음료 1캔 증정",
+    "condition": "한양대 ERICA 경상대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "2인 이상 방문 시, 음료 1캔 증정"
+  },
+  {
+    "id": 805,
+    "name": "동양솥밥",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 경상대학 학생 인증",
+    "orgType": "경상대학",
+    "orgName": "경상대학",
+    "benefit": "4인 테이블 당 사이드메뉴 1개",
+    "condition": "한양대 ERICA 경상대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "4인 테이블 당 사이드메뉴 1개"
+  },
+  {
+    "id": 806,
+    "name": "토핑스온패티스",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 경상대학 학생 인증",
+    "orgType": "경상대학",
+    "orgName": "경상대학",
+    "benefit": "2인 이상 방문 시 감자튀김 제공",
+    "condition": "한양대 ERICA 경상대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "2인 이상 방문 시 감자튀김 제공"
+  },
+  {
+    "id": 807,
+    "name": "페퍼로니버튼",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 경상대학 학생 인증",
+    "orgType": "경상대학",
+    "orgName": "경상대학",
+    "benefit": "피자 1판 당 음료 1개 제공",
+    "condition": "한양대 ERICA 경상대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "피자 1판 당 음료 1개 제공"
+  },
+  {
+    "id": 808,
+    "name": "탐나는 바지락 손칼국수",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 경상대학 학생 인증",
+    "orgType": "경상대학",
+    "orgName": "경상대학",
+    "benefit": "현금/계좌이체 시 10% 할인",
+    "condition": "한양대 ERICA 경상대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "현금/계좌이체 시 10% 할인"
+  },
+  {
+    "id": 809,
+    "name": "이서식당",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 경상대학 학생 인증",
+    "orgType": "경상대학",
+    "orgName": "경상대학",
+    "benefit": "2인 당 음료 1캔 제공, 4인 당 음료 2캔 또는 주류 1병 제공",
+    "condition": "한양대 ERICA 경상대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "2인 당 음료 1캔 제공, 4인 당 음료 2캔 또는 주류 1병 제공"
+  },
+  {
+    "id": 810,
+    "name": "돼지우리",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 경상대학 학생 인증",
+    "orgType": "경상대학",
+    "orgName": "경상대학",
+    "benefit": "현금/계좌이체 시 5% 할인, 냉면 500원 할인(중복 가능)",
+    "condition": "한양대 ERICA 경상대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "현금/계좌이체 시 5% 할인, 냉면 500원 할인(중복 가능)"
+  },
+  {
+    "id": 811,
+    "name": "토마토 도시락",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 경상대학 학생 인증",
+    "orgType": "경상대학",
+    "orgName": "경상대학",
+    "benefit": "세트 메뉴 주문 시 500원 할인(매장 내 식사 한정)",
+    "condition": "한양대 ERICA 경상대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "세트 메뉴 주문 시 500원 할인(매장 내 식사 한정)"
+  },
+  {
+    "id": 812,
+    "name": "젤리팩토리",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 경상대학 학생 인증",
+    "orgType": "경상대학",
+    "orgName": "경상대학",
+    "benefit": "4인 방문시 콜라 1캔, 6인 이상 방문 시 콜라 2캔",
+    "condition": "한양대 ERICA 경상대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "4인 방문시 콜라 1캔, 6인 이상 방문 시 콜라 2캔"
+  },
+  {
+    "id": 813,
+    "name": "밀숲",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 경상대학 학생 인증",
+    "orgType": "경상대학",
+    "orgName": "경상대학",
+    "benefit": "3인 이상 방문 시 테이블당 음료 1캔 제공",
+    "condition": "한양대 ERICA 경상대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "3인 이상 방문 시 테이블당 음료 1캔 제공"
+  },
+  {
+    "id": 814,
+    "name": "참새방앗간",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 경상대학 학생 인증",
+    "orgType": "경상대학",
+    "orgName": "경상대학",
+    "benefit": "3인 이상 주문 시 사리 1개 or 음료 1캔 제공",
+    "condition": "한양대 ERICA 경상대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "3인 이상 주문 시 사리 1개 or 음료 1캔 제공"
+  },
+  {
+    "id": 815,
+    "name": "계림원 누룽지 통닭",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 경상대학 학생 인증",
+    "orgType": "경상대학",
+    "orgName": "경상대학",
+    "benefit": "3인 이상 방문 시 음료 1캔 제공",
+    "condition": "한양대 ERICA 경상대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "3인 이상 방문 시 음료 1캔 제공"
+  },
+  {
+    "id": 816,
+    "name": "91콩삼",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 경상대학 학생 인증",
+    "orgType": "경상대학",
+    "orgName": "경상대학",
+    "benefit": "4인 테이블 당 우동 or 당면사리 제공",
+    "condition": "한양대 ERICA 경상대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "4인 테이블 당 우동 or 당면사리 제공"
+  },
+  {
+    "id": 817,
+    "name": "두루정",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 경상대학 학생 인증",
+    "orgType": "경상대학",
+    "orgName": "경상대학",
+    "benefit": "2인당 음료 한 캔 제공",
+    "condition": "한양대 ERICA 경상대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "2인당 음료 한 캔 제공"
+  },
+  {
+    "id": 818,
+    "name": "유가네닭갈비",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 경상대학 학생 인증",
+    "orgType": "경상대학",
+    "orgName": "경상대학",
+    "benefit": "단품 메뉴 주문 시 음료수 1캔 제공(볶음밥 제외)",
+    "condition": "한양대 ERICA 경상대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "단품 메뉴 주문 시 음료수 1캔 제공(볶음밥 제외)"
+  },
+  {
+    "id": 819,
+    "name": "버텍스",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 경상대학 학생 인증",
+    "orgType": "경상대학",
+    "orgName": "경상대학",
+    "benefit": "추가 메뉴 1회 한정 무료 제공(닭고기, 새우, 야채, 볶음밥 제외)",
+    "condition": "한양대 ERICA 경상대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "추가 메뉴 1회 한정 무료 제공(닭고기, 새우, 야채, 볶음밥 제외)"
+  },
+  {
+    "id": 820,
+    "name": "신디도넛",
+    "subCategory": "카페",
+    "category": "카페",
+    "plusCode": "매장 방문 시 경상대학 학생 인증",
+    "orgType": "경상대학",
+    "orgName": "경상대학",
+    "benefit": "음료 + 도넛 10,000원 이상 주문 시 5% 할인, 음료 + 도넛 50,000원 이상 주문 시 7% 할인(현금/계좌이체 시 적용)",
+    "condition": "한양대 ERICA 경상대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "음료 + 도넛 10,000원 이상 주문 시 5% 할인, 음료 + 도넛 50,000원 이상 주문 시 7% 할인(현금/계좌이체 시 적용)"
+  },
+  {
+    "id": 821,
+    "name": "묵커피바",
+    "subCategory": "카페",
+    "category": "카페",
+    "plusCode": "매장 방문 시 경상대학 학생 인증",
+    "orgType": "경상대학",
+    "orgName": "경상대학",
+    "benefit": "15000원 이상 결제 시 결제 금액의 10% 할인, 주문제작 케이크 2천원 할인",
+    "condition": "한양대 ERICA 경상대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "15000원 이상 결제 시 결제 금액의 10% 할인, 주문제작 케이크 2천원 할인"
+  },
+  {
+    "id": 822,
+    "name": "이스턴문",
+    "subCategory": "카페",
+    "category": "카페",
+    "plusCode": "매장 방문 시 경상대학 학생 인증",
+    "orgType": "경상대학",
+    "orgName": "경상대학",
+    "benefit": "12:00~17:30 주문 시 음료 메뉴 500원 할인, 음료 4잔 이상 주문 시 감자칩(소) or 웨지 제공",
+    "condition": "한양대 ERICA 경상대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "12:00~17:30 주문 시 음료 메뉴 500원 할인, 음료 4잔 이상 주문 시 감자칩(소) or 웨지 제공"
+  },
+  {
+    "id": 823,
+    "name": "썬더커피",
+    "subCategory": "카페",
+    "category": "카페",
+    "plusCode": "매장 방문 시 경상대학 학생 인증",
+    "orgType": "경상대학",
+    "orgName": "경상대학",
+    "benefit": "음료 4잔 이상 주문시 아이스 아메리카노 벤티 사이즈 1개 증정(더치페이 가능)",
+    "condition": "한양대 ERICA 경상대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "음료 4잔 이상 주문시 아이스 아메리카노 벤티 사이즈 1개 증정(더치페이 가능)"
+  },
+  {
+    "id": 824,
+    "name": "떼드떼",
+    "subCategory": "카페",
+    "category": "카페",
+    "plusCode": "매장 방문 시 경상대학 학생 인증",
+    "orgType": "경상대학",
+    "orgName": "경상대학",
+    "benefit": "음료 주문 시 2인 : 500원 할인, 3인 1000원 할인/아메리카노 사이즈업, 4인 : 1500원 할인/아메리카노 2잔 사이즈업/쿠키 1개",
+    "condition": "한양대 ERICA 경상대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "음료 주문 시 2인 : 500원 할인, 3인 1000원 할인/아메리카노 사이즈업, 4인 : 1500원 할인/아메리카노 2잔 사이즈업/쿠키 1개"
+  },
+  {
+    "id": 825,
+    "name": "시저커피",
+    "subCategory": "카페",
+    "category": "카페",
+    "plusCode": "매장 방문 시 경상대학 학생 인증",
+    "orgType": "경상대학",
+    "orgName": "경상대학",
+    "benefit": "음료 주문 시 500원 할인",
+    "condition": "한양대 ERICA 경상대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "음료 주문 시 500원 할인"
+  },
+  {
+    "id": 826,
+    "name": "오얏리커피",
+    "subCategory": "카페",
+    "category": "카페",
+    "plusCode": "매장 방문 시 경상대학 학생 인증",
+    "orgType": "경상대학",
+    "orgName": "경상대학",
+    "benefit": "모든 제조 음료 500원 할인",
+    "condition": "한양대 ERICA 경상대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "모든 제조 음료 500원 할인"
+  },
+  {
+    "id": 827,
+    "name": "미쳐버린파닭",
+    "subCategory": "술집",
+    "category": "술집",
+    "plusCode": "매장 방문 시 경상대학 학생 인증",
+    "orgType": "경상대학",
+    "orgName": "경상대학",
+    "benefit": "테이블 당 1000원 상당의 서비스 / 테이블 당 7만원 이상 주문 시 떡볶이 1인분",
+    "condition": "한양대 ERICA 경상대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "테이블 당 1000원 상당의 서비스 / 테이블 당 7만원 이상 주문 시 떡볶이 1인분"
+  },
+  {
+    "id": 828,
+    "name": "더술",
+    "subCategory": "술집",
+    "category": "술집",
+    "plusCode": "매장 방문 시 경상대학 학생 인증",
+    "orgType": "경상대학",
+    "orgName": "경상대학",
+    "benefit": "2,3인 테이블당 음료수 1개 or 4인 이상 방문 시 서비스 메뉴 제공, 현금/계좌이체 시 10% 할인",
+    "condition": "한양대 ERICA 경상대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "2,3인 테이블당 음료수 1개 or 4인 이상 방문 시 서비스 메뉴 제공, 현금/계좌이체 시 10% 할인"
+  },
+  {
+    "id": 829,
+    "name": "더치킨",
+    "subCategory": "술집",
+    "category": "술집",
+    "plusCode": "매장 방문 시 경상대학 학생 인증",
+    "orgType": "경상대학",
+    "orgName": "경상대학",
+    "benefit": "위풍당닭 or 사계천왕 or 치뽀끼 주문 시 감자튀김 서비스 제공",
+    "condition": "한양대 ERICA 경상대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "위풍당닭 or 사계천왕 or 치뽀끼 주문 시 감자튀김 서비스 제공"
+  },
+  {
+    "id": 830,
+    "name": "달달포차",
+    "subCategory": "술집",
+    "category": "술집",
+    "plusCode": "매장 방문 시 경상대학 학생 인증",
+    "orgType": "경상대학",
+    "orgName": "경상대학",
+    "benefit": "계좌이체 결제 시 소주/맥주 병당 500원 할인",
+    "condition": "한양대 ERICA 경상대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "계좌이체 결제 시 소주/맥주 병당 500원 할인"
+  },
+  {
+    "id": 831,
+    "name": "동그라미(써클)",
+    "subCategory": "술집",
+    "category": "술집",
+    "plusCode": "매장 방문 시 경상대학 학생 인증",
+    "orgType": "경상대학",
+    "orgName": "경상대학",
+    "benefit": "4인 이상 방문 시 음료 1캔 제공, 테이블당 메인 메뉴 2개 이상 주문 시 감자튀김 서비스",
+    "condition": "한양대 ERICA 경상대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "4인 이상 방문 시 음료 1캔 제공, 테이블당 메인 메뉴 2개 이상 주문 시 감자튀김 서비스"
+  },
+  {
+    "id": 832,
+    "name": "벗히얼 크로스핏",
+    "subCategory": "기타",
+    "category": "생활",
+    "plusCode": "매장 방문 시 경상대학 학생 인증",
+    "orgType": "경상대학",
+    "orgName": "경상대학",
+    "benefit": "친구랑 동시 등록 시 1개월 1만원 할인, 3개월 2만원 할인(인당 할인)",
+    "condition": "한양대 ERICA 경상대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "친구랑 동시 등록 시 1개월 1만원 할인, 3개월 2만원 할인(인당 할인)"
+  },
+  {
+    "id": 901,
+    "name": "마라미방",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 디자인대학 학생 인증",
+    "orgType": "디자인대학",
+    "orgName": "디자인대학",
+    "benefit": "3인 이상 방문 시 음료수 1개 제공, 만원 이상 현금 결제 시 500원 할인",
+    "condition": "한양대 ERICA 디자인대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "3인 이상 방문 시 음료수 1개 제공, 만원 이상 현금 결제 시 500원 할인"
+  },
+  {
+    "id": 902,
+    "name": "페퍼로니버튼",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 디자인대학 학생 인증",
+    "orgType": "디자인대학",
+    "orgName": "디자인대학",
+    "benefit": "피자 1판 당 음료 1개 제공",
+    "condition": "한양대 ERICA 디자인대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "피자 1판 당 음료 1개 제공"
+  },
+  {
+    "id": 903,
+    "name": "더술",
+    "subCategory": "술집",
+    "category": "술집",
+    "plusCode": "매장 방문 시 디자인대학 학생 인증",
+    "orgType": "디자인대학",
+    "orgName": "디자인대학",
+    "benefit": "2,3인 테이블당 음료수 1개 or 4인 이상 방문 시 서비스 메뉴 제공, 현금/계좌이체 시 10% 할인",
+    "condition": "한양대 ERICA 디자인대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "2,3인 테이블당 음료수 1개 or 4인 이상 방문 시 서비스 메뉴 제공, 현금/계좌이체 시 10% 할인"
+  },
+  {
+    "id": 904,
+    "name": "만취",
+    "subCategory": "술집",
+    "category": "술집",
+    "plusCode": "매장 방문 시 디자인대학 학생 인증",
+    "orgType": "디자인대학",
+    "orgName": "디자인대학",
+    "benefit": "2인 이상 방문 시 해장 라면 증정, 4인 이상 방문 시 샤베트 증정",
+    "condition": "한양대 ERICA 디자인대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "2인 이상 방문 시 해장 라면 증정, 4인 이상 방문 시 샤베트 증정"
+  },
+  {
+    "id": 905,
+    "name": "교반육회비빔밥",
+    "subCategory": "술집",
+    "category": "술집",
+    "plusCode": "매장 방문 시 디자인대학 학생 인증",
+    "orgType": "디자인대학",
+    "orgName": "디자인대학",
+    "benefit": "(주류, 안주 메뉴 한정) 30000원 이상 주문 시 육회 제공, (식사) 4인 이상 방문 시 음료 2캔 제공",
+    "condition": "한양대 ERICA 디자인대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "(주류, 안주 메뉴 한정) 30000원 이상 주문 시 육회 제공, (식사) 4인 이상 방문 시 음료 2캔 제공"
+  },
+  {
+    "id": 906,
+    "name": "에이플러스",
+    "subCategory": "술집",
+    "category": "술집",
+    "plusCode": "매장 방문 시 디자인대학 학생 인증",
+    "orgType": "디자인대학",
+    "orgName": "디자인대학",
+    "benefit": "20시 이전 방문 시 소주 1병 제공, 찌개류 주문 시 라면사리 무한리필, 현금/계좌이체 시 5% 할인",
+    "condition": "한양대 ERICA 디자인대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "20시 이전 방문 시 소주 1병 제공, 찌개류 주문 시 라면사리 무한리필, 현금/계좌이체 시 5% 할인"
+  },
+  {
+    "id": 1001,
+    "name": "조박사부대찌개",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 예체능대학 학생 인증",
+    "orgType": "예체능대학",
+    "orgName": "예체능대학",
+    "benefit": "테이블 당 음료 1캔 제공",
+    "condition": "한양대 ERICA 예체능대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "테이블 당 음료 1캔 제공"
+  },
+  {
+    "id": 1002,
+    "name": "코지홀리데이",
+    "subCategory": "카페",
+    "category": "카페",
+    "plusCode": "매장 방문 시 예체능대학 학생 인증",
+    "orgType": "예체능대학",
+    "orgName": "예체능대학",
+    "benefit": "4인 이상 테이크 아웃 주문 시 천원 할인, 음료 현금/계좌이체 결제 시 10% 할인",
+    "condition": "한양대 ERICA 예체능대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "4인 이상 테이크 아웃 주문 시 천원 할인, 음료 현금/계좌이체 결제 시 10% 할인"
+  },
+  {
+    "id": 1003,
+    "name": "어반플레이스",
+    "subCategory": "카페",
+    "category": "카페",
+    "plusCode": "매장 방문 시 예체능대학 학생 인증",
+    "orgType": "예체능대학",
+    "orgName": "예체능대학",
+    "benefit": "매장 이용 시 아메리카노 500원 할인, 테이크아웃 시 모든 음료 500원 할인",
+    "condition": "한양대 ERICA 예체능대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "매장 이용 시 아메리카노 500원 할인, 테이크아웃 시 모든 음료 500원 할인"
+  },
+  {
+    "id": 1004,
+    "name": "만취",
+    "subCategory": "술집",
+    "category": "술집",
+    "plusCode": "매장 방문 시 예체능대학 학생 인증",
+    "orgType": "예체능대학",
+    "orgName": "예체능대학",
+    "benefit": "2인 이상 방문 시 해장 라면 증정, 4인 이상 방문 시 샤베트 증정",
+    "condition": "한양대 ERICA 예체능대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "2인 이상 방문 시 해장 라면 증정, 4인 이상 방문 시 샤베트 증정"
+  },
+  {
+    "id": 1005,
+    "name": "에이플러스",
+    "subCategory": "술집",
+    "category": "술집",
+    "plusCode": "매장 방문 시 예체능대학 학생 인증",
+    "orgType": "예체능대학",
+    "orgName": "예체능대학",
+    "benefit": "20시 이전 방문 시 소주 1병 제공, 찌개류 주문 시 라면사리 무한리필, 아이스크림 무료 제공",
+    "condition": "한양대 ERICA 예체능대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "20시 이전 방문 시 소주 1병 제공, 찌개류 주문 시 라면사리 무한리필, 아이스크림 무료 제공"
+  },
+  {
+    "id": 1006,
+    "name": "슈퍼스타 코인노래방",
+    "subCategory": "기타",
+    "category": "여가",
+    "plusCode": "매장 방문 시 예체능대학 학생 인증",
+    "orgType": "예체능대학",
+    "orgName": "예체능대학",
+    "benefit": "3천원 이상 결제 시 물 한 병 제공, 9곡 결제 시 2곡 서비스 or 30분 결제 시 10분 서비스",
+    "condition": "한양대 ERICA 예체능대학 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "3천원 이상 결제 시 물 한 병 제공, 9곡 결제 시 2곡 서비스 or 30분 결제 시 10분 서비스"
+  },
+  {
+    "id": 1101,
+    "name": "코운즈",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 LIONS칼리지 학생 인증",
+    "orgType": "LIONS칼리지",
+    "orgName": "LIONS칼리지",
+    "benefit": "2인 당 탄산 음료 1개 제공",
+    "condition": "한양대 ERICA LIONS칼리지 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "2인 당 탄산 음료 1개 제공"
+  },
+  {
+    "id": 1102,
+    "name": "마라미방",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 LIONS칼리지 학생 인증",
+    "orgType": "LIONS칼리지",
+    "orgName": "LIONS칼리지",
+    "benefit": "3인 이상 방문 시 음료수 1개 제공, 만원 이상 현금 결제 시 500원 할인",
+    "condition": "한양대 ERICA LIONS칼리지 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "3인 이상 방문 시 음료수 1개 제공, 만원 이상 현금 결제 시 500원 할인"
+  },
+  {
+    "id": 1103,
+    "name": "앤의 식탁",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 LIONS칼리지 학생 인증",
+    "orgType": "LIONS칼리지",
+    "orgName": "LIONS칼리지",
+    "benefit": "2인 이상 방문 시, 음료 1캔 제공",
+    "condition": "한양대 ERICA LIONS칼리지 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "2인 이상 방문 시, 음료 1캔 제공"
+  },
+  {
+    "id": 1104,
+    "name": "이삭토스트",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 LIONS칼리지 학생 인증",
+    "orgType": "LIONS칼리지",
+    "orgName": "LIONS칼리지",
+    "benefit": "세트 주문 시 천원 할인",
+    "condition": "한양대 ERICA LIONS칼리지 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "세트 주문 시 천원 할인"
+  },
+  {
+    "id": 1105,
+    "name": "도야짬뽕",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 LIONS칼리지 학생 인증",
+    "orgType": "LIONS칼리지",
+    "orgName": "LIONS칼리지",
+    "benefit": "2인 이상 방문 시 만두 제공",
+    "condition": "한양대 ERICA LIONS칼리지 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "2인 이상 방문 시 만두 제공"
+  },
+  {
+    "id": 1106,
+    "name": "육앤샤",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 LIONS칼리지 학생 인증",
+    "orgType": "LIONS칼리지",
+    "orgName": "LIONS칼리지",
+    "benefit": "18시 이후 소주 3000원/샤브 4인분 이상 주문 시 육회비빔밥 or 샤브 1 제공",
+    "condition": "한양대 ERICA LIONS칼리지 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "18시 이후 소주 3000원/샤브 4인분 이상 주문 시 육회비빔밥 or 샤브 1 제공"
+  },
+  {
+    "id": 1107,
+    "name": "일미 닭갈비 파전",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 LIONS칼리지 학생 인증",
+    "orgType": "LIONS칼리지",
+    "orgName": "LIONS칼리지",
+    "benefit": "3인분 주문 시 볶음밥 1인분 제공",
+    "condition": "한양대 ERICA LIONS칼리지 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "3인분 주문 시 볶음밥 1인분 제공"
+  },
+  {
+    "id": 1108,
+    "name": "토마토 도시락",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 LIONS칼리지 학생 인증",
+    "orgType": "LIONS칼리지",
+    "orgName": "LIONS칼리지",
+    "benefit": "세트 메뉴 주문 시 500원 할인(매장 내 식사 한정)",
+    "condition": "한양대 ERICA LIONS칼리지 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "세트 메뉴 주문 시 500원 할인(매장 내 식사 한정)"
+  },
+  {
+    "id": 1109,
+    "name": "원조 감자탕 일미집",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 LIONS칼리지 학생 인증",
+    "orgType": "LIONS칼리지",
+    "orgName": "LIONS칼리지",
+    "benefit": "2인 이상 주문 시 음료 1개 제공, 감자탕(중) 이상 주문 시 볶음밥/사리 중 택 1 제공",
+    "condition": "한양대 ERICA LIONS칼리지 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "2인 이상 주문 시 음료 1개 제공, 감자탕(중) 이상 주문 시 볶음밥/사리 중 택 1 제공"
+  },
+  {
+    "id": 1110,
+    "name": "젤리팩토리",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 LIONS칼리지 학생 인증",
+    "orgType": "LIONS칼리지",
+    "orgName": "LIONS칼리지",
+    "benefit": "4인 방문시 콜라 1캔, 6인 이상 방문 시 콜라 2캔",
+    "condition": "한양대 ERICA LIONS칼리지 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "4인 방문시 콜라 1캔, 6인 이상 방문 시 콜라 2캔"
+  },
+  {
+    "id": 1111,
+    "name": "동아리식당",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 LIONS칼리지 학생 인증",
+    "orgType": "LIONS칼리지",
+    "orgName": "LIONS칼리지",
+    "benefit": "4인 이상 방문 시 된장찌개/순두부찌개 중 택1 제공",
+    "condition": "한양대 ERICA LIONS칼리지 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "4인 이상 방문 시 된장찌개/순두부찌개 중 택1 제공"
+  },
+  {
+    "id": 1112,
+    "name": "91콩삼",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 LIONS칼리지 학생 인증",
+    "orgType": "LIONS칼리지",
+    "orgName": "LIONS칼리지",
+    "benefit": "4인 테이블 당 우동 or 당면사리 제공",
+    "condition": "한양대 ERICA LIONS칼리지 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "4인 테이블 당 우동 or 당면사리 제공"
+  },
+  {
+    "id": 1113,
+    "name": "기찬고기",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 LIONS칼리지 학생 인증",
+    "orgType": "LIONS칼리지",
+    "orgName": "LIONS칼리지",
+    "benefit": "4인 이상 테이블당 서비스 택 2 제공(된장찌개, 냉국수, 버섯 중 택 2)",
+    "condition": "한양대 ERICA LIONS칼리지 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "4인 이상 테이블당 서비스 택 2 제공(된장찌개, 냉국수, 버섯 중 택 2)"
+  },
+  {
+    "id": 1114,
+    "name": "탕화쿵푸 마라탕",
+    "subCategory": "식당",
+    "category": "식당",
+    "plusCode": "매장 방문 시 LIONS칼리지 학생 인증",
+    "orgType": "LIONS칼리지",
+    "orgName": "LIONS칼리지",
+    "benefit": "2인 이상 주문 시 음료 1개/주류 2천원 할인 중 택 1",
+    "condition": "한양대 ERICA LIONS칼리지 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "2인 이상 주문 시 음료 1개/주류 2천원 할인 중 택 1"
+  },
+  {
+    "id": 1115,
+    "name": "어반플레이스",
+    "subCategory": "카페",
+    "category": "카페",
+    "plusCode": "매장 방문 시 LIONS칼리지 학생 인증",
+    "orgType": "LIONS칼리지",
+    "orgName": "LIONS칼리지",
+    "benefit": "매장 이용 시 아메리카노 500원 할인, 테이크아웃 시 모든 음료 500원 할인",
+    "condition": "한양대 ERICA LIONS칼리지 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "매장 이용 시 아메리카노 500원 할인, 테이크아웃 시 모든 음료 500원 할인"
+  },
+  {
+    "id": 1116,
+    "name": "떼드떼",
+    "subCategory": "카페",
+    "category": "카페",
+    "plusCode": "매장 방문 시 LIONS칼리지 학생 인증",
+    "orgType": "LIONS칼리지",
+    "orgName": "LIONS칼리지",
+    "benefit": "음료 주문 시 2인 : 500원 할인, 3인 1000원 할인/아메리카노 사이즈업, 4인 : 1500원 할인/아메리카노 2잔 사이즈업/쿠키 1개",
+    "condition": "한양대 ERICA LIONS칼리지 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "음료 주문 시 2인 : 500원 할인, 3인 1000원 할인/아메리카노 사이즈업, 4인 : 1500원 할인/아메리카노 2잔 사이즈업/쿠키 1개"
+  },
+  {
+    "id": 1117,
+    "name": "모모커피",
+    "subCategory": "카페",
+    "category": "카페",
+    "plusCode": "매장 방문 시 LIONS칼리지 학생 인증",
+    "orgType": "LIONS칼리지",
+    "orgName": "LIONS칼리지",
+    "benefit": "음료 5잔 이상 동시 주문 시 아메리카노 s사이즈 1잔 or 아이스크림 제공 (2가지 중 택1)",
+    "condition": "한양대 ERICA LIONS칼리지 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "음료 5잔 이상 동시 주문 시 아메리카노 s사이즈 1잔 or 아이스크림 제공 (2가지 중 택1)"
+  },
+  {
+    "id": 1118,
+    "name": "오얏리커피",
+    "subCategory": "카페",
+    "category": "카페",
+    "plusCode": "매장 방문 시 LIONS칼리지 학생 인증",
+    "orgType": "LIONS칼리지",
+    "orgName": "LIONS칼리지",
+    "benefit": "모든 제조 음료 500원 할인",
+    "condition": "한양대 ERICA LIONS칼리지 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "모든 제조 음료 500원 할인"
+  },
+  {
+    "id": 1119,
+    "name": "미쳐버린파닭",
+    "subCategory": "술집",
+    "category": "술집",
+    "plusCode": "매장 방문 시 LIONS칼리지 학생 인증",
+    "orgType": "LIONS칼리지",
+    "orgName": "LIONS칼리지",
+    "benefit": "테이블 당 1000원 상당의 서비스 / 테이블 당 7만원 이상 주문 시 떡볶이 1인분",
+    "condition": "한양대 ERICA LIONS칼리지 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "테이블 당 1000원 상당의 서비스 / 테이블 당 7만원 이상 주문 시 떡볶이 1인분"
+  },
+  {
+    "id": 1120,
+    "name": "더술",
+    "subCategory": "술집",
+    "category": "술집",
+    "plusCode": "매장 방문 시 LIONS칼리지 학생 인증",
+    "orgType": "LIONS칼리지",
+    "orgName": "LIONS칼리지",
+    "benefit": "2,3인 테이블당 음료수 1개 or 4인 이상 방문 시 서비스 메뉴 제공, 현금/계좌이체 시 10% 할인",
+    "condition": "한양대 ERICA LIONS칼리지 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "2,3인 테이블당 음료수 1개 or 4인 이상 방문 시 서비스 메뉴 제공, 현금/계좌이체 시 10% 할인"
+  },
+  {
+    "id": 1121,
+    "name": "만취",
+    "subCategory": "술집",
+    "category": "술집",
+    "plusCode": "매장 방문 시 LIONS칼리지 학생 인증",
+    "orgType": "LIONS칼리지",
+    "orgName": "LIONS칼리지",
+    "benefit": "4인 테이블 당 샤베트 1회 제공, 2인 테이블 당 음료 1개 제공",
+    "condition": "한양대 ERICA LIONS칼리지 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "4인 테이블 당 샤베트 1회 제공, 2인 테이블 당 음료 1개 제공"
+  },
+  {
+    "id": 1122,
+    "name": "더치킨",
+    "subCategory": "술집",
+    "category": "술집",
+    "plusCode": "매장 방문 시 LIONS칼리지 학생 인증",
+    "orgType": "LIONS칼리지",
+    "orgName": "LIONS칼리지",
+    "benefit": "위풍당닭 or 사계천왕 or 치뽀끼 주문 시 감자튀김 서비스 제공",
+    "condition": "한양대 ERICA LIONS칼리지 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "위풍당닭 or 사계천왕 or 치뽀끼 주문 시 감자튀김 서비스 제공"
+  },
+  {
+    "id": 1123,
+    "name": "에이플러스",
+    "subCategory": "술집",
+    "category": "술집",
+    "plusCode": "매장 방문 시 LIONS칼리지 학생 인증",
+    "orgType": "LIONS칼리지",
+    "orgName": "LIONS칼리지",
+    "benefit": "찌개 주문 시 라면사리 1개 제공, 현금/계좌이체 결제 시 미니 쮸쮸바 제공",
+    "condition": "한양대 ERICA LIONS칼리지 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "찌개 주문 시 라면사리 1개 제공, 현금/계좌이체 결제 시 미니 쮸쮸바 제공"
+  },
+  {
+    "id": 1124,
+    "name": "역전할머니맥주",
+    "subCategory": "술집",
+    "category": "술집",
+    "plusCode": "매장 방문 시 LIONS칼리지 학생 인증",
+    "orgType": "LIONS칼리지",
+    "orgName": "LIONS칼리지",
+    "benefit": "3인 이상 방문 시 탄산음료 1개 제공",
+    "condition": "한양대 ERICA LIONS칼리지 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "3인 이상 방문 시 탄산음료 1개 제공"
+  },
+  {
+    "id": 1125,
+    "name": "로드락비어",
+    "subCategory": "술집",
+    "category": "술집",
+    "plusCode": "매장 방문 시 LIONS칼리지 학생 인증",
+    "orgType": "LIONS칼리지",
+    "orgName": "LIONS칼리지",
+    "benefit": "치킨 메뉴 + 탕 메뉴 동시 주문 시 주류 1병 제공",
+    "condition": "한양대 ERICA LIONS칼리지 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "치킨 메뉴 + 탕 메뉴 동시 주문 시 주류 1병 제공"
+  },
+  {
+    "id": 1126,
+    "name": "달달포차",
+    "subCategory": "술집",
+    "category": "술집",
+    "plusCode": "매장 방문 시 LIONS칼리지 학생 인증",
+    "orgType": "LIONS칼리지",
+    "orgName": "LIONS칼리지",
+    "benefit": "현금/계좌이체 결제 시 10% 할인, 2인 이상 방문 시 캔 음료 1개 제공",
+    "condition": "한양대 ERICA LIONS칼리지 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "현금/계좌이체 결제 시 10% 할인, 2인 이상 방문 시 캔 음료 1개 제공"
+  },
+  {
+    "id": 1127,
+    "name": "슈퍼스타 코인노래방",
+    "subCategory": "기타",
+    "category": "여가",
+    "plusCode": "매장 방문 시 LIONS칼리지 학생 인증",
+    "orgType": "LIONS칼리지",
+    "orgName": "LIONS칼리지",
+    "benefit": "3천원 이상 결제 시 물 한 병 제공, 9곡 결제 시 2곡 서비스 or 30분 결제 시 10분 서비스",
+    "condition": "한양대 ERICA LIONS칼리지 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "3천원 이상 결제 시 물 한 병 제공, 9곡 결제 시 2곡 서비스 or 30분 결제 시 10분 서비스"
+  },
+  {
+    "id": 1128,
+    "name": "포세이돈 PC",
+    "subCategory": "기타",
+    "category": "여가",
+    "plusCode": "매장 방문 시 LIONS칼리지 학생 인증",
+    "orgType": "LIONS칼리지",
+    "orgName": "LIONS칼리지",
+    "benefit": "만원 이상 충전 시 음료수 s사이즈 1개 제공",
+    "condition": "한양대 ERICA LIONS칼리지 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "만원 이상 충전 시 음료수 s사이즈 1개 제공"
+  },
+  {
+    "id": 1129,
+    "name": "레드버튼 안산고잔점",
+    "subCategory": "기타",
+    "category": "여가",
+    "plusCode": "매장 방문 시 LIONS칼리지 학생 인증",
+    "orgType": "LIONS칼리지",
+    "orgName": "LIONS칼리지",
+    "benefit": "식음료 전체 금액의 10% 할인",
+    "condition": "한양대 ERICA LIONS칼리지 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "식음료 전체 금액의 10% 할인"
+  },
+  {
+    "id": 1130,
+    "name": "한양사 인쇄복사제본",
+    "subCategory": "기타",
+    "category": "생활",
+    "plusCode": "매장 방문 시 LIONS칼리지 학생 인증",
+    "orgType": "LIONS칼리지",
+    "orgName": "LIONS칼리지",
+    "benefit": "5000원 이상 현금/계좌이체 결제 시 10% 할인",
+    "condition": "한양대 ERICA LIONS칼리지 학생 인증",
+    "period": "2026.01.01 ~ 2026.12.31",
+    "description": "5000원 이상 현금/계좌이체 결제 시 10% 할인"
+  }
+];
+
+    let selectedOrg = '총학생회';
+    let selectedSubCategory = '전체';
+
+    const mainTabBtns = document.querySelectorAll('.main-tab-btn');
+    const subTabsEl = document.getElementById('sub-tabs');
+    const subTabBtns = document.querySelectorAll('.sub-tab-btn');
+    const searchInput = document.getElementById('search-input');
+    const articleListEl = document.getElementById('article-list');
+    const resultCountEl = document.getElementById('result-count');
+
+    document.getElementById('count-총학생회').textContent = partnersData.filter(p => p.orgType === '총학생회').length;
+    document.getElementById('count-공학대학').textContent = partnersData.filter(p => p.orgType === '공학대학').length;
+    document.getElementById('count-소프트웨어융합대학').textContent = partnersData.filter(p => p.orgType === '소프트웨어융합대학').length;
+    document.getElementById('count-약학대학').textContent = partnersData.filter(p => p.orgType === '약학대학').length;
+    document.getElementById('count-첨단융합대학').textContent = partnersData.filter(p => p.orgType === '첨단융합대학').length;
+    document.getElementById('count-글로벌문화통상대학').textContent = partnersData.filter(p => p.orgType === '글로벌문화통상대학').length;
+    document.getElementById('count-커뮤니케이션&컬쳐대학').textContent = partnersData.filter(p => p.orgType === '커뮤니케이션&컬쳐대학').length;
+    document.getElementById('count-경상대학').textContent = partnersData.filter(p => p.orgType === '경상대학').length;
+    document.getElementById('count-디자인대학').textContent = partnersData.filter(p => p.orgType === '디자인대학').length;
+    document.getElementById('count-예체능대학').textContent = partnersData.filter(p => p.orgType === '예체능대학').length;
+    document.getElementById('count-LIONS칼리지').textContent = partnersData.filter(p => p.orgType === 'LIONS칼리지').length;
+
+    function updateSubTabCounts() {
+      const orgItems = partnersData.filter(p => p.orgType === selectedOrg);
+      subTabBtns.forEach(btn => {
+        const sub = btn.dataset.sub;
+        const cnt = sub === '전체'
+          ? orgItems.length
+          : orgItems.filter(p => p.subCategory === sub).length;
+        btn.textContent = `${sub} (${cnt})`;
+      });
+    }
+
+    // 상위 탭 (총학생회 / 공학대학) 클릭 이벤트
+    mainTabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const clickedOrg = btn.dataset.org;
+
+        if (selectedOrg === clickedOrg) {
+          // 동일 버튼 재클릭 시 하위 메뉴 토글
+          const isOpen = subTabsEl.classList.toggle('show');
+          btn.classList.toggle('open', isOpen);
+          btn.setAttribute('aria-expanded', String(isOpen));
+        } else {
+          // 다른 조직 탭으로 전환 시 하위 메뉴 펼치기 및 '전체' 초기화
+          selectedOrg = clickedOrg;
+          selectedSubCategory = '전체';
+
+          mainTabBtns.forEach(b => {
+            const isTarget = b === btn;
+            b.classList.toggle('active', isTarget);
+            b.classList.toggle('open', isTarget);
+            b.setAttribute('aria-expanded', String(isTarget));
+          });
+
+          subTabsEl.classList.add('show');
+          subTabBtns.forEach(b => b.classList.toggle('active', b.dataset.sub === '전체'));
+
+          updateSubTabCounts();
+          renderArticles();
+        }
+      });
+    });
+
+    // 하위 항목 버튼 클릭 이벤트
+    subTabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        subTabBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        selectedSubCategory = btn.dataset.sub;
+        renderArticles();
+      });
+    });
+
+    // 제휴 정보 글 렌더링
+    function renderArticles() {
+      const keyword = searchInput.value.trim().toLowerCase();
+
+      const filtered = partnersData.filter(item => {
+        const matchOrg = item.orgType === selectedOrg;
+        const matchSub = selectedSubCategory === '전체' || item.subCategory === selectedSubCategory;
+        const matchKeyword = !keyword ||
+          item.name.toLowerCase().includes(keyword) ||
+          item.category.toLowerCase().includes(keyword) ||
+          item.benefit.toLowerCase().includes(keyword) ||
+          (item.description && item.description.toLowerCase().includes(keyword));
+        return matchOrg && matchSub && matchKeyword;
+      });
+
+      const subLabel = selectedSubCategory === '전체' ? '' : ` (${selectedSubCategory})`;
+      resultCountEl.innerHTML = `${selectedOrg}${subLabel} 제휴 정보 총 <strong>${filtered.length}</strong>건`;
+
+      if (filtered.length === 0) {
+        articleListEl.innerHTML = `<div class="empty-state">해당 조건의 제휴 정보가 없습니다.</div>`;
+        return;
+      }
+
+      articleListEl.innerHTML = filtered.map(item => `
+        <article class="article-card ${item.orgType === '공학대학' ? 'org-eng' : item.orgType === '소프트웨어융합대학' ? 'org-sw' : item.orgType === '약학대학' ? 'org-pharm' : item.orgType === '첨단융합대학' ? 'org-conv' : item.orgType === '글로벌문화통상대학' ? 'org-global' : item.orgType === '커뮤니케이션&컬쳐대학' ? 'org-comm' : item.orgType === '경상대학' ? 'org-biz' : item.orgType === '디자인대학' ? 'org-design' : item.orgType === '예체능대학' ? 'org-arts' : item.orgType === 'LIONS칼리지' ? 'org-lions' : ''}">
+          <div class="article-header">
+            <span class="badge">${item.orgName} | ${item.subCategory}</span>
+            <span class="article-period">제휴 기간: ${item.period}</span>
+          </div>
+          <h2 class="article-title">${item.name}</h2>
+          <div class="article-category">${item.category}</div>
+          <div class="benefit-highlight">🎁 제휴 혜택: ${item.benefit}</div>
+          <p class="article-body">${item.description || '매장 방문 후 학생증을 제시하시면 제휴 혜택을 받으실 수 있습니다.'}</p>
+          <div class="article-meta">
+            <span><strong>적용 조건</strong> ${item.condition}</span>
+            <span><strong>참고 사항</strong> ${item.plusCode}</span>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    searchInput.addEventListener('input', renderArticles);
+
+    // 초기 실행
+    updateSubTabCounts();
+    renderArticles();
+  </script>
+  <script src="./js/plus-code.js"></script>
+  <script src="./js/data.js"></script>
+  <script src="./js/unmapped.js"></script>
+</body>
+</html>
+
